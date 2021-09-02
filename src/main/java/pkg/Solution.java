@@ -66,10 +66,54 @@ public class Solution {
         }
     }
 
+    public int[] corpFlightBookings(int[][] bookings, int n) {
+        int[] result = new int[n];
+        for (int[] booking : bookings) {
+            int start = booking[0] - 1;
+            // end 可能是最后一个数字
+            int end = booking[1] - 1;
+            int seats = booking[2];
+            result[start] += seats;
+            if (end + 1 < n) {
+                result[end + 1] -= seats;
+            }
+        }
+        for (int i = 1; i < n; i++) {
+            result[i] += result[i - 1];
+        }
+        return result;
+    }
+
+    public int compareVersion(String version1, String version2) {
+        String[] s1 = version1.split("\\.");
+        String[] s2 = version2.split("\\.");
+
+        int len1 = s1.length;
+        int len2 = s2.length;
+
+        for (int i = 0; i < len1 || i < len2; i++) {
+            int a1 = 0;
+            int a2 = 0;
+            if (i < len1) {
+                a1 = Integer.parseInt(s1[i]);
+            }
+            if (i < len2) {
+                a2 = Integer.parseInt(s2[i]);
+            }
+            if (a1 > a2) {
+                return 1;
+            } else if (a1 < a2) {
+                return -1;
+            }
+        }
+
+        return 0;
+    }
+
     public static void main(String[] args) {
         var app = new Solution();
-        int[] arr = new int[]{1, 4, 2, 5, 3};
-        var a = app.sumOddLengthSubarrays1(arr);
+//        int[] arr = new int[]{1, 4, 2, 5, 3};
+        var a = app.compareVersion("7.5.2.4", "7.5.3");
         System.out.println(a);
     }
 }
