@@ -76,7 +76,7 @@ public class Solution {
              * 其余为一般情况
              * wordWidth : 当前行单词总长度;
              * spaceWidth : 当前行空格总长度;
-             * spaceItem : 往下取整后的单位空格长度
+             * avgSpace : 往下取整后的单位空格长度
              */
             int wordWidth = cur - (cnt - 1);
             int spaceWidth = maxWidth - wordWidth;
