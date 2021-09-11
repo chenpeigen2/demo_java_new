@@ -40,6 +40,8 @@ public class Solution {
             // 补齐最后一个1模式下缺少的1
             // 1 0 0 0 0
             //[1] -> [0] 少了一位数
+            // 把自己算进去
+            // 需要配合决策树观看才好理解
             if (offset == 0){
                 ans++;
             }
@@ -49,7 +51,7 @@ public class Solution {
     }
 
     public static void main(String[] args) {
-        var a = new Solution().findIntegers(8);
+        var a = new Solution().findIntegers(5);
         System.out.println(a);
     }
 }
