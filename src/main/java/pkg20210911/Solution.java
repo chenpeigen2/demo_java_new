@@ -31,6 +31,7 @@ public class Solution {
             int offset = i - 1;
             cur = (n >> offset) & 1;
 
+            // 1 包括0 ，单身0不包括1
             if (cur == 1) {
                 ans += f[i][0];
             }
