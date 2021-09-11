@@ -37,6 +37,8 @@ public class Solution {
             if (cur == 1 && pre == 1) break;
 
             // 补齐最后一个1模式下缺少的1
+            // 1 0 0 0 0
+            //[1] -> [0] 少了一位数
             if (offset == 0){
                 ans++;
             }
