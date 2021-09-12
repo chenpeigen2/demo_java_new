@@ -2,6 +2,7 @@ package jdkversions.jdk16;
 
 public class LocalEnumsAndInterfaceDemo {
 
+    // do not confuse with inners
     public static void main(String[] args) {
 
         interface Hello {
@@ -30,5 +31,6 @@ public class LocalEnumsAndInterfaceDemo {
         record WTFR() {
 
         }
+
     }
 }
