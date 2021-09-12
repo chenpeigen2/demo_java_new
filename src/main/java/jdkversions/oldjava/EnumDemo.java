@@ -1,14 +1,15 @@
 package jdkversions.oldjava;
 
-public enum EnumDemo {
+import java.io.Serializable;
+
+
+// can't extend but can implementation
+public enum EnumDemo implements Serializable {
     A(1), B, C, D, E;
 
     // same as class
     public static final int a = 12;
 
-    EnumDemo() {
-
-    }
 
     // same as class
     public static void hello() {
@@ -19,4 +20,9 @@ public enum EnumDemo {
     EnumDemo(int a) {
 
     }
+
+    EnumDemo() {
+
+    }
+
 }
