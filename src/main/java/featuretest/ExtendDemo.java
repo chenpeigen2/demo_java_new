@@ -4,12 +4,13 @@ package featuretest;
 class BASE {
     public int x = 123;
 
-    public void a() {
-        System.out.println("super a");
-        this.b();
-    }
+//    public void a() {
+//        System.out.println("super a");
+//        this.b();
+//    }
 
     public void b() {
+        System.out.println(this.x);
         System.out.println("super b");
     }
 }
@@ -18,6 +19,7 @@ class Sub extends BASE {
     public int x = 234;
 
     public void b() {
+        System.out.println(x);
         System.out.println("fuck you");
     }
 }
@@ -27,10 +29,13 @@ public class ExtendDemo {
 
     public static void main(String[] args) {
 
-        // method 遵循原型链
-        // field 不遵循原型链
-        Sub app = new Sub();
-        app.a();
+        // method 遵循原型链 先从this -> super
+        // field 在函数中遵循原型链，先从this找起->super
+
+        // this 永远是this
+        BASE app = new Sub();
+        app.b();
+        // field 不遵循原型链 ， 主要是你的声明有相关{也可以理解成为另外一个原型链，this直接被覆盖成声明的this???}
         System.out.println(app.x);
     }
 }
