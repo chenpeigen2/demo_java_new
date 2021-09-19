@@ -54,11 +54,11 @@ public class Solution {
                         arr[index++] = v;
                     }
                 } else {
-                    if (m.getOrDefault(v / 2, -1) > 0) {
-                        m.put(v, m.get(v) - 1);
-                        m.put(v / 2, m.get(v / 2) - 1);
-                        arr[index++] = v / 2;
-                    }
+//                    if (m.getOrDefault(v / 2, -1) > 0) {
+//                        m.put(v, m.get(v) - 1);
+//                        m.put(v / 2, m.get(v / 2) - 1);
+//                        arr[index++] = v / 2;
+//                    }
                     if (m.getOrDefault(v * 2, -1) > 0) {
                         m.put(v, m.get(v) - 1);
                         m.put(v * 2, m.get(v * 2) - 1);
