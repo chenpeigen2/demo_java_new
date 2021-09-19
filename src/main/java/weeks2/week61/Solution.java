@@ -73,11 +73,77 @@ public class Solution {
         return arr;
     }
 
-    public static void main(String[] args) {
-        int[] changed = new int[]{6, 3, 0, 1};
-        var result = new Solution().findOriginalArray(changed);
-        for (int i = 0; i < result.length; i++) {
-            System.out.println(result[i]);
+//    [[2,3,6],[8,9,8],[5,9,7],[8,9,1],[2,9,2],[9,10,6],[7,10,10],[6,7,9],[4,9,7],[2,3,1]]
+
+    public long maxTaxiEarnings(int n, int[][] rides) {
+        this.n = n;
+        Arrays.sort(rides, new Comparator<int[]>() {
+            @Override
+            public int compare(int[] o1, int[] o2) {
+                if (o1[0] - o2[0] > 0) {
+                    return 1;
+                } else if (o1[0] == o2[0]) {
+                    return o1[1] - o2[0];
+                }
+                return -1;
+            }
+        });
+        search(rides, 0, 0);
+        return maxvalue;
+    }
+
+    long maxvalue = 0;
+    long curValue = 0;
+    int n;
+
+    public void search(int[][] rides, int index, int lastEndpoint) {
+        if (index == rides.length) {
+            if (maxvalue < curValue) {
+                maxvalue = curValue;
+            }
+        } else {
+            if (canChoose(lastEndpoint, rides[index][0], rides[index][1])) {
+                curValue = curValue + rides[index][1] - rides[index][0] + rides[index][2];
+                search(rides, index + 1, rides[index][1]);
+                curValue = curValue - rides[index][1] + rides[index][0] - rides[index][2];
+            }
+            search(rides, index + 1, lastEndpoint);
         }
+
+    }
+
+    public boolean canChoose(int lastEndpoint, int startPoint, int endPoint) {
+        if (lastEndpoint <= startPoint && startPoint <= n && endPoint <= n) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+
+//        10
+//                [[2,3,6],[8,9,8],[5,9,7],[8,9,1],[2,9,2],[9,10,6],[7,10,10],[6,7,9],[4,9,7],[2,3,1]]
+
+        int[][] rides = new int[][]{
+                {2, 3, 6},
+                {8, 9, 8},
+                {5, 9, 7},
+                {8, 9, 1},
+                {2, 9, 2},
+                {9, 10, 6},
+                {7, 10, 10},
+                {6, 7, 9},
+                {4, 9, 7},
+                {2, 3, 1}
+        };
+        int n = 10;
+        var app = new Solution();
+        var result = app.maxTaxiEarnings(n, rides);
+        System.out.println(result);
+//        int[] changed = new int[]{6, 3, 0, 1};
+//        var result = new Solution().findOriginalArray(changed);
+//        for (int i = 0; i < result.length; i++) {
+//            System.out.println(result[i]);
+//        }
     }
 }
