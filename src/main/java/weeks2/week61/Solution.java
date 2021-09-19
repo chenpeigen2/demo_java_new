@@ -40,24 +40,41 @@ public class Solution {
                 return new int[0];
             }
         }
-        for (; i < changed.length && index < arr.length; i++) {
+
+        for (; i < changed.length; i++) {
             int v = changed[i];
-            if (m.getOrDefault(v, -1) > 0) {
-                if (m.getOrDefault(v * 2, -1) <= 0) {
-                    return new int[0];
-                } else if (m.getOrDefault(v * 2, -1) > 0) {
-                    m.put(v, m.get(v) - 1);
-                    m.put(v * 2, m.get(v * 2) - 1);
-                    arr[index++] = v;
+
+            if (m.getOrDefault(v, -1) > 0 && index < arr.length) {
+                if (v % 2 != 0) {
+                    if (m.getOrDefault(v * 2, -1) <= 0) {
+                        return new int[0];
+                    } else if (m.getOrDefault(v * 2, -1) > 0) {
+                        m.put(v, m.get(v) - 1);
+                        m.put(v * 2, m.get(v * 2) - 1);
+                        arr[index++] = v;
+                    }
+                } else {
+                    if (m.getOrDefault(v / 2, -1) > 0) {
+                        m.put(v, m.get(v) - 1);
+                        m.put(v / 2, m.get(v / 2) - 1);
+                        arr[index++] = v / 2;
+                    }
+                    if (m.getOrDefault(v * 2, -1) > 0) {
+                        m.put(v, m.get(v) - 1);
+                        m.put(v * 2, m.get(v * 2) - 1);
+                        arr[index++] = v;
+                    }
                 }
             }
+        }
+        if (index != arr.length) {
+            return new int[0];
         }
         return arr;
     }
 
-
     public static void main(String[] args) {
-        int[] changed = new int[]{0, 0, 0, 0};
+        int[] changed = new int[]{6, 3, 0, 1};
         var result = new Solution().findOriginalArray(changed);
         for (int i = 0; i < result.length; i++) {
             System.out.println(result[i]);
