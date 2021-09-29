@@ -22,11 +22,23 @@ public class Solution {
             int a = Math.max(t * i - ls, 0);
 
             // to right sum should deliver (n - i - 1) * t [we all need]
-            int b = Math.max((n - i - 1) * t - rs, 0);
+            int b = Math.max((n - 1 - i) * t - rs, 0);
+
+            System.out.println(a + "   " + b);
 
             ans = Math.max(ans, a + b);
+
             ls += ms[i];
         }
         return ans;
     }
+
+
+    public static void main(String[] args) {
+        int[] arr = new int[]{0, 3, 0};
+        var app = new Solution();
+        app.findMinMoves(arr);
+    }
+
+
 }
