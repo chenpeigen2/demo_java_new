@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/demo_java.iml" filepath="$PROJECT_DIR$/demo_java.iml" />
+      <module fileurl="file://$PROJECT_DIR$/nacos/macos-simple-demo/macos-simple-demo.iml" filepath="$PROJECT_DIR$/nacos/macos-simple-demo/macos-simple-demo.iml" />
     </modules>
   </component>
 </project>
