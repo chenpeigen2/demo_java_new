@@ -36,9 +36,9 @@ public class Solution {
         int res = divideDetail(a, b);
 
         if (sign > 0) {
-            return (int) res;
+            return res;
         }
-        return (int) -res;
+        return -res;
     }
 
     private int divideDetail(long a, long b) {
