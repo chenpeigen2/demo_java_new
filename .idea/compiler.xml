@@ -6,7 +6,7 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="macos-simple-demo" />
+        <module name="nacos-simple-demo" />
         <module name="gson-mod" />
       </profile>
     </annotationProcessing>
@@ -14,7 +14,7 @@
       <module name="demo_java" target="17" />
       <module name="gson-mod" target="17" />
       <module name="gson-module" target="17" />
-      <module name="macos-simple-demo" target="17" />
+      <module name="nacos-simple-demo" target="17" />
     </bytecodeTargetLevel>
   </component>
 </project>

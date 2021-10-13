@@ -10,7 +10,7 @@
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>macos-simple-demo</artifactId>
+    <artifactId>nacos-simple-demo</artifactId>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
