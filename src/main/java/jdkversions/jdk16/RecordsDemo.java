@@ -1,7 +1,5 @@
 package jdkversions.jdk16;
 
-import pkg20210922.ListNode;
-
 import java.util.Objects;
 
 record RecordsDemo(int x, int y) {
