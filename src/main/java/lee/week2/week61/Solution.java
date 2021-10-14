@@ -1,4 +1,4 @@
-package weeks2.week61;
+package lee.week2.week61;
 
 import java.util.*;
 
