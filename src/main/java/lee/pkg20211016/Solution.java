@@ -3,6 +3,7 @@ package lee.pkg20211016;
 import java.util.ArrayList;
 import java.util.List;
 
+//七沢みあ
 public class Solution {
     List<String> ans = new ArrayList<>();
     String s;
