@@ -19,6 +19,33 @@ public class Solution {
         return arr;
     }
 
+
+//    Comparison of Stack and Deque methods
+//    Stack Method	Equivalent Deque Method
+//    push(e)	addFirst(e)
+//    pop()	removeFirst()
+//    peek()	getFirst()
+
+    public int[] nextGreaterElement1(int[] nums1, int[] nums2) {
+        int n = nums1.length, m = nums2.length;
+        Deque<Integer> d = new ArrayDeque<>();
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i = m - 1; i >= 0; i--) {
+            int x = nums2[i];
+            while (!d.isEmpty() && d.peek() <= x) {
+                d.pop();
+            }
+            map.put(x, d.isEmpty() ? -1 : d.peek());
+            d.push(x);
+        }
+        int[] ans = new int[n];
+        for (int i = 0; i < n; i++) {
+            ans[i] = map.get(nums1[i]);
+        }
+        return ans;
+    }
+
     public static void main(String[] args) {
         var app = new Solution();
         var result = app.nextGreaterElement(new int[]{4, 1, 2}, new int[]{1, 3, 4, 2});
