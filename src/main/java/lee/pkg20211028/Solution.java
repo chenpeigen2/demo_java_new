@@ -19,20 +19,22 @@ public class Solution {
         }
 
         int[] cur = new int[10];
-        out:
         for (int x : s) {
             Arrays.fill(cur, 0);
-
             while (x != 0) {
                 cur[x % 10]++;
                 x /= 10;
             }
-            for (int i = 0; i < 10; i++) {
-                if (cur[i] != cnts[i]) continue out;
-            }
+            boolean flag = Arrays.equals(cnts, cur);
+            if (!flag) continue;
             return true;
-
         }
         return false;
+    }
+
+    public static void main(String[] args) {
+        var result = new Solution().reorderedPowerOf2(1);
+
+        System.out.println(result);
     }
 }
