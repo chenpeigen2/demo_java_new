@@ -4,30 +4,18 @@ import java.math.BigInteger;
 import java.util.List;
 
 public class Solution {
-    public List<Integer> majorityElement(int[] nums) {
-        return null;
-    }
-
-    public static void main(String[] args) {
-
-        Long a;
-        a = null;
-
-        System.out.println(a);
-
-
-//        int a = 1;
-//        switch (a) {
-//            case 1:
-//            case 2:
-//            case 3:
-//                System.out.println("111111111");
-//                break;
-//            case 4:
-//            case 5:
-//            case 6:
-//                System.out.println("22222222222222");
-//                break;
-//        }
+    public int[] plusOne(int[] digits) {
+        for (int i = digits.length - 1; i >= 0; i--) {
+            if (digits[i] < 9) {
+                digits[i] += 1;
+                for (int j = i + 1; j < digits.length; j++) {
+                    digits[j] = 0;
+                }
+                return digits;
+            }
+        }
+        int[] arr = new int[digits.length + 1];
+        arr[0] = 1;
+        return arr;
     }
 }
