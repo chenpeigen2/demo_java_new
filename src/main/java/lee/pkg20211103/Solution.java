@@ -1,5 +1,6 @@
 package lee.pkg20211103;
 
+import java.util.Comparator;
 import java.util.PriorityQueue;
 
 public class Solution {
@@ -37,5 +38,22 @@ public class Solution {
             }
         }
         return res;
+    }
+
+
+    public static void main(String[] args) {
+        PriorityQueue<Integer> p = new PriorityQueue<>(new Comparator<Integer>() {
+            @Override
+            public int compare(Integer o1, Integer o2) {
+                return o2-o1;
+            }
+        });
+        p.add(1);
+        p.add(3);
+        p.add(2);
+
+        System.out.println(p.poll());
+        System.out.println(p.poll());
+        System.out.println(p.poll());
     }
 }
