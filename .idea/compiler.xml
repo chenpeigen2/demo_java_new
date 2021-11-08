@@ -12,9 +12,9 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="demo_java" target="17" />
-      <module name="gson-mod" target="17" />
+      <module name="gson-mod" target="16" />
       <module name="gson-module" target="17" />
-      <module name="nacos-simple-demo" target="17" />
+      <module name="nacos-simple-demo" target="16" />
     </bytecodeTargetLevel>
   </component>
 </project>
