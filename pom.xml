@@ -23,6 +23,7 @@
     <modules>
         <module>nacos/nacos-simple-demo</module>
         <module>json/gson-mod</module>
+        <module>http/okhttp</module>
     </modules>
 
     <properties>

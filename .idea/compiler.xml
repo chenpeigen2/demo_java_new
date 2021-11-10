@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="nacos-simple-demo" />
+        <module name="okhttp" />
         <module name="gson-mod" />
       </profile>
     </annotationProcessing>
@@ -15,6 +16,7 @@
       <module name="gson-mod" target="16" />
       <module name="gson-module" target="17" />
       <module name="nacos-simple-demo" target="16" />
+      <module name="okhttp" target="17" />
     </bytecodeTargetLevel>
   </component>
 </project>

@@ -5,6 +5,7 @@
       <module fileurl="file://$PROJECT_DIR$/demo_java.iml" filepath="$PROJECT_DIR$/demo_java.iml" />
       <module fileurl="file://$PROJECT_DIR$/json/gson-mod/gson-mod.iml" filepath="$PROJECT_DIR$/json/gson-mod/gson-mod.iml" />
       <module fileurl="file://$PROJECT_DIR$/nacos/nacos-simple-demo/nacos-simple-demo.iml" filepath="$PROJECT_DIR$/nacos/nacos-simple-demo/nacos-simple-demo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/http/okhttp/okhttp.iml" filepath="$PROJECT_DIR$/http/okhttp/okhttp.iml" />
     </modules>
   </component>
 </project>
