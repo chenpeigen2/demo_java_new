@@ -24,7 +24,7 @@
         <module>nacos/nacos-simple-demo</module>
         <module>json/gson-mod</module>
         <module>http/okhttp</module>
-        <module>kotlin/Material01</module>
+        <module>kotlin/coroutine</module>
     </modules>
 
     <properties>
