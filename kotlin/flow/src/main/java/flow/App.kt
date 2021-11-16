@@ -1,9 +1,8 @@
 package flow
 
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.runBlocking
 
 //上流函数
 fun simpleFlow() = flow {
@@ -15,15 +14,29 @@ fun simpleFlow() = flow {
     }
 }
 
-suspend fun main() {
-    println(Thread.currentThread().id)
-
-    runBlocking {
-        simpleFlow().collect {
-            println("hello")
-        }
+fun main() = runBlocking<Unit> {
+    // this: CoroutineScope
+    launch {
+        // 在 runBlocking 作用域中启动一个新协程
+        delay(1000L)
+        println("World! ${Thread.currentThread().name}")
     }
-
+    simpleFlow().collect {
+        println("Hello, ${Thread.currentThread().name}")
+    }
     println("ending")
-
 }
+
+//runBlocking 是会阻塞主线程的，直到 runBlocking 内部全部子任务执行完毕，才会继续执行下一步的操作！
+
+
+//fun main() {
+//    runBlocking {
+//        launch {
+//            // 在后台启动一个新的协程并继续
+//            delay(3000L)
+//            println("World!")
+//        }
+//    }
+//    println("Hello,")
+//}
