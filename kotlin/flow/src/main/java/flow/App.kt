@@ -8,18 +8,22 @@ import kotlinx.coroutines.runBlocking
 //上流函数
 fun simpleFlow() = flow {
     for (i in 1..3) {
-        delay(10000)
+        println(Thread.currentThread().id)
+        println("====")
+        delay(1000)
         emit(i)
     }
 }
 
-fun main() {
-    runBlocking {
-        //下流接收数据
-        simpleFlow().collect {
-            println(it)
-        }
+suspend fun main() {
+    println(Thread.currentThread().id)
 
-        println("finished")
+    runBlocking {
+        simpleFlow().collect {
+            println("hello")
+        }
     }
+
+    println("ending")
+
 }
