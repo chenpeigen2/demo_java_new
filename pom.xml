@@ -25,6 +25,7 @@
         <module>json/gson-mod</module>
         <module>http/okhttp</module>
         <module>kotlin/coroutine</module>
+        <module>kotlin/flow</module>
     </modules>
 
     <properties>
