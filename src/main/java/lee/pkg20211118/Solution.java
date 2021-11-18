@@ -8,7 +8,7 @@ public class Solution {
         dfs(root);
         return ans;
     }
-
+    // 有头 且 有尾 这才是 带放回值 的递归的定义
     int dfs(TreeNode root) {
         if (root == null) return 0;
         int leftSum = dfs(root.left);
