@@ -9,6 +9,19 @@ public class Solution {
         return dfs1(root, 1);
     }
 
+    int dfs1(Node node, int depth) {
+        if (node == null) return 0;
+        if (node.children.size() == 0) {
+            return depth;
+        }
+        int ans = 1;
+        for (int i = 0; i < node.children.size(); i++) {
+            int tmp = dfs1(node.children.get(i), depth + 1);
+            ans = Math.max(ans, tmp);
+        }
+        return ans;
+    }
+
     public int maxDepth1(Node root) {
         if (root == null) return 0;
         int ans = 0;
@@ -18,16 +31,6 @@ public class Solution {
         return ans + 1;
     }
 
-    int dfs1(Node node, int depth) {
-        if (node == null) return 0;
-        // 叶子节点
-        if (node.children == null) return depth;
-        int ans = 1;
-        for (int i = 0; i < node.children.size(); i++) {
-            ans = Math.max(ans, dfs1(node.children.get(i), depth + 1));
-        }
-        return ans;
-    }
 
     int dfs(Node node) {
         if (node == null) return 0;
