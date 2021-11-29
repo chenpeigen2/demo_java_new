@@ -15,9 +15,7 @@ public class kthSmallestPrimeFraction {
             }
         }
 
-        Collections.sort(frac, (x, y) -> {
-            return x[0] * y[1] - y[0] * x[1];
-        });
+        frac.sort((x, y) -> x[0] * y[1] - y[0] * x[1]);
 
         return frac.get(k - 1);
     }
@@ -37,4 +35,23 @@ public class kthSmallestPrimeFraction {
         return q.poll();
     }
 
+    public int[] kthSmallestPrimeFraction2(int[] arr, int k) {
+        int n = arr.length;
+        // ascend sequence
+        PriorityQueue<int[]> pq = new PriorityQueue<>((x, y) -> arr[x[0]] * arr[y[1]] - arr[y[0]] * arr[x[1]]);
+
+        for (int j = 1; j < n; ++j) {
+            pq.offer(new int[]{0, j});
+        }
+
+        for (int i = 1; i < k; i++) {
+            int[] frac = pq.poll();
+            int x = frac[0];
+            int y = frac[1];
+            if (x + 1 < y) {
+                pq.offer(new int[]{x + 1, y});
+            }
+        }
+        return new int[]{arr[pq.peek()[0]], arr[pq.peek()[1]]};
+    }
 }
