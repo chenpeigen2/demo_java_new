@@ -28,6 +28,7 @@
         <module>kotlin/flow</module>
         <module>spi/serviceprovider</module>
         <module>encrypt/aes</module>
+        <module>encrypt/rsa</module>
     </modules>
 
     <properties>
