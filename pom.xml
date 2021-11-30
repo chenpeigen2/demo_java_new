@@ -27,6 +27,7 @@
         <module>kotlin/coroutine</module>
         <module>kotlin/flow</module>
         <module>spi/serviceprovider</module>
+        <module>encrypt/aes</module>
     </modules>
 
     <properties>
