@@ -12,6 +12,11 @@ public class Solution {
         return ans;
     }
 
+    public int numWaterBottles1(int n, int m) {
+        int cnt = n / (m - 1);
+        return n % (m - 1) == 0 ? n + cnt - 1 : n + cnt;
+    }
+
     public static void main(String[] args) {
         var app = new Solution();
         var ans = app.numWaterBottles(9, 3);
