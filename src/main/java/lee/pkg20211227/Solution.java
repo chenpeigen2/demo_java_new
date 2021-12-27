@@ -14,6 +14,7 @@ public class Solution {
             while (ages[left] <= 0.5 * age + 7) ++left;
             // ages[right] <= age
             while (right + 1 < n && ages[right + 1] <= age) ++right;
+            // and x was in [left , right] , so
             ans += (right - left);
         }
         return ans;
