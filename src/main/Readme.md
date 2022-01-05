@@ -23,10 +23,10 @@ Defines the Preferences API.
 -[x]java.rmi
 Defines the Remote Method Invocation (RMI) API.
 
-java.scripting
+-[x]java.scripting
 Defines the Scripting API.
 
-java.se
+-[x]java.se
 Defines the API of the Java SE Platform.
 
 java.security.jgss
