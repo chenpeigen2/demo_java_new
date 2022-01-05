@@ -10,20 +10,25 @@ java.instrument
 Defines services that allow agents to instrument programs running on the JVM.
 -[x]java.logging
 Defines the Java Logging API.
+
 java.management
 Defines the Java Management Extensions (JMX) API.
 java.management.rmi
 Defines the RMI connector for the Java Management Extensions (JMX) Remote API.
+
 java.naming
 Defines the Java Naming and Directory Interface (JNDI) API.
+
 java.net.http
 Defines the HTTP Client and WebSocket APIs.
-java.prefs
+
+-[xx]java.prefs
 Defines the Preferences API.
+
 -[x]java.rmi
 Defines the Remote Method Invocation (RMI) API.
 
--[x]java.scripting
+-[xx]java.scripting
 Defines the Scripting API.
 
 -[x]java.se
