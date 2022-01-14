@@ -97,48 +97,6 @@ public class DownloadEUtil {
         System.out.println(Thread.currentThread().getId());
     }
 
-    private void executeSync(final String url, final String destFileDir, final String destFileName, final OnDownloadListener listener) throws IOException, InterruptedException {
-        httpRequest = HttpRequest.newBuilder().uri(URI.create(url))
-                .GET().build();
-
-        httpResponse = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofInputStream());
-
-        InputStream is = httpResponse.body();
-
-        byte[] buf = new byte[2048];
-        int len;
-        FileOutputStream fos = null;
-        File dir = new File(destFileDir);
-        if (!dir.exists()) {
-            dir.mkdirs();
-        }
-        File file = new File(dir, destFileName);
-
-        try {
-            long total = Long.parseLong(httpResponse.headers().map().get("content-length").get(0));
-            fos = new FileOutputStream(file);
-            long sum = 0;
-            while ((len = is.read(buf)) != -1) {
-                fos.write(buf, 0, len);
-                sum += len;
-                int progress = (int) (sum * 1.0f / total * 100);
-                //下载中更新进度条
-                listener.onDownloading(progress);
-            }
-            fos.flush();
-            //下载完成
-            listener.onDownloadSuccess(file);
-        } catch (Exception e) {
-
-        }
-
-        System.out.println(httpResponse.headers().
-
-                toString());
-        System.out.println(httpResponse.headers().map().get("content-length").get(0));
-
-    }
-
     public interface OnDownloadListener {
 
         /**
