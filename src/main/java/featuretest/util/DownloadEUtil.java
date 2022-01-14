@@ -61,6 +61,7 @@ public class DownloadEUtil {
 
                     System.out.println(Thread.currentThread().toString());
                     System.out.println(Thread.currentThread().getId());
+                    System.out.println("==============async up=====================");
                     try {
                         fos = new FileOutputStream(file);
                         long sum = 0;
@@ -92,7 +93,7 @@ public class DownloadEUtil {
                     }
                 }).join();
 
-        System.out.println();
+        System.out.println("==============main bellow=====================");
         System.out.println(Thread.currentThread().toString());
         System.out.println(Thread.currentThread().getId());
     }
