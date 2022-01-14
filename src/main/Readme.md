@@ -13,7 +13,7 @@ Defines the Java Logging API.
 
 java.management
 Defines the Java Management Extensions (JMX) API.
-java.management.rmi
+-[x]java.management.rmi
 Defines the RMI connector for the Java Management Extensions (JMX) Remote API.
 
 java.naming
