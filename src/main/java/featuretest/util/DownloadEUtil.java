@@ -47,15 +47,10 @@ public class DownloadEUtil {
         httpRequest = HttpRequest.newBuilder().uri(URI.create(url))
                 .GET().build();
         httpClient.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofInputStream())
-                .thenApply(new Function<HttpResponse<InputStream>, InputStream>() {
-                    @Override
-                    public InputStream apply(HttpResponse<InputStream> inputStreamHttpResponse) {
-                        System.out.println(Thread.currentThread().getId());
-                        System.out.println("=============");
-                        return inputStreamHttpResponse.body();
-                    }
-                }).thenAccept(is -> {
+                .thenAccept(response -> {
                     byte[] buf = new byte[2048];
+                    InputStream is = response.body();
+                    long total = Long.parseLong(response.headers().map().get("content-length").get(0));
                     int len;
                     FileOutputStream fos = null;
                     File dir = new File(destFileDir);
@@ -73,14 +68,27 @@ public class DownloadEUtil {
                             fos.write(buf, 0, len);
                             sum += len;
                             //下载中更新进度条
+                            int progress = (int) (sum * 1.0f / total * 100);
+                            //下载中更新进度条
+                            listener.onDownloading(progress);
                         }
                         fos.flush();
                         //下载完成
                         listener.onDownloadSuccess(file);
 
-
                     } catch (Exception e) {
-
+                        listener.onDownloadFailed(e);
+                    } finally {
+                        try {
+                            if (is != null) {
+                                is.close();
+                            }
+                            if (fos != null) {
+                                fos.close();
+                            }
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
                     }
                 }).join();
 
@@ -131,7 +139,7 @@ public class DownloadEUtil {
 
     }
 
-    private interface OnDownloadListener {
+    public interface OnDownloadListener {
 
         /**
          * 下载成功之后的文件
@@ -159,6 +167,21 @@ class App {
         var url =
                 "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fc-ssl.duitang.com%2Fuploads%2Fitem%2F201911%2F03%2F20191103153147_xymks.jpeg&refer=http%3A%2F" +
                         "%2Fc-ssl.duitang.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1644727911&t=2073433f685b0645a376f6d6dd8a79c6";
-        downloadEUtil.download(url, "test", "hello.jpg", null);
+        downloadEUtil.download(url, "test", "hello.jpg", new DownloadEUtil.OnDownloadListener() {
+            @Override
+            public void onDownloadSuccess(File file) {
+                System.out.println(file.getPath() + "/" + file.getName());
+            }
+
+            @Override
+            public void onDownloading(int progress) {
+                System.out.println(progress);
+            }
+
+            @Override
+            public void onDownloadFailed(Exception e) {
+                e.printStackTrace();
+            }
+        });
     }
 }
