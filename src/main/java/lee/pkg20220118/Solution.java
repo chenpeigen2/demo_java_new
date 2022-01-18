@@ -13,7 +13,7 @@ public class Solution {
         for (int i = 1; i < timePoints.size(); i++) {
             ans = Math.min(ans, getMinutes(timePoints.get(i)) - getMinutes(timePoints.get(i - 1)));
         }
-        ans = Math.min(ans,getMinutes(timePoints.get(0)) + 1440 - getMinutes(timePoints.get(timePoints.size()-1)));
+        ans = Math.min(ans, getMinutes(timePoints.get(0)) + 1440 - getMinutes(timePoints.get(timePoints.size() - 1)));
         return ans;
     }
 
