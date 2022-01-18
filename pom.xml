@@ -29,6 +29,7 @@
         <module>spi/serviceprovider</module>
         <module>encrypt/aes</module>
         <module>encrypt/rsa</module>
+        <module>rxjava/rxjava3</module>
     </modules>
 
     <properties>
