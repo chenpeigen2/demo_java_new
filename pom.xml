@@ -30,6 +30,7 @@
         <module>encrypt/aes</module>
         <module>encrypt/rsa</module>
         <module>rxjava/rxjava3</module>
+        <module>time/chrono</module>
     </modules>
 
     <properties>

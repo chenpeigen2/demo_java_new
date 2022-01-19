@@ -1,1 +1,0 @@
-inner interface default static , and no final

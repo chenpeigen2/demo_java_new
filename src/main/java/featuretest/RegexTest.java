@@ -31,4 +31,8 @@ public class RegexTest {
             System.out.println("NO MATCH");
         }
     }
+
+    interface C{
+        int a();
+    }
 }

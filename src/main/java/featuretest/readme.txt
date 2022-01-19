@@ -1,3 +1,18 @@
 // abstract final default sealed non-sealed
 
 class , interface , @interface , enum , record
+
+The java 4 knights
+final or not ?
+static or not ?
+permissions ?
+types [attr method with abstract or not]
+
+class 有 sealed abstract final修饰的特殊class
+
+接口的属性 默认 是public static final 且只能是 public static final
+接口的方法 除了 默认 静态 私有 方法 之外 可以写函数体 ，其它的就是public abstract
+内部接口默认是static 修饰的
+
+
+枚举类可以实现接口但是无法继承类，枚举类就是一个final类+private构造函数
