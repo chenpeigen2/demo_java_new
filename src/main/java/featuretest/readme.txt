@@ -16,3 +16,6 @@ class 有 sealed abstract final修饰的特殊class
 
 
 枚举类可以实现接口但是无法继承类，枚举类就是一个final类+private构造函数
+
+
+现在的是有本地的class 也有 内部的类
