@@ -32,7 +32,22 @@ public class RegexTest {
         }
     }
 
-    interface C{
-        int a();
-    }
+
 }
+
+enum C {
+    ;
+
+    int a() {
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        String str = "sdafsdafsadf";
+        System.out.println(str == str.intern());
+
+        System.out.println("=====================================================");
+        String str2 = new StringBuilder("ja").append("va1").toString();
+        System.out.println(str2 == str2.intern());//true
+    }
+};
