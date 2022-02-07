@@ -27,4 +27,10 @@ public class Solution {
         }
         return sb.toString();
     }
+
+    public static void main(String[] args) {
+        var app = new Solution();
+        var ans = app.longestDiverseString(7, 2, 1);
+        System.out.println(ans);
+    }
 }
