@@ -4,6 +4,7 @@ import java.util.ArrayDeque;
 import java.util.Queue;
 
 public class Solution {
+//    https://leetcode-cn.com/problems/number-of-enclaves/submissions/
     public int numEnclaves(int[][] g) {
         int m = g.length;
         int n = g[0].length;
