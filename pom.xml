@@ -31,6 +31,7 @@
         <module>encrypt/rsa</module>
         <module>rxjava/rxjava3</module>
         <module>time/chrono</module>
+        <module>boot/boot_demo</module>
     </modules>
 
     <properties>
