@@ -33,6 +33,7 @@
         <module>time/chrono</module>
         <module>boot/boot_demo</module>
         <module>reflects/anno</module>
+        <module>reflects/featuretest</module>
     </modules>
 
     <properties>
