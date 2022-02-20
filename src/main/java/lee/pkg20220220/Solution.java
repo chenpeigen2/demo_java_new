@@ -1,6 +1,7 @@
 package lee.pkg20220220;
 
 public class Solution {
+//    https://leetcode-cn.com/problems/1-bit-and-2-bit-characters/
     public boolean isOneBitCharacter(int[] bits) {
         int len = bits.length;
         if (bits[len - 1] != 0) return false;
