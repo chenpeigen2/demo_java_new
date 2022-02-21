@@ -23,5 +23,5 @@ class 有 sealed abstract final修饰的特殊class
 
 现在的是有本地的class 也有 内部的类
 
-// 5 4 3 3
+// 5 4 3 3 1(归于在方法里面去执行)
 // 3 field method block code area
