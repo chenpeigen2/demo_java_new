@@ -25,3 +25,13 @@ class 有 sealed abstract final修饰的特殊class
 
 // 5 4 3 3 1(归于在方法里面去执行)
 // 3 field method block code area
+
+
+
+
+java.lang
+java.lang.annotation
+java.lang.constant
+java.lang.module
+java.lang.ref
+java.lang.reflect
