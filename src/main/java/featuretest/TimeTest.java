@@ -5,7 +5,7 @@ import java.util.Date;
 import java.util.TimeZone;
 
 public class TimeTest {
-    // DateFormat TimeZone
+    // DateFormat TimeZone Calendar
     public static void main(String[] args) throws InterruptedException {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         sdf.setTimeZone(TimeZone.getTimeZone("GMT+8"));
