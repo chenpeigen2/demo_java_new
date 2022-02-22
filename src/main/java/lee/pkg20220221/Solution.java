@@ -93,7 +93,11 @@ public class Solution {
                         time[ni] = t + 1;
                         force[ni].add(f);
                     } else if (time[ni] == t + 1) {
+                        // 两边同时 fall
                         force[ni].add(f);
+                    }else{
+                        // L.L
+                        // already fall
                     }
                 }
             }
