@@ -10,10 +10,10 @@ import java.util.TimeZone;
 class BASE {
     public int x = 123;
 
-//    public void a() {
-//        System.out.println("super a");
-//        this.b();
-//    }
+    public void a() {
+        System.out.println("super a");
+        this.b();
+    }
 
     public void b() {
         System.out.println(this.x);
@@ -22,7 +22,7 @@ class BASE {
 }
 
 class Sub extends BASE {
-//    public int x = 234;
+    public int x = 234;
 
     public void b() {
         System.out.println(x);
@@ -39,9 +39,10 @@ public class ExtendDemo {
         // field 在函数中遵循原型链，先从this找起->super
 
         // this 永远是this
-        Sub app = new Sub();
-        app.b();
-        // field 不遵循原型链 ， 主要是你的声明有相关{也可以理解成为另外一个原型链，this直接被覆盖成声明的this???}
+        BASE app = new Sub();
+        app.a();
         System.out.println(app.x);
+//        // field 不遵循原型链 ， 主要是你的声明有相关{也可以理解成为另外一个原型链，this直接被覆盖成声明的this???}
+//        System.out.println(app.x);
     }
 }
