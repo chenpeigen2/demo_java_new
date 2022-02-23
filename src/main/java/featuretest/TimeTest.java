@@ -1,8 +1,7 @@
 package featuretest;
 
 import java.text.SimpleDateFormat;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
@@ -85,5 +84,22 @@ public class TimeTest {
         // 12:计算两个日期间的天数的周数
         long until = localDate.until(minusDate, ChronoUnit.WEEKS);
         System.out.println("相差的周数:" + until);
+
+
+        zoneTime();
+    }
+
+    static void zoneTime() {
+
+
+        ZoneId zoneId = ZoneId.of("UTC+7");
+
+        ZonedDateTime zd = ZonedDateTime.now(zoneId);
+        System.out.println(zd);
+
+        // ok we get it
+        var zd1 = ZonedDateTime.of(LocalDateTime.now(), zoneId);
+
+        System.out.println(zd1);
     }
 }
