@@ -35,6 +35,18 @@ public class TimeTest {
         jdk8time();
     }
 
+
+//  1  java.time
+//    The main API for dates, times, instants, and durations.
+//    java.time.chrono
+//    Generic API for calendar systems other than the default ISO.
+//  2          java.time.format
+//    Provides classes to print and parse dates and times.
+//  3         java.time.temporal
+//    Access to date and time using fields and units, and date time adjusters.
+//  4   java.time.zone
+//    Support for time-zones and their rules.
+
     static void jdk8time() {
 
         // 01:获取当前时间
