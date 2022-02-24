@@ -35,6 +35,7 @@
         <module>reflects/anno</module>
         <module>reflects/featuretest</module>
         <module>pref/preftest</module>
+        <module>kotlin/basic</module>
     </modules>
 
     <properties>
