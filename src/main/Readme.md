@@ -2,12 +2,15 @@ java.base
 Defines the foundational APIs of the Java SE Platform.
 java.compiler
 Defines the Language Model, Annotation Processing, and Java Compiler APIs.
-java.datatransfer
+
+-[x]java.datatransfer
 Defines the API for transferring data between and within applications.
 -[x]java.desktop
 Defines the AWT and Swing user interface toolkits, plus APIs for accessibility, audio, imaging, printing, and JavaBeans.
+
 java.instrument
 Defines services that allow agents to instrument programs running on the JVM.
+
 -[x]java.logging
 Defines the Java Logging API.
 
@@ -22,13 +25,13 @@ Defines the Java Naming and Directory Interface (JNDI) API.
 java.net.http
 Defines the HTTP Client and WebSocket APIs.
 
--[xx]java.prefs
+-[xP]java.prefs
 Defines the Preferences API.
 
 -[x]java.rmi
 Defines the Remote Method Invocation (RMI) API.
 
--[xx]java.scripting
+-[xP]java.scripting
 Defines the Scripting API.
 
 -[x]java.se
