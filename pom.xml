@@ -36,6 +36,7 @@
         <module>reflects/featuretest</module>
         <module>pref/preftest</module>
         <module>kotlin/basic</module>
+        <module>database/mongo</module>
     </modules>
 
     <properties>
