@@ -14,8 +14,9 @@ public class MongoUtils {
 
     // basics ---fuck
     public static void getClient() {
+        String uri = "mongodb://admin:123456@localhost:27017/?maxPoolSize=20&w=majority";
 
-        MongoClient mongoClient = MongoClients.create(("mongodb://localhost:27017"));
+        MongoClient mongoClient = MongoClients.create(uri);
         List<Integer> books = Arrays.asList(27464, 747854);
         Document person = new Document("_id", "jo2")
                 .append("name", "Jo Bloggs1")
@@ -24,7 +25,6 @@ public class MongoUtils {
                         .append("state", "MA1")
                         .append("zip", 123456))
                 .append("books", books);
-
 
         MongoDatabase database = mongoClient.getDatabase("Examples");
 
