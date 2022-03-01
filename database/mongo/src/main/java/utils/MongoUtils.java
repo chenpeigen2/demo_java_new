@@ -12,7 +12,7 @@ import java.util.List;
 
 public class MongoUtils {
 
-    private final static String IP = "localhost";
+    private final static String IP = "101.201.81.221";
 
     // basics ---fuck
     public static void getClient() {
@@ -29,6 +29,7 @@ public class MongoUtils {
                 .append("books", books);
 
         MongoDatabase database = mongoClient.getDatabase("Examples");
+
 
         MongoCollection<Document> cl = database.getCollection("people");
         cl.insertOne(person);
