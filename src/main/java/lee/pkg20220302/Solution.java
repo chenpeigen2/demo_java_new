@@ -28,6 +28,7 @@ public class Solution {
         Set<Long> set = new HashSet<>();
         //将与长度相关的边界值也纳入考虑，即将「长度为 n - 1 n−1 的回文串最大值（99...9999...99）」和「长度为 n + 1 n+1 的回文串最小值（10...0110...01）」也纳入考虑
         // 10 the case
+        // 不是n+1/2 就是n/2
         set.add((long) Math.pow(10, (len - 1)) - 1);
         set.add((long) Math.pow(10, len) + 1);
 
@@ -61,7 +62,7 @@ public class Solution {
 
     public static void main(String[] args) {
         var app = new Solution();
-        var ans = app.nearestPalindromic("10");
+        var ans = app.nearestPalindromic("1");
 //        System.out.println(ans);
     }
 }
