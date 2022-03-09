@@ -1,6 +1,7 @@
 package lee.pkg20220308;
 
 import java.util.Arrays;
+import java.util.TreeSet;
 
 public class Solution {
     //    https://leetcode-cn.com/problems/plates-between-candles/
@@ -53,7 +54,35 @@ public class Solution {
         for (int i = 0; i < queries.length; i++) {
             int x = r[queries[i][0]];
             int y = l[queries[i][1]];
-            ans[i] = (x != -1 && y != -1 && x < y) ? sum[y] -sum[x] : 0;
+            ans[i] = (x != -1 && y != -1 && x < y) ? sum[y] - sum[x] : 0;
+        }
+        return ans;
+    }
+
+    public int[] platesBetweenCandles2(String s, int[][] queries) {
+        // 用treeset存储所有蜡烛的位置
+        // 查找的时候找到最左边的蜡烛和最右边的蜡烛
+        // 中间的和可以使用前缀和预处理
+        TreeSet<Integer> treeSet = new TreeSet<>();
+        int[] preSums = new int[s.length()];
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '|') {
+                treeSet.add(i);
+                preSums[i] = i - 1 >= 0 ? preSums[i - 1] : 0;
+            } else {
+                preSums[i] = i - 1 >= 0 ? (preSums[i - 1] + 1) : 1;
+            }
+        }
+
+        int[] ans = new int[queries.length];
+        for (int i = 0; i < queries.length; i++) {
+            int[] q = queries[i];
+            Integer left = treeSet.ceiling(q[0]);
+            Integer right = treeSet.floor(q[1]);
+            if (left != null && right != null && left < right) {
+                ans[i] = preSums[right] - preSums[left];
+            }
         }
         return ans;
     }
