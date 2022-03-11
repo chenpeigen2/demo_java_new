@@ -39,12 +39,20 @@ class Main {
         closure()
     }
 
-    private static def closure() {
+    static def closure() {
         var f = { x ->
             print("xxxxxx")
             println(x)
         }
-        f.call(1)
+
+        var f1 = {
+            println("call 1")
+        }
+//        f.call(1)
+
+        f.andThen(f1).andThen {
+            println("call 2")
+        }.call(1)
 
         DefaultGroovyMethods.downto(12, 1) {
             println(it)
