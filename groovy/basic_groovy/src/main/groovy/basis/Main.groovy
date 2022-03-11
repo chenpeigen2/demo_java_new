@@ -1,8 +1,11 @@
 package basis
 
 import groovy.json.JsonSlurper
+import org.codehaus.groovy.runtime.DefaultGroovyMethods
 
 class Main {
+
+
     static void main(String[] args) {
         def str1 = '单引号'
         def str2 = "双引号"
@@ -31,11 +34,28 @@ class Main {
 
         println(lst.class)
         lst.each { println(it) }
-//        println(lst.class.name)
 
 
+        closure()
+    }
 
+    private static def closure() {
+        var f = { x ->
+            print("xxxxxx")
+            println(x)
+        }
+        f.call(1)
 
+        DefaultGroovyMethods.downto(12, 1) {
+            println(it)
+        }
+
+        12.downto(1) {
+            println(it)
+        }
+
+        println(1 * 2)
+        println("1" * 2)
     }
 
     private def method1(int a, int b) {
