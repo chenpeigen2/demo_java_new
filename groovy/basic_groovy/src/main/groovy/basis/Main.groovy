@@ -64,6 +64,11 @@ class Main {
 
         println(1 * 2)
         println("1" * 2)
+
+
+        def name = '六号表哥'
+        def str4 = "say hello to ${name}"
+
     }
 
     private def method1(int a, int b) {
