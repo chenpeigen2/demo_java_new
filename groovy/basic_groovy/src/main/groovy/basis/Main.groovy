@@ -1,5 +1,7 @@
 package basis
 
+import groovy.json.JsonSlurper
+
 class Main {
     static void main(String[] args) {
         def str1 = '单引号'
@@ -20,6 +22,20 @@ class Main {
         print(map1.getClass().name)
 
         System.out.println("hello from java we are fucking amazing")
+
+        var zzz = 234;
+        println zzz
+
+        def jsonSlurper = new JsonSlurper()
+        def lst = jsonSlurper.parseText('{ "List": [2, 3, 4, 5] }')
+
+        println(lst.class)
+        lst.each { println(it) }
+//        println(lst.class.name)
+
+
+
+
     }
 
     private def method1(int a, int b) {
