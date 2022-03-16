@@ -26,6 +26,7 @@ public class AllOne {
         tt.left = hh;
     }
 
+    // if the node 升迁完了，那它应该润了，remove了
     void clear(Node node) {
         if (node.set.size() == 0) {
             node.left.right = node.right;
@@ -36,7 +37,9 @@ public class AllOne {
     public void inc(String key) {
         if (map.containsKey(key)) {
             Node node = map.get(key);
+            // 马上就要升迁了。。。
             node.set.remove(key);
+            // 我现在有多少
             int cnt = node.cnt;
             Node next = null;
             if (node.right.cnt == cnt + 1) {
@@ -48,8 +51,10 @@ public class AllOne {
                 node.right.left = next;
                 node.right = next;
             }
+
             next.set.add(key);
             map.put(key, next);
+
             clear(node);
         } else {
             Node node = null;
@@ -62,6 +67,7 @@ public class AllOne {
                 hh.right.left = node;
                 hh.right = node;
             }
+
             node.set.add(key);
             map.put(key, node);
         }
@@ -69,6 +75,7 @@ public class AllOne {
 
     public void dec(String key) {
         Node node = map.get(key);
+        //匹配level，因为能-1了所以level肯定-1了
         node.set.remove(key);
         int cnt = node.cnt;
         if (cnt == 1) {
