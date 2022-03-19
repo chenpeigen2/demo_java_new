@@ -21,6 +21,7 @@ public class Query {
     /**
      * the service
      */
+    @Getter
     private Service service;
 
     /**
@@ -43,7 +44,7 @@ public class Query {
     /**
      * load the service we are calling
      */
-    void loadService() {
+    public void loadService() {
         if (!checkNullable()) return;
         service = ServiceHelper.getService(config.getSID(), ServiceType.DEFAULT);
         config.setService(service);
