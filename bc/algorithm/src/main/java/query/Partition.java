@@ -22,8 +22,8 @@ public class Partition {
         // init the query and the service
         query = new Query();
         query.setConfig(config);
+        // init the service and make the config set the service (opt)
         query.loadService();
-
 
     }
 }

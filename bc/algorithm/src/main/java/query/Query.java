@@ -42,6 +42,15 @@ public class Query {
     }
 
     /**
+     * @return key ids the node we are monitoring
+     */
+    public String[] ids() {
+        // fist it should load the service
+        loadService();
+        return service.ids();
+    }
+
+    /**
      * load the service we are calling
      */
     public void loadService() {
