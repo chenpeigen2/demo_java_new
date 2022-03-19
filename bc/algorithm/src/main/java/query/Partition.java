@@ -26,5 +26,7 @@ public class Partition {
         // init the service and make the config set the service (opt)
         query.loadService();
 
+        // we find all the ids
+        String[] ids = query.ids();
     }
 }
