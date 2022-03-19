@@ -11,6 +11,9 @@ import java.util.List;
 
 public class Partition {
 
+    /**
+     * the ids that the user can reach ,so it should be recognized as keys
+     */
     private String[] ids;
 
     @Getter
@@ -39,4 +42,6 @@ public class Partition {
         // we then find the answers
         List<Node> queries = query.queries(Arrays.stream(cut_ids).toList());
     }
+
+
 }
