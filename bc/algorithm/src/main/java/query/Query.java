@@ -4,6 +4,7 @@ import entity.Node;
 import lombok.Getter;
 import lombok.Setter;
 import service.Service;
+import service.ServiceHelper;
 import service.SimpleService;
 
 import java.util.ArrayList;
@@ -44,7 +45,7 @@ public class Query {
      */
     void loadService() {
         if (!checkNullable()) return;
-        service = new SimpleService(config.getSID());
+        service = ServiceHelper.getService(config.getSID());
         config.setService(service);
     }
 
