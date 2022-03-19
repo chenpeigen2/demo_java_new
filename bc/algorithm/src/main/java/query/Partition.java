@@ -41,7 +41,13 @@ public class Partition {
         String[] cut_ids = ShuffleUtils.randomChoose(ids, config);
         // we then find the answers
         List<Node> queries = query.queries(Arrays.stream(cut_ids).toList());
+        analyze(queries);
     }
 
+    /**
+     * @param queries the given queries to analyze
+     */
+    public void analyze(List<Node> queries) {
 
+    }
 }
