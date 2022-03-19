@@ -3,6 +3,7 @@ package query;
 import config.Config;
 import entity.Node;
 import lombok.Getter;
+import lombok.NonNull;
 import lombok.Setter;
 import service.Service;
 import service.ServiceHelper;
@@ -15,8 +16,8 @@ public class Query {
     /**
      * the config
      */
+    @NonNull
     @Getter
-    @Setter
     private Config config;
 
     /**
@@ -24,6 +25,10 @@ public class Query {
      */
     @Getter
     private Service service;
+
+    public Query(@NonNull Config config) {
+        this.config = config;
+    }
 
     /**
      * @param keys the given query keys
