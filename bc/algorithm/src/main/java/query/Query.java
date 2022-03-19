@@ -1,8 +1,10 @@
 package query;
 
 import entity.Node;
+import lombok.Getter;
+import lombok.Setter;
 import service.Service;
-import service.ServiceHelper;
+import service.SimpleService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,32 +13,39 @@ public class Query {
     /**
      * the config
      */
-    private final Config config;
+    @Getter
+    @Setter
+    private Config config;
 
     /**
      * the service
      */
-    private final Service service;
-
-    /**
-     * constructor the Query
-     */
-    public Query() {
-        config = new Config();
-        config.config(0);
-        service = ServiceHelper.getService(config.getSID());
-    }
+    private Service service;
 
     /**
      * @param keys the given query keys
      * @return we find all the data,and prepare the partition
      */
     List<Node> queries(List<String> keys) {
+        // fist it should load the service
+        loadService();
+
         List<Node> query = new ArrayList<>();
         keys.forEach(key -> {
             Node node = service.query(key);
             query.add(node);
         });
+
         return query;
+    }
+
+    void loadService() {
+        if (!checkNullable()) return;
+        service = new SimpleService(config.getSID());
+    }
+
+    boolean checkNullable() {
+        if (config == null) throw new IllegalArgumentException("please config");
+        return service == null;
     }
 }
