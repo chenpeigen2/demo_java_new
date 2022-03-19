@@ -1,6 +1,7 @@
 package query;
 
 import lombok.Data;
+import service.Service;
 
 import java.util.List;
 
@@ -34,6 +35,11 @@ public class Config {
      * if we want to query the data,we first should get the keys so that we can fnd this node
      */
     private List<String> NODES_KEYS;
+
+    /**
+     * the service represent this config
+     */
+    private Service service;
 
     /**
      * @param SID the service id

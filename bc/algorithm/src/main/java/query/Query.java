@@ -42,6 +42,7 @@ public class Query {
     void loadService() {
         if (!checkNullable()) return;
         service = new SimpleService(config.getSID());
+        config.setService(service);
     }
 
     boolean checkNullable() {
