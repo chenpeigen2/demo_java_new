@@ -1,8 +1,13 @@
 package query;
 
 import config.Config;
+import entity.Node;
 import lombok.Getter;
 import lombok.NonNull;
+import utils.ShuffleUtils;
+
+import java.util.Arrays;
+import java.util.List;
 
 public class Partition {
 
@@ -29,6 +34,9 @@ public class Partition {
         query.loadService();
         // we find all the ids
         if (ids == null) ids = query.ids();
-        // then we need to
+        // then we need to get cut ids
+        String[] cut_ids = ShuffleUtils.randomChoose(ids, config);
+        // we then find the answers
+        List<Node> queries = query.queries(Arrays.stream(cut_ids).toList());
     }
 }
