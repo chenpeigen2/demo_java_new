@@ -1,8 +1,5 @@
 package service;
 
-import lombok.Data;
-import service.Service;
-
 public abstract class AbsService implements Service {
 
     /**
