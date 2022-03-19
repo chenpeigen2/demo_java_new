@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import service.Service;
 import service.ServiceHelper;
+import service.ServiceType;
 import service.SimpleService;
 
 import java.util.ArrayList;
@@ -45,7 +46,7 @@ public class Query {
      */
     void loadService() {
         if (!checkNullable()) return;
-        service = ServiceHelper.getService(config.getSID());
+        service = ServiceHelper.getService(config.getSID(), ServiceType.DEFAULT);
         config.setService(service);
     }
 
