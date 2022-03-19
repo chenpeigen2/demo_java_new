@@ -45,7 +45,7 @@ public class Query {
      * load the service we are calling
      */
     public void loadService() {
-        if (!checkNullable()) return;
+        if (!isNull()) return;
         service = ServiceHelper.getService(config.getSID(), ServiceType.DEFAULT);
         config.setService(service);
     }
@@ -53,7 +53,7 @@ public class Query {
     /**
      * @return true if the service ,false service is not null
      */
-    boolean checkNullable() {
+    private boolean isNull() {
         if (config == null) throw new IllegalArgumentException("please config");
         return service == null;
     }
