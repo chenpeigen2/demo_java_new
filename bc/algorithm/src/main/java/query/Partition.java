@@ -1,17 +1,18 @@
 package query;
 
 import lombok.Getter;
+import lombok.NonNull;
 
 public class Partition {
 
     @Getter
-    private Config config;
+    @NonNull
+    private final Config config;
 
     @Getter
     private Query query;
 
-    public Partition(Config config) {
-        if (config == null) throw new IllegalArgumentException("config must apply");
+    public Partition(@NonNull Config config) {
         this.config = config;
     }
 

@@ -1,19 +1,21 @@
 package service;
 
+import lombok.NonNull;
+
 /**
- * class for acess the service
+ * class for access the service
  */
 public class ServiceHelper {
     private static Service service;
 
     private static ServiceType mType;
 
-    public static Service getService(int sid, ServiceType type) {
+    public static Service getService(int sid, @NonNull ServiceType type) {
         if (service == null || mType != type) createService(sid, type);
         return service;
     }
 
-    private static void createService(int sid, ServiceType type) {
+    private static void createService(int sid, @NonNull ServiceType type) {
         if (sid == -1) throw new IllegalArgumentException("wrong sid");
         switch (type) {
             case DEFAULT -> {
