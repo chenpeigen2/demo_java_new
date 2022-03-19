@@ -1,10 +1,8 @@
 package query;
 
-import query.Transform;
-
 import java.util.List;
 
-public abstract class AbsTransformImpl implements Transform {
+public class Config {
 
     /**
      * the value threshold that value 0 < x <= 1
@@ -38,7 +36,6 @@ public abstract class AbsTransformImpl implements Transform {
         config(default_threshold, SID, default_time_interval);
     }
 
-    @Override
     public void config(int threshold, int SID, int time_interval) {
         this.threshold = threshold;
         this.SID = SID;

@@ -19,7 +19,7 @@ public class Query {
      * @param keys the given query keys
      * @return we find all the data,and prepare the partition
      */
-    List<Node> query(List<String> keys) {
+    List<Node> queries(List<String> keys) {
         List<Node> query = new ArrayList<>();
         keys.forEach(key -> {
             Node node = service.query(key);
