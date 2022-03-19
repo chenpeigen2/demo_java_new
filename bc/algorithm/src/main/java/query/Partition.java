@@ -19,6 +19,11 @@ public class Partition {
      * the core method
      */
     public void domMethod() {
+        // init the query and the service
         query = new Query();
+        query.setConfig(config);
+        query.loadService();
+
+
     }
 }
