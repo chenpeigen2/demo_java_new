@@ -8,11 +8,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Query {
+    /**
+     * the config
+     */
+    private final Config config;
 
+    /**
+     * the service
+     */
     private final Service service;
 
+    /**
+     * constructor the Query
+     */
     public Query() {
-        service = ServiceHelper.getService(0);
+        config = new Config();
+        config.config(0);
+        service = ServiceHelper.getService(config.getSID());
     }
 
     /**

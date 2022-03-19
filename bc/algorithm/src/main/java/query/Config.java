@@ -1,7 +1,13 @@
 package query;
 
+import lombok.Data;
+
 import java.util.List;
 
+/**
+ * the system configs
+ */
+@Data
 public class Config {
 
     /**
@@ -20,7 +26,7 @@ public class Config {
     private int SID;
 
     /**
-     * the cnt of the node
+     * the cnt of the nodes
      */
     private int NODE_COUNT;
 
@@ -29,13 +35,20 @@ public class Config {
      */
     private List<String> NODES_KEYS;
 
-
+    /**
+     * @param SID the service id
+     */
     public void config(int SID) {
         int default_threshold = -1;
         int default_time_interval = -1;
         config(default_threshold, SID, default_time_interval);
     }
 
+    /**
+     * @param threshold     value 0 < x <= 1
+     * @param SID           service id
+     * @param time_interval time interval
+     */
     public void config(int threshold, int SID, int time_interval) {
         this.threshold = threshold;
         this.SID = SID;
