@@ -1,4 +1,4 @@
-package query;
+package config;
 
 import lombok.Data;
 import service.Service;

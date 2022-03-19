@@ -1,5 +1,6 @@
 package query;
 
+import config.Config;
 import lombok.Getter;
 import lombok.NonNull;
 

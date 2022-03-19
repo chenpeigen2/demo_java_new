@@ -1,5 +1,11 @@
 package utils;
 
-public class ShuffleUtils {
+import config.Config;
 
+public class ShuffleUtils {
+    public static Config config;
+
+    public static String[] randomChoose(String[] ids, Config config) {
+        return null;
+    }
 }

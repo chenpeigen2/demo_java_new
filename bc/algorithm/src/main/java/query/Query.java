@@ -1,5 +1,6 @@
 package query;
 
+import config.Config;
 import entity.Node;
 import lombok.Getter;
 import lombok.Setter;
