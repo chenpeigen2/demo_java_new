@@ -37,6 +37,7 @@
         <module>pref/preftest</module>
         <module>kotlin/basic</module>
         <module>database/mongo</module>
+        <module>bc/algorithm</module>
     </modules>
 
     <properties>
