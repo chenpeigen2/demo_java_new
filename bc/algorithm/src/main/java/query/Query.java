@@ -39,12 +39,18 @@ public class Query {
         return query;
     }
 
+    /**
+     * load the service we are calling
+     */
     void loadService() {
         if (!checkNullable()) return;
         service = new SimpleService(config.getSID());
         config.setService(service);
     }
 
+    /**
+     * @return true if the service ,false service is not null
+     */
     boolean checkNullable() {
         if (config == null) throw new IllegalArgumentException("please config");
         return service == null;

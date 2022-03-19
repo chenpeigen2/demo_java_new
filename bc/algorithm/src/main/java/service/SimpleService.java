@@ -1,19 +1,12 @@
 package service;
 
 import entity.Node;
-import service.AbsService;
 
 public class SimpleService extends AbsService {
 
 
     public SimpleService(int id) {
         super(id);
-    }
-
-    @Override
-    public void createService() {
-        // create the service
-        // TODO
     }
 
     /**
