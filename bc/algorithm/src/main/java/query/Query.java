@@ -69,7 +69,6 @@ public class Query {
      * @return true if the service ,false service is not null
      */
     private boolean isNull() {
-        if (config == null) throw new IllegalArgumentException("please config");
         return service == null;
     }
 }
