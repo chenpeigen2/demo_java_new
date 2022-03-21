@@ -4,7 +4,7 @@ import org.apache.commons.codec.digest.DigestUtils;
 
 public class MD5Utils {
     // 不带秘钥加密
-    public static String md5(String text) throws Exception {
+    public static String md5(String text) {
         // 加密后的字符串
         String md5str = DigestUtils.md5Hex(text);
         System.out.println("MD52加密后的字符串为:" + md5str + "\t长度：" + md5str.length());
@@ -19,7 +19,7 @@ public class MD5Utils {
      * @param md5密文
      */
     // 根据传入的密钥进行验证
-    public static boolean verify(String text, String md5) throws Exception {
+    public static boolean verify(String text, String md5) {
         String md5str = md5(text);
         if (md5str.equalsIgnoreCase(md5)) {
             System.out.println("MD5验证通过");
@@ -29,7 +29,7 @@ public class MD5Utils {
     }
 
     // 测试
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         // String str =
         // "181115.041650.10.88.168.148.2665.2419425653_1";181115.040908.10.88.181.118.3013.1655327821_1
         String str = "181115.040908.10.88.181.118.3013.1655327821_1";

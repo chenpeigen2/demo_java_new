@@ -4,10 +4,15 @@ import config.Config;
 import entity.Node;
 import lombok.Getter;
 import lombok.NonNull;
+import utils.MD5Utils;
+import utils.QuickQueue;
 import utils.ShuffleUtils;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
 
 public class Partition {
 
@@ -48,6 +53,14 @@ public class Partition {
      * @param queries the given queries to analyze
      */
     public void analyze(List<Node> queries) {
+        QuickQueue quickQueue = new QuickQueue();
+        // data 数据
+        queries.forEach(query -> {
+            quickQueue.inc(query.value());
+        });
 
+        int MAX_CNT = quickQueue.getMaxKeyCnt();
+        String DATA = quickQueue.getMaxKey();
+        String en = MD5Utils.md5(DATA);
     }
 }
