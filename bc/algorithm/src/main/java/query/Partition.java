@@ -1,14 +1,17 @@
 package query;
 
+import com.sun.net.httpserver.Authenticator;
 import config.Config;
 import entity.Node;
 import lombok.Getter;
 import lombok.NonNull;
 import utils.MD5Utils;
 import utils.QuickQueue;
+import utils.Response;
 import utils.ShuffleUtils;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,7 +36,7 @@ public class Partition {
     /**
      * the core method
      */
-    public void domMethod() {
+    public Response domMethod() {
         // init the query
         query = new Query(config);
         // init the service and make the config set the service (opt)
@@ -44,13 +47,15 @@ public class Partition {
         String[] cut_ids = ShuffleUtils.randomChoose(ids, config);
         // we then find the answers
         List<Node> queries = query.queries(Arrays.stream(cut_ids).toList());
-        analyze(queries);
+
+        // analyze
+        return analyze(queries);
     }
 
     /**
      * @param queries the given queries to analyze
      */
-    public String analyze(List<Node> queries) {
+    public Response analyze(List<Node> queries) {
         QuickQueue quickQueue = new QuickQueue();
 
         float len = queries.size();
@@ -66,19 +71,19 @@ public class Partition {
 
         float percent = MAX_CNT / len;
 
-        // no trust
         if (percent < 0.5f) {
-            // TODO
-
+            return Response.ErrorCode();
         }
 
-        // weak trust
         if (percent < config.getThreshold()) {
-
+            return Response.WeakErrorCode();
         }
 
         // then the answer is completely be trust
+        Map<String, String> m = new HashMap<>() {{
+            put(en, DATA);
+        }};
+        return Response.SuccessCode(m);
 
-        return null;
     }
 }
