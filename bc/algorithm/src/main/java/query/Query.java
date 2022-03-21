@@ -17,7 +17,7 @@ public class Query {
      */
     @NonNull
     @Getter
-    private Config config;
+    private final Config config;
 
     /**
      * the service
