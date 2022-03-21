@@ -9,10 +9,8 @@ import utils.QuickQueue;
 import utils.ShuffleUtils;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
 
 public class Partition {
 
@@ -52,8 +50,11 @@ public class Partition {
     /**
      * @param queries the given queries to analyze
      */
-    public void analyze(List<Node> queries) {
+    public String analyze(List<Node> queries) {
         QuickQueue quickQueue = new QuickQueue();
+
+        float len = queries.size();
+
         // data 数据
         queries.forEach(query -> {
             quickQueue.inc(query.value());
@@ -62,5 +63,22 @@ public class Partition {
         int MAX_CNT = quickQueue.getMaxKeyCnt();
         String DATA = quickQueue.getMaxKey();
         String en = MD5Utils.md5(DATA);
+
+        float percent = MAX_CNT / len;
+
+        // no trust
+        if (percent < 0.5f) {
+            // TODO
+
+        }
+
+        // weak trust
+        if (percent < config.getThreshold()) {
+
+        }
+
+        // then the answer is completely be trust
+
+        return null;
     }
 }
