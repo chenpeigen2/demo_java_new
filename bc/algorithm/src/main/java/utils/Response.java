@@ -2,6 +2,8 @@ package utils;
 
 import com.google.gson.Gson;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class Response extends ConcurrentHashMap<String, Object> {
@@ -52,9 +54,10 @@ public class Response extends ConcurrentHashMap<String, Object> {
     }
 
     public static void main(String[] args) {
-        var app = ErrorCode();
-        Gson gson = new Gson();
-        var str = gson.toJson(app);
-        System.out.println(str);
+        Map<String, String> m = new HashMap<>();
+        m.put("a", "b");
+        m.put("b", "c");
+        var str = SuccessCode(m);
+        System.out.println(new Gson().toJson(str));
     }
 }
