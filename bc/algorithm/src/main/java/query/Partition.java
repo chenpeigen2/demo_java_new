@@ -1,6 +1,5 @@
 package query;
 
-import com.sun.net.httpserver.Authenticator;
 import config.Config;
 import entity.Node;
 import lombok.Getter;
