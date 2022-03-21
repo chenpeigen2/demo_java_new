@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 public class AllOne {
+//    https://leetcode-cn.com/problems/all-oone-data-structure/
     class Node {
         int cnt;
         Set<String> set = new HashSet<>();
