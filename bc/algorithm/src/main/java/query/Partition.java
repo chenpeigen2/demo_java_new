@@ -58,6 +58,7 @@ public class Partition {
         QuickQueue quickQueue = new QuickQueue();
 
         float len = queries.size();
+        System.out.println(len);
 
         // data 数据
         queries.forEach(query -> {

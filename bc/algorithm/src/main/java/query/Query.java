@@ -56,9 +56,9 @@ public class Query {
             query.add(node);
             latch.countDown();
         }));
-        System.out.println(query);
         // await
         latch.await();
+        System.out.println(query);
         // shutdown the pool
         if (!pool.isShutdown()) pool.shutdown();
         return query;
