@@ -54,7 +54,7 @@ public class Partition {
     /**
      * @param queries the given queries to analyze
      */
-    public Response analyze(List<Node> queries) {
+    private Response analyze(List<Node> queries) {
         QuickQueue quickQueue = new QuickQueue();
 
         float len = queries.size();

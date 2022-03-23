@@ -25,8 +25,7 @@ public class SimpleService extends AbsService {
     @Override
     public String[] ids() {
         int sid = getSid();
-
-        // TODO
-        return null;
+        // simulation for only for a test
+        return new String[]{"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"};
     }
 }
