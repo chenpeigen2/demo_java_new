@@ -36,7 +36,7 @@ public class Query {
     /**
      * temporary define the thread counts
      */
-    private static int DEFAULT_LEN = 12;
+    private static final int DEFAULT_LEN = 12;
 
     /**
      * @param keys the given query keys
@@ -51,13 +51,11 @@ public class Query {
         List<Node> query = new CopyOnWriteArrayList<>();
         // use the countdownLatch
         final CountDownLatch latch = new CountDownLatch(keys.size());
-        keys.forEach(key -> {
-            pool.submit(() -> {
-                Node node = service.query(key);
-                query.add(node);
-                latch.countDown();
-            });
-        });
+        keys.forEach(key -> pool.submit(() -> {
+            Node node = service.query(key);
+            query.add(node);
+            latch.countDown();
+        }));
         // await
         latch.await();
         return query;
