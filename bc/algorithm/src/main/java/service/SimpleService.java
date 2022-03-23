@@ -15,8 +15,9 @@ public class SimpleService extends AbsService {
      */
     @Override
     public Node query(String key) {
-        // TODO
-        return null;
+        // simulation for only for a test
+        Node node = new Node(key, "data-success");
+        return node;
     }
 
     /**

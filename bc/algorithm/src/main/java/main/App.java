@@ -7,6 +7,7 @@ public class App {
 
     public static void main(String[] args) {
         Config config = new Config();
+        // we only should set the three elements
         config.setSID(1);
         config.setThreshold(0.8f);
         config.setTime_interval(1000);
