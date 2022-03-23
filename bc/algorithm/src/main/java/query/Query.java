@@ -9,8 +9,8 @@ import service.Service;
 import service.ServiceHelper;
 import service.ServiceType;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -48,7 +48,7 @@ public class Query {
         loadService();
         ExecutorService pool = Executors.newFixedThreadPool(DEFAULT_LEN);
         // query
-        List<Node> query = new CopyOnWriteArrayList<>();
+        List<Node> query = new ArrayList<>();
         // use the countdownLatch
         final CountDownLatch latch = new CountDownLatch(keys.size());
         keys.forEach(key -> pool.submit(() -> {
@@ -56,8 +56,11 @@ public class Query {
             query.add(node);
             latch.countDown();
         }));
+        System.out.println(query);
         // await
         latch.await();
+        // shutdown the pool
+        if (!pool.isShutdown()) pool.shutdown();
         return query;
     }
 

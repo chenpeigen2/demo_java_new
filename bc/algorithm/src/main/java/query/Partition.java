@@ -79,10 +79,9 @@ public class Partition {
         }
 
         // then the answer is completely be trust
-        Map<String, String> m = new HashMap<>() {{
-            put(en, DATA);
-        }};
-        return Response.SuccessCode(m);
+        Map<String, String> m = new HashMap<>();
+        m.put(en, DATA); //  but why
 
+        return Response.SuccessCode(m);
     }
 }
