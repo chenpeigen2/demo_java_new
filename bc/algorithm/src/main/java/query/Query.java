@@ -4,12 +4,16 @@ import config.Config;
 import entity.Node;
 import lombok.Getter;
 import lombok.NonNull;
+import lombok.SneakyThrows;
 import service.Service;
 import service.ServiceHelper;
 import service.ServiceType;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class Query {
     /**
@@ -30,19 +34,32 @@ public class Query {
     }
 
     /**
+     * temporary define the thread counts
+     */
+    private static int DEFAULT_LEN = 12;
+
+    /**
      * @param keys the given query keys
      * @return we find all the data,and prepare the partition
      */
+    @SneakyThrows
     List<Node> queries(List<String> keys) {
         // fist it should load the service
         loadService();
-
-        List<Node> query = new ArrayList<>();
+        ExecutorService pool = Executors.newFixedThreadPool(DEFAULT_LEN);
+        // query
+        List<Node> query = new CopyOnWriteArrayList<>();
+        // use the countdownLatch
+        final CountDownLatch latch = new CountDownLatch(keys.size());
         keys.forEach(key -> {
-            Node node = service.query(key);
-            query.add(node);
+            pool.submit(() -> {
+                Node node = service.query(key);
+                query.add(node);
+                latch.countDown();
+            });
         });
-
+        // await
+        latch.await();
         return query;
     }
 
