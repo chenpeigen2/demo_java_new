@@ -22,4 +22,17 @@ public class Solution {
 
         return ans;
     }
+
+    public static void main(String[] args) {
+        var app = new Solution();
+        int[][] arr = new int[][]{{100, 200, 100}, {200, 50, 200}, {100, 200, 100}};
+        var ans = app.imageSmoother(arr);
+
+        for (var an : ans) {
+            for (var a : an) {
+                System.out.print(a + " ");
+            }
+            System.out.println();
+        }
+    }
 }
