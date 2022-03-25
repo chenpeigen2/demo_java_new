@@ -5,6 +5,15 @@ public class Solution {
         return n == 0 ? 0 : n / 5 + trailingZeroes(n / 5);
     }
 
+    public int trailingZeroes1(int n) {
+        int ans = 0;
+        while (n > 0) {
+            n /= 5;
+            ans += n;
+        }
+        return ans;
+    }
+
     // 1 = 1
     // 1 2 = 2
     // 1 2 3 = 6
