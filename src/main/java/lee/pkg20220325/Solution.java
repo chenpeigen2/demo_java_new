@@ -1,6 +1,7 @@
 package lee.pkg20220325;
 
 public class Solution {
+    //    https://leetcode-cn.com/problems/factorial-trailing-zeroes/
     public int trailingZeroes(int n) {
         return n == 0 ? 0 : n / 5 + trailingZeroes(n / 5);
     }
