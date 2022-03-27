@@ -71,6 +71,8 @@ public class Partition {
 
         float percent = MAX_CNT / len;
 
+        System.out.println(MAX_CNT);
+
         if (percent < 0.5f) {
             return Response.ErrorCode();
         }
