@@ -1,6 +1,7 @@
 package utils;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -41,7 +42,7 @@ public class Response extends ConcurrentHashMap<String, Object> {
     }
 
     public static Response SuccessCode(Object data) {
-        Gson gson = new Gson();
+        Gson gson = new GsonBuilder().disableHtmlEscaping().create();
         return SuccessCode(gson.toJson(data));
     }
 
