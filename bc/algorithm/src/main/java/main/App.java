@@ -3,8 +3,6 @@ package main;
 import config.Config;
 import query.Partition;
 
-import java.util.concurrent.Executor;
-
 public class App {
 
     public static void main(String[] args) {

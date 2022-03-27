@@ -53,7 +53,9 @@ public class Query {
         final CountDownLatch latch = new CountDownLatch(keys.size());
         keys.forEach(key -> pool.submit(() -> {
             Node node = service.query(key);
-            query.add(node);
+            if (node != null) {
+                query.add(node);
+            }
             latch.countDown();
         }));
         // await

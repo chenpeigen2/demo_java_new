@@ -1,8 +1,19 @@
 package service;
 
+import com.google.gson.Gson;
 import entity.Node;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Map;
+
 public class SimpleService extends AbsService {
+
+    /**
+     * gson to standardize
+     */
+    volatile Gson gson = new Gson();
 
 
     public SimpleService(int id) {
@@ -15,15 +26,16 @@ public class SimpleService extends AbsService {
      */
     @Override
     public Node query(String key) {
-        // simulation for only for a test
-        System.out.println("""
-                key key key
-                """ + key);
-
-
-
-
-        Node node = new Node(key, "data-success");
+        Node node = null;
+        try (BufferedReader br = new BufferedReader(new FileReader("/Volumes/T7/demo_java/bc/algorithm/src/main/resources/" + key + ".json"))) {
+            while (!br.ready()) ;
+            Map<String, Object> m = gson.fromJson(br, Map.class);
+            node = new Node(key, m.get("data").toString());
+            System.out.println(node);
+            System.out.println("---");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         return node;
     }
 
