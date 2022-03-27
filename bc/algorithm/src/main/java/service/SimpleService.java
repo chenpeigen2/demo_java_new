@@ -16,6 +16,13 @@ public class SimpleService extends AbsService {
     @Override
     public Node query(String key) {
         // simulation for only for a test
+        System.out.println("""
+                key key key
+                """ + key);
+
+
+
+
         Node node = new Node(key, "data-success");
         return node;
     }
