@@ -9,6 +9,14 @@ import re
 # ? * +
 # [0,1] >=0 >=1
 
+# (...) （组合），匹配括号内的任意正则表达式，并标识出组合的开始和结尾
+
+# [...]
+
+# { .. }
+
+# |
+
 
 # re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match() 就返回 none。
 print(re.match('www', 'www.baidu.com'))
@@ -45,3 +53,15 @@ print(m)
 # 在字符串中找到正则表达式所匹配的所有子串，并返回一个列表，如果有多个匹配模式，则返回元组列表，如果没有找到匹配的，则返回空列表。
 pattern = re.compile(r'\d+')
 result1 = pattern.findall('runoob 123 google 456')
+result2 = pattern.findall('run88oob123google456', 0, 10)
+print(result1)
+print(result2)
+
+# 多个匹配模式，返回元组列表：
+result = re.findall(r'(\w+)=(\d+)', 'set width=20 and height=10')
+print(result)
+
+# re.finditer 和 findall 类似，在字符串中找到正则表达式所匹配的所有子串，并把它们作为一个迭代器返回。
+it = re.finditer(r"(\d+)", "12a32bc43jf3")
+for match in it:
+    print(match.group())
