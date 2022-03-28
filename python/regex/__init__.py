@@ -49,7 +49,10 @@ print("电话号码是: ", num)
 # 删除非数字(-)的字符串
 # \D       Matches any non-digit character; equivalent to [^\d].
 num = re.sub(r'\D', "", phone)
-print("电话号码是 : ", num)
+print("电话号码是1 : ", num)
+# 行为与 sub() 相同，但是返回一个元组 (字符串, 替换次数).
+num = re.subn(r'\D', "", phone)
+print("电话号码是1 : ", num)
 
 # compile 函数用于编译正则表达式，生成一个正则表达式（ Pattern ）对象，供 match() 和 search() 这两个函数使用。
 pattern = re.compile(r'\d+')
@@ -83,4 +86,6 @@ print(re.findall(r'\W', 'runoob,  runoob, runoob.'))
 
 print(re.split('a*', 'hello world'))
 
-# no test for func subn purge escape , so we need to
+# print(re.)
+
+# no test for func-// fullmatch purge escape -//, so we need to
