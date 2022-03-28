@@ -17,6 +17,7 @@ import re
 # lots of things
 
 # [...]
+# 用来表示一组字符,单独列出：[amk] 匹配 'a'，'m'或'k'
 
 # { .. }
 # {m} {m,n} {m,n}?
