@@ -1,1 +1,47 @@
-print("hello")
+import re
+
+# https://docs.python.org/zh-cn/3/library/re.html
+
+
+# . ^ $
+# random start tail
+
+# ? * +
+# [0,1] >=0 >=1
+
+
+# re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match() 就返回 none。
+print(re.match('www', 'www.baidu.com'))
+print(re.match('com', 'www.baidu.com'))
+# re.search 扫描整个字符串并返回第一个成功的匹配。
+print(re.search('www', 'www.runoob.com').span())  # 在起始位置匹配
+print(re.search('com', 'www.runoob.com').span())  # 不在起始位置匹配
+
+# re.match只匹配字符串的开始，如果字符串开始不符合正则表达式，则匹配失败，函数返回None；而re.search匹配整个字符串，直到找到一个匹配。
+
+
+# Python 的 re 模块提供了re.sub用于替换字符串中的匹配项。
+
+phone = '2004-959-559'  # 这是一个国外电话号码"
+# 删除字符串中的 Python注释
+num = re.sub(r'#.*$', "", phone)
+print("电话号码是: ", num)
+
+# 删除非数字(-)的字符串
+# \D       Matches any non-digit character; equivalent to [^\d].
+num = re.sub(r'\D', "", phone)
+print("电话号码是 : ", num)
+
+# compile 函数用于编译正则表达式，生成一个正则表达式（ Pattern ）对象，供 match() 和 search() 这两个函数使用。
+pattern = re.compile(r'\d+')
+m = pattern.match('one12twothree34four')
+print(m)
+m = pattern.match('one12twothree34four', 2, 10)
+print(m)
+m = pattern.match('one12twothree34four', 3, 10)
+print(m)
+
+# findall
+# 在字符串中找到正则表达式所匹配的所有子串，并返回一个列表，如果有多个匹配模式，则返回元组列表，如果没有找到匹配的，则返回空列表。
+pattern = re.compile(r'\d+')
+result1 = pattern.findall('runoob 123 google 456')
