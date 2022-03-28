@@ -1,4 +1,5 @@
 import re
+import string
 
 # https://docs.python.org/zh-cn/3/library/re.html
 
@@ -28,12 +29,22 @@ import re
 # 由 '\' 和一个字符组成的特殊序列在以下列出。
 # \w 只匹配 [a-zA-Z0-9_]
 # \W 这就等价于 [^a-zA-Z0-9_]
+# \d 匹配任意数字，等价于 [0-9].
+# \D 匹配任意非数字
 
 
 # re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match() 就返回 none。
 # re.match只匹配字符串的开始，如果字符串开始不符合正则表达式，则匹配失败，函数返回None；而re.search匹配整个字符串，直到找到一个匹配。
+# 如果 string 的 开始位置 能够找到这个正则样式的任意个匹配，就返回一个相应的 匹配对象。如果不匹配，就返回 None ；注意它与零长度匹配是不同的。
 print(re.match('www', 'www.baidu.com'))
 print(re.match('com', 'www.baidu.com'))
+print("=====================================")
+re.purge()
+pattern = re.compile("o[gh]")
+print(pattern.fullmatch("dog"))
+print(pattern.fullmatch("ogre"))
+print(pattern.match("ogre"))
+print(pattern.fullmatch("doggie", 1, 3))
 
 # re.search 扫描整个字符串并返回第一个成功的匹配。
 print(re.search('www', 'www.runoob.com').span())  # 在起始位置匹配
@@ -65,6 +76,7 @@ print(m)
 
 # findall 在字符串中找到正则表达式所匹配的所有子串，并返回一个列表，如果有多个匹配模式，则返回元组列表，如果没有找到匹配的，则返回空列表。
 pattern = re.compile(r'\d+')
+print(type(pattern), "==================")
 result1 = pattern.findall('runoob 123 google 456')
 result2 = pattern.findall('run88oob123google456', 0, 10)
 print(result1)
@@ -86,6 +98,15 @@ print(re.findall(r'\W', 'runoob,  runoob, runoob.'))
 
 print(re.split('a*', 'hello world'))
 
-# print(re.)
+# re.escape(pattern)
+# 转义 pattern 中的特殊字符。如果你想对任意可能包含正则表达式元字符的文本字符串进行匹配，它就是有用的。比如
+print(re.escape('https://www.python.org'))
+legal_chars = string.ascii_lowercase + string.digits + "!#$%&'*+-.^_`|~:"
+print('[%s]+' % re.escape(legal_chars))
 
-# no test for func-// fullmatch purge escape -//, so we need to
+digits_re = r'\d+'
+sample = '/usr/sbin/sendmail - 0 errors, 12 warnings'
+print(re.sub(digits_re, digits_re.replace('\\', r'\\'), sample))
+
+# 清除正则表达式的缓存。
+re.purge()
