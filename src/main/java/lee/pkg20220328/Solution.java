@@ -1,6 +1,7 @@
 package lee.pkg20220328;
 
 public class Solution {
+    //    https://leetcode-cn.com/problems/binary-number-with-alternating-bits/
     public boolean hasAlternatingBits(int n) {
         int k = -1;
         do {
