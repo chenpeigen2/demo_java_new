@@ -32,6 +32,9 @@ import string
 # \d 匹配任意数字，等价于 [0-9].
 # \D 匹配任意非数字
 
+# \A Matches only at the start of the string.
+# \Z Matches only at the end of the string.
+
 
 # re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match() 就返回 none。
 # re.match只匹配字符串的开始，如果字符串开始不符合正则表达式，则匹配失败，函数返回None；而re.search匹配整个字符串，直到找到一个匹配。
@@ -110,3 +113,5 @@ print(re.sub(digits_re, digits_re.replace('\\', r'\\'), sample))
 
 # 清除正则表达式的缓存。
 re.purge()
+
+print(re.search("(^hekk).*", "hekkdfff"))
