@@ -18,6 +18,27 @@ public class Solution {
         return Math.max(getCnt('T'), getCnt('F'));
     }
 
+    public int maxConsecutiveAnswers1(String Key, int k) {
+        char[] c = Key.toCharArray();
+        int left = 0, right = 0, max = 0, T = 0, F = 0;
+        while (right < c.length) {
+            if (c[right++] == 'T') {
+                T++;
+            } else {
+                F++;
+            }
+            while (T > k && F > k) {
+                if (c[left++] == 'T') {
+                    T--;
+                } else {
+                    F--;
+                }
+            }
+            max = Math.max(max, (right - left));
+        }
+        return max;
+    }
+
     int getCnt(char c) {
         int ans = 0;
         for (int i = 0, j = 0, cnt = 0; i < n; i++) {
