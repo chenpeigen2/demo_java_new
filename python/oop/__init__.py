@@ -51,7 +51,7 @@ print("In global scope:", spam)
 
 class Employee:
     # 类变量：类变量在整个实例化的对象中是公用的。类变量定义在类中且在函数体之外。类变量通常不作为实例变量使用。 static
-    empCount = 0
+    empCount = 0  # class variable shared by all instances
 
     def __init__(self, name, salary):
         self.name = name
@@ -154,3 +154,8 @@ if __name__ == '__main__':
     v1 = Vector(2, 10)
     v2 = Vector(5, -2)
     print(v1 + v2)
+
+    sum(i * i for i in range(10))
+    # for i in range(10)
+    value = (i * i for i in range(10))
+    print(sum(value))
