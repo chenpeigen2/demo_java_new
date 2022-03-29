@@ -22,3 +22,16 @@
 | Z    |                                                              |                                                              |                                                              |      |      |      |      |
 | _    |                                                              |                                                              |                                                              |      |      |      |      |
 
+> # 内置常量
+>
+> **False**
+>
+> **True**
+>
+> **None**
+>
+> **NotImplemented**
+>
+> **Ellipsis**
+>
+> **__debug__**
