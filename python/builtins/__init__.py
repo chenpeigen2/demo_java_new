@@ -42,6 +42,7 @@ if __name__ == '__main__':
     print(d.x)
     print()
 
+    # zip
     # 在多个迭代器上并行迭代，从每个迭代器返回一个数据项组成元组 (tuple)。
     v = zip(range(3), ['fee', 'fi', 'fo', 'fum'])
     # 与默认行为不同的是，它会检查可迭代对象的长度是否相同，如果不相同则触发ValueError 。
@@ -52,6 +53,18 @@ if __name__ == '__main__':
 
     for item in v:
         print(item, type(item))
+
+    # tuple
+    # iterable - - 要转换为元组的可迭代序列。
+    list1 = ['Google', 'Taobao', 'Runoob', 'Baidu']
+    tuple1 = tuple(list1)
+    print(tuple1)
+
+    # appendix
+    # 使用一对圆括号来表示空元组: ()
+    # 使用一个后缀的逗号来表示单元组: a, 或(a, )
+    # 使用以逗号分隔的多个项: a, b, c or (a, b, c)
+    # 使用内置的 tuple(): tuple() 或tuple(iterable)
 
 
 # Python不定长参数(*args、**kwargs含义)
