@@ -42,6 +42,17 @@ if __name__ == '__main__':
     print(d.x)
     print()
 
+    # 在多个迭代器上并行迭代，从每个迭代器返回一个数据项组成元组 (tuple)。
+    v = zip(range(3), ['fee', 'fi', 'fo', 'fum'])
+    # 与默认行为不同的是，它会检查可迭代对象的长度是否相同，如果不相同则触发ValueError 。
+    # v = zip(range(3), ['fee', 'fi', 'fo', 'fum'], strict=False)
+    # https: // docs.python.org / zh - cn / 3 / library / functions.html
+    print(type(v))
+    print(v)
+
+    for item in v:
+        print(item, type(item))
+
 
 # Python不定长参数(*args、**kwargs含义)
 
