@@ -26,6 +26,7 @@ public class Solution {
                 if (s.charAt(j) == c) cnt--;
                 j++;
             }
+            // []
             ans = Math.max(ans, i - j + 1);
         }
         return ans;
