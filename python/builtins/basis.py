@@ -1,0 +1,75 @@
+class A(object):
+    def __init__(self, num):
+        self.num = num
+        self.start_num = -1
+
+    def __iter__(self):
+        """
+        @summary: 迭代器，生成迭代对象时调用，返回值必须是对象自己,然后for可以循环调用next方法
+        """
+        print("__iter__")
+        return self
+
+    def __next__(self):
+        """
+        @summary: 每一次for循环都调用该方法（必须存在）
+        """
+        self.start_num += 1
+        if self.start_num >= self.num:
+            raise StopIteration()
+        return self.start_num
+
+
+if __name__ == '__main__':
+    # 内置函数range()常用于遍历数字序列，该函数可以生成算术级数：
+
+    # class range(stop)
+    # class range(start, stop[, step])
+    print(type(range(5)))
+    r1 = range(5)
+    print(r1.__len__())
+    print(len(r1))
+    print(r1.start, r1.stop, r1.step)
+    print('----')
+    for i in range(5):
+        print(i)
+
+    # for … in … 这个语句其实做了两件事。
+    # 第一件事是获得一个可迭代器，即调用了__iter__()函数。 第二件事是循环的过程，循环调用__next__()函数。
+    for i in A(10):
+        print(i)
+
+    # repr()函数将对象转化为供解释器读取的形式。
+    # https: // www.runoob.com / python / python - func - repr.html
+    # 参数：object 返回值：返回一个对象的 string 格式。
+    s = 'RUNOOB'
+    s1 = "RUNOOB"
+    print(repr(s))
+    print(repr(s1))
+
+    dict = {'a': 'b', 'c': 'd', 'e': 'f'}
+    dict = repr(dict)
+    print(dict)
+
+    # reversed函数返回一个反转的迭代器。
+    # https: // www.runoob.com / python3 / python3 - func - reversed.html
+    # 参数 seq -- 要转换的序列，可以是 tuple, string, list 或 range。
+    seqString = "abcdefg"
+    print(type(reversed(seqString)))
+    for x in reversed(seqString):
+        print(x)
+    # 字符串
+    seqString = 'Runoob'
+    print(list(reversed(seqString)))
+
+    # 元组
+    seqTuple = ('R', 'u', 'n', 'o', 'o', 'b')
+    print(list(reversed(seqTuple)))
+
+    # range
+    seqRange = range(5, 9)
+    print(list(reversed(seqRange)))
+
+    # 列表
+    seqList = [1, 2, 4, 3, 5]
+    print(list(reversed(seqList)))
