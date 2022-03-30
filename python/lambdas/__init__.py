@@ -24,3 +24,9 @@ if __name__ == '__main__':
     pairs = [(1, 'one'), (2, 'two'), (3, 'three'), (4, 'four')]
     pairs.sort(key=lambda pair: pair[1])
     print(pairs)
+
+    start = property(lambda self: object(), lambda self, v: None, lambda self: None)  # default
+    fuck = lambda a, b: a + b
+    v = fuck(1, 2)
+
+    print(v)
