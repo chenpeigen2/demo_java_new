@@ -73,3 +73,6 @@ if __name__ == '__main__':
     # 列表
     seqList = [1, 2, 4, 3, 5]
     print(list(reversed(seqList)))
+    # 返回number舍入到小数点后ndigits位精度的值。 如果ndigits被省略或为None，则返回最接近输入值的整数。
+    v = round(2.676, 2)
+    print(v)
