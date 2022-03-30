@@ -31,6 +31,8 @@ import string
 # \W 这就等价于 [^a-zA-Z0-9_]
 # \d 匹配任意数字，等价于 [0-9].
 # \D 匹配任意非数字
+# \s 匹配任何Unicode空白字符（包括 [ \t\n\r\f\v] ，还有很多其他字符，比如不同语言排版规则约定的不换行空格）。如果 ASCII 被设置，就只匹配 [ \t\n\r\f\v] 。
+# \S 匹配任何非空白字符。就是 \s 取非。如果设置了 ASCII 标志，就相当于 [^ \t\n\r\f\v] 。
 
 # \A Matches only at the start of the string.
 # \Z Matches only at the end of the string.
