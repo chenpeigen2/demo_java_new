@@ -77,6 +77,7 @@ public class Solution {
             vals.add(x);
         }
         Collections.sort(vals, (a, b) -> Math.abs(a) - Math.abs(b));
+        // 80 40 20 10
 
         for (int x : vals) {
             // do not meet demands
@@ -89,7 +90,7 @@ public class Solution {
 
     public static void main(String[] args) {
         var app = new Solution();
-        int[] arr = new int[]{4, -2, 2, -4};
+        int[] arr = new int[]{10, 20, 40, 80};
         var ans = app.canReorderDoubled(arr);
         System.out.println(ans);
     }
