@@ -77,7 +77,11 @@ if __name__ == '__main__':
     v = round(2.676, 2)
     print(v)
 
-    # pow(base, exp[, mod])
+    """
+    pow(base, exp[, mod])
+    返回 base 的 exp 次幂；如果 mod 存在，则返回 base 的 exp 次幂对 mod 
+    取余（比 pow(base, exp) % mod 更高效）。 两参数形式 pow(base, exp) 等价于乘方运算符: base**exp。
+    """
     print(pow(10, 2, mod=7))
     print(pow(38, -1, mod=97))
 
@@ -100,6 +104,17 @@ if __name__ == '__main__':
     """
     print(max(1, 2, 3, 4))
     print(min(1, 2, 3, 4))
+
+    """
+    sum(iterable, /, start=0)
+    从 start 开始自左向右对 iterable 的项求和并返回总计值。 iterable 的项通常为数字，而 start 值则不允许为字符串。
+    
+    对某些用例来说，存在 sum() 的更好替代。 
+    拼接字符串序列的更好更快方式是调用 ''.join(sequence)。 
+    要以扩展精度对浮点值求和，请参阅 math.fsum()。 要拼接一系列可迭代对象，请考虑使用 itertools.chain()。
+    """
+    print(sum([1, 2, 3, 4, 5], start=12))
+    print("////")
 
     """"
     返回一个不带特征的新对象。object 是所有类的基类。它带有所有 Python 类实例均通用的方法。本函数不接受任何参数。
