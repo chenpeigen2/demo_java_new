@@ -81,4 +81,17 @@ if __name__ == '__main__':
     print(pow(10, 2, mod=7))
     print(pow(38, -1, mod=97))
 
+    obj = object()
+    """"
+    返回一个不带特征的新对象。object 是所有类的基类。它带有所有 Python 类实例均通用的方法。本函数不接受任何参数。
+    
+    注解 由于 object 没有 __dict__，因此无法将任意属性赋给 object 的实例。
+    """
+    # obj.x = 23 error
 
+    """
+    oct(x)
+    将一个整数转变为一个前缀为“0o”的八进制字符串。结果是一个合法的 Python 表达式。
+    如果 x 不是 Python 的 int 对象，那它需要定义 __index__() 方法返回一个整数。一些例子：
+    """
+    oct(8)
