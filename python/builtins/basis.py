@@ -81,12 +81,11 @@ if __name__ == '__main__':
     print(pow(10, 2, mod=7))
     print(pow(38, -1, mod=97))
 
-    obj = object()
     """"
     返回一个不带特征的新对象。object 是所有类的基类。它带有所有 Python 类实例均通用的方法。本函数不接受任何参数。
-    
     注解 由于 object 没有 __dict__，因此无法将任意属性赋给 object 的实例。
     """
+    obj = object()
     # obj.x = 23 error
 
     """
@@ -117,3 +116,29 @@ if __name__ == '__main__':
     """
     print(hex(ord('回')))
     print(chr(0x56de))
+
+    """
+    len(s)
+    返回对象的长度（元素个数）。
+    实参可以是序列（如 string、bytes、tuple、list 或 range 等）或集合（如 dictionary、set 或 frozen set 等）。
+    """
+    print(len(range(10)))
+
+    """
+    class list([iterable])
+    虽然被称为函数，list 实际上是一种可变序列类型，详情请参阅 列表 和 序列类型 --- list, tuple, range。
+    """
+    print(list(range(10)))
+
+    """
+    locals()
+    更新并返回表示当前本地符号表的字典。 
+    locals() 函数会以字典类型返回当前位置的全部局部变量。
+    在函数代码块但不是类代码块中调用 locals() 时将返回自由变量。 请注意在模块层级上，locals() 和 globals() 是同一个字典。
+    """
+    print(locals())
+
+    """
+    globals() 函数会以字典类型返回当前位置的全部全局变量。
+    """
+    print(globals())
