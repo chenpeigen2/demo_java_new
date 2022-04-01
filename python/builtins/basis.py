@@ -144,6 +144,11 @@ if __name__ == '__main__':
     print(globals())
 
     """
+    vars() 函数返回对象object的属性和属性值的字典对象。
+    """
+    print(vars())
+
+    """
     hasattr()
     getattr()
     setattr()
