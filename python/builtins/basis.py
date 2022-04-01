@@ -142,3 +142,15 @@ if __name__ == '__main__':
     globals() 函数会以字典类型返回当前位置的全部全局变量。
     """
     print(globals())
+
+    """
+    hasattr()
+    getattr()
+    setattr()
+    delattr()
+    """
+    x = A(10)
+    setattr(x, 'foobar', 123)
+    print(getattr(x, 'foobar'))
+    print(hasattr(x, 'foobar'))
+    delattr(x, 'foobar')
