@@ -76,3 +76,9 @@ if __name__ == '__main__':
     # 返回number舍入到小数点后ndigits位精度的值。 如果ndigits被省略或为None，则返回最接近输入值的整数。
     v = round(2.676, 2)
     print(v)
+
+    # pow(base, exp[, mod])
+    print(pow(10, 2, mod=7))
+    print(pow(38, -1, mod=97))
+
+
