@@ -95,3 +95,25 @@ if __name__ == '__main__':
     如果 x 不是 Python 的 int 对象，那它需要定义 __index__() 方法返回一个整数。一些例子：
     """
     oct(8)
+
+    """
+    hex()
+    将整数转换为以“0x”为前缀的小写十六进制字符串。如果 x 不是 Python int 对象，则必须定义返回整数的 __index__() 方法。一些例子：
+    """
+    hex(19)
+
+    """
+    ord(c)
+    对表示单个 Unicode 字符的字符串，返回代表它 Unicode 码点的整数。例如 ord('a') 返回整数 97，
+     ord('€') （欧元符号）返回 8364 。这是 chr() 的逆函数。
+     https://home.unicode.org/
+    """
+
+    """
+    chr()
+    返回 Unicode 码位为整数 i 的字符的字符串格式。
+    例如，chr(97) 返回字符串 'a'，chr(8364) 返回字符串 '€'。这是 ord() 的逆函数。
+    https://util.unicode.org/UnicodeJsps/character.jsp
+    """
+    print(hex(ord('回')))
+    print(chr(0x56de))
