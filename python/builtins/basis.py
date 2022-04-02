@@ -209,6 +209,7 @@ if __name__ == '__main__':
     it = iter([1, 2, 3, 4, 5])
     print(type([1, 2, 3, 4, 5]))
     print(type(it))
+
     while True:
         try:
             x = it.__next__()
@@ -216,3 +217,9 @@ if __name__ == '__main__':
             print(x)
         except StopIteration:
             break
+
+    """
+    hash(object)
+    """
+    print(hash(it))
+    print(it.__hash__())
