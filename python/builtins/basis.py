@@ -223,3 +223,24 @@ if __name__ == '__main__':
     """
     print(hash(it))
     print(it.__hash__())
+
+    """
+    help([object])
+    启动内置的帮助系统（此函数主要在交互式中使用）。
+    """
+    help(())
+
+    """
+    id(object)
+    返回对象的“标识值”。该值是一个整数，在此对象的生命周期中保证是唯一且恒定的。两个生命期不重叠的对象可能具有相同的 id() 值。
+    id(object), 返回该对象的内存地址
+    """
+    print(id(()))
+
+    """
+    Convert a number or string to an xxx
+    int()
+    bool()
+    float()
+    """
+    print(int('12'))
