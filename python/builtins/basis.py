@@ -244,3 +244,19 @@ if __name__ == '__main__':
     float()
     """
     print(int('12'))
+
+    """
+    https://docs.python.org/zh-cn/3/library/stdtypes.html#typememoryview
+    class memoryview(object)
+    warming !
+    """
+    v = memoryview(b'abcefg')
+    print("-----------")
+    print(v[1], " ", v[-1], " ", v[1:4])
+    print("-----------")
+
+    """
+    class bytes([source[, encoding[, errors]]])
+    返回一个新的“bytes”对象，这是一个不可变序列，包含范围为 0 <= x < 256 的整数。
+    """
+    print(bytes(v[1:4]))
