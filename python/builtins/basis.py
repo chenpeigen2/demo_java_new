@@ -194,3 +194,25 @@ if __name__ == '__main__':
     print(getattr(x, 'foobar'))
     print(hasattr(x, 'foobar'))
     delattr(x, 'foobar')
+
+    """
+    iter(object[, sentinel])
+    Return an iterator object. 
+    
+    next(iterator[, default])
+    Retrieve the next item from the iterator by calling its __next__() method.
+    """
+    lst = [1, 2, 3]
+    for i in iter(lst):
+        print(i)
+
+    it = iter([1, 2, 3, 4, 5])
+    print(type([1, 2, 3, 4, 5]))
+    print(type(it))
+    while True:
+        try:
+            x = it.__next__()
+            x = next(it)
+            print(x)
+        except StopIteration:
+            break
