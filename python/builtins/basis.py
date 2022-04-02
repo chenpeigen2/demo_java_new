@@ -266,3 +266,10 @@ if __name__ == '__main__':
     返回一个新的“bytes”对象，这是一个不可变序列，包含范围为 0 <= x < 256 的整数。
     """
     print(bytes(v[1:4]))
+
+    """
+    class bytearray([source[, encoding[, errors]]])
+    返回一个新的 bytes 数组。 bytearray 类是一个可变序列
+    另见 二进制序列类型 --- bytes, bytearray, memoryview 和 bytearray 对象。
+    """
+    print(bytearray(b'runoob'))
