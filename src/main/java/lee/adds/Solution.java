@@ -1,5 +1,6 @@
 package lee.adds;
 
+import java.lang.annotation.Native;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -83,6 +84,23 @@ public class Solution {
                 ans += 1000;
             }
 
+        }
+        return ans;
+    }
+
+    // you need to treat n as an unsigned value
+//    https://leetcode-cn.com/problems/number-of-1-bits/
+    public int hammingWeight(int n) {
+        /**
+         * A constant holding the maximum value an {@code int} can
+         * have, 2<sup>31</sup>-1.
+         */
+//        @Native public static final int   MAX_VALUE = 0x7fffffff;
+//        Integer.MAX_VALUE;
+        int ans = 0;
+        while (n != 0) {
+            n -= (n & -n);
+            ans++;
         }
         return ans;
     }
