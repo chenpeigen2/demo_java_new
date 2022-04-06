@@ -31,6 +31,15 @@ if __name__ == '__main__':
     # # print(b)
     # print(b1)
 
-    print(s1 & s2)
-    print(s1 ^ s2)
-    print()
+    v1 = s1 & s2
+    print(v1)
+    v2 = s1 ^ s2
+    print(v2)
+
+    with open('s1&s2.txt', 'w') as f:
+        for v in v1:
+            f.write(v + '\n')
+
+    with open('s1^s2.txt', 'w') as f:
+        for v in v2:
+            f.write(v + '\n')
