@@ -18,7 +18,7 @@ if __name__ == '__main__':
         f_csv = csv.reader(f)
         next(f_csv)  # pass the first column
         for row in f_csv:
-            v = row[6].strip()
+            v = row[header.index('模块名')].strip()
             s2.add(v)
             l2.append(v)
 
@@ -54,7 +54,7 @@ if __name__ == '__main__':
             next(f_csv)  # pass the first column
             fw_csv.writerow(header)
             for row in f_csv:
-                v = row[6].strip()
+                v = row[header.index('模块名')].strip()
                 if v in v1:
                     p1 = row[0:header.index('region')]
                     p2 = mp[v][4:8]
@@ -88,7 +88,7 @@ if __name__ == '__main__':
             next(f_csv)  # pass the first column
             fw_csv.writerow(header)
             for row in f_csv:
-                v = row[6].strip()
+                v = row[header.index('模块名')].strip()
                 if v in v4:
                     p1 = row[0:header.index('region')]
                     p2 = ['' for i in range(4)]
