@@ -38,11 +38,14 @@ if __name__ == '__main__':
 
     mp = {}
 
-    header = ['项目路径', 'mk 复杂度', 'bp/go 复杂度', 'hide api', '模块名', '分区', '预装路径'
+    header = ['项目路径', 'mk 复杂度', 'bp/go 复杂度', 'hide api', 'hide  api + unsupported', 'hide api'
+        , 'unsupported api数量', '模块名', '分区', '预装路径'
         , '包名', '交付手段', '路径', 'Owner', '', '条件编译', '条件编译源码',
               '条件编译内容', 'Overrides', 'Requires', '编译环境', 'java_shared_libraries', 'java_static_libraries'
         , 'native_shared_libraries', 'native_static_libraries', 'linked resources', '签名', 'platform_apis', 'region',
-              '机型', '分区', '分区path', '是否条件编译', '条件编译维度', '风险的条件编译', '"目标分区H1 - System共用：只处理SKU相关"', '原因', 'H1改造内容',
+              '机型', '分区', '分区path', '是否条件编译', '条件编译维度', '风险的条件编译', '是否System_app', 'System_app原因',
+              '目标分区H1 - System共用：只处理SKU相关', '原因',
+              'H1改造内容',
               '全年改造内容', '',
               '"迁移Product改造内容（二）不可依赖Native Hidden API"', '"迁移Product改造内容（三）不可依赖Java Hidden API"', 'Gradle编译改造内容'
               ]
@@ -64,9 +67,9 @@ if __name__ == '__main__':
             for row in f_csv:
                 v = row[4].strip()
                 if v in v1:
-                    p1 = row[0:25]
+                    p1 = row[0:header.index('region')]
                     p2 = mp[v][4:8]
-                    p3 = row[29:40]
+                    p3 = row[header.index('是否条件编译'):-1]
 
                     p = p1 + p2 + p3
                     print(p)
@@ -81,11 +84,11 @@ if __name__ == '__main__':
             for row in f_csv:
                 v = row[0].strip()
                 if v in v3:
-                    p1 = ['' for i in range(4)]
+                    p1 = ['' for i in range(header.index('unsupported api数量'))]
                     p2 = [v]
-                    p3 = ['' for i in range(20)]
+                    p3 = ['' for i in range(header.index('region') - header.index('分区'))]
                     p4 = row[4:8]
-                    p5 = ['' for i in range(7)]
+                    p5 = ['' for i in range(len(header) - header.index('是否条件编译'))]
                     p = p1 + p2 + p3 + p4 + p5
                     fw_csv.writerow(p)
 
@@ -98,9 +101,8 @@ if __name__ == '__main__':
             for row in f_csv:
                 v = row[4].strip()
                 if v in v4:
-                    p1 = row[0:25]
+                    p1 = row[0:header.index('region')]
                     p2 = ['' for i in range(4)]
-                    p3 = row[26:37]
+                    p3 = row[header.index('是否条件编译'):-1]
                     p = p1 + p2 + p3
                     fw_csv.writerow(p)
-
