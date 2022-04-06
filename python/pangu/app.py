@@ -88,3 +88,18 @@ if __name__ == '__main__':
                     p5 = ['' for i in range(7)]
                     p = p1 + p2 + p3 + p4 + p5
                     fw_csv.writerow(p)
+
+    with open('b.csv', 'w') as f1:
+        fw_csv = csv.writer(f1)
+        with open('advanced.csv') as f:
+            f_csv = csv.reader(f)
+            next(f_csv)  # pass the first column
+            fw_csv.writerow(header)
+            for row in f_csv:
+                v = row[4].strip()
+                if v in v4:
+                    p1 = row[0:25]
+                    p2 = ['' for i in range(4)]
+                    p3 = row[26:37]
+                    p = p1 + p2 + p3
+                    fw_csv.writerow(p)
