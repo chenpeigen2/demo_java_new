@@ -42,7 +42,10 @@ if __name__ == '__main__':
         , '包名', '交付手段', '路径', 'Owner', '', '条件编译', '条件编译源码',
               '条件编译内容', 'Overrides', 'Requires', '编译环境', 'java_shared_libraries', 'java_static_libraries'
         , 'native_shared_libraries', 'native_static_libraries', 'linked resources', '签名', 'platform_apis', 'region',
-              '机型', '分区', '分区path', '是否条件编译', '风险的条件编译', '目标分区', '原因', 'H1改造内容', '全年改造内容']
+              '机型', '分区', '分区path', '是否条件编译', '条件编译维度', '风险的条件编译', '"目标分区H1 - System共用：只处理SKU相关"', '原因', 'H1改造内容',
+              '全年改造内容', '',
+              '"迁移Product改造内容（二）不可依赖Native Hidden API"', '"迁移Product改造内容（三）不可依赖Java Hidden API"', 'Gradle编译改造内容'
+              ]
 
     with open('basic.csv') as f:
         f_csv = csv.reader(f)
@@ -57,15 +60,13 @@ if __name__ == '__main__':
         with open('advanced.csv') as f:
             f_csv = csv.reader(f)
             next(f_csv)  # pass the first column
+            fw_csv.writerow(header)
             for row in f_csv:
                 v = row[4].strip()
                 if v in v1:
-                    # print(mp[v])
-                    # print(row)
-
-                    p1 = row[0:26]
+                    p1 = row[0:25]
                     p2 = mp[v][4:8]
-                    p3 = row[27:38]
+                    p3 = row[29:40]
 
                     p = p1 + p2 + p3
                     print(p)
@@ -76,6 +77,7 @@ if __name__ == '__main__':
         with open('basic.csv') as f:
             f_csv = csv.reader(f)
             next(f_csv)  # pass the first column
+            fw_csv.writerow(header)
             for row in f_csv:
                 v = row[0].strip()
                 if v in v3:
