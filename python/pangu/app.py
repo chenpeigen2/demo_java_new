@@ -95,3 +95,25 @@ if __name__ == '__main__':
                     p3 = row[header.index('是否条件编译'):-1]
                     p = p1 + p2 + p3
                     fw_csv.writerow(p)
+
+    # format a standard output
+    with open('gather.csv', 'w') as f1:
+        fw_csv = csv.writer(f1)
+        fw_csv.writerow(header)
+        with open('a&b.csv') as f:
+            f_csv = csv.reader(f)
+            next(f_csv)
+            for row in f_csv:
+                fw_csv.writerow(row)
+
+        with open('a.csv') as f:
+            f_csv = csv.reader(f)
+            next(f_csv)
+            for row in f_csv:
+                fw_csv.writerow(row)
+
+        with open('b.csv') as f:
+            f_csv = csv.reader(f)
+            next(f_csv)
+            for row in f_csv:
+                fw_csv.writerow(row)
