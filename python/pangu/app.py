@@ -1,24 +1,25 @@
 import csv
 
 if __name__ == '__main__':
+    s1 = set()
+    l1 = []
     with open('basic.csv') as f:
         f_csv = csv.reader(f)
         next(f_csv)  # pass the first column
-        s1 = set()
         for row in f_csv:
             v = row[0].strip()
-            print(v)
             s1.add(v)
+            l1.append(v)
 
-    print("--------------------------------------------")
     s2 = set()
+    l2 = []
     with open('advanced.csv') as f:
         f_csv = csv.reader(f)
         next(f_csv)  # pass the first column
         for row in f_csv:
             v = row[4].strip()
-            # print(v)
             s2.add(v)
+            l2.append(v)
 
     # # a = [i for i in s1 if i not in s2]  # s1固有的
     # a1 = [i for i in s1 if i in s2]
@@ -32,3 +33,4 @@ if __name__ == '__main__':
 
     print(s1 & s2)
     print(s1 ^ s2)
+    print()
