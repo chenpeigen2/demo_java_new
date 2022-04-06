@@ -32,14 +32,57 @@ if __name__ == '__main__':
     # print(b1)
 
     v1 = s1 & s2
-    print(v1)
     v2 = s1 ^ s2
-    print(v2)
+    v3 = s1 - s2
+    v4 = s2 - s1
 
-    with open('s1&s2.txt', 'w') as f:
-        for v in v1:
-            f.write(v + '\n')
+    mp = {}
 
-    with open('s1^s2.txt', 'w') as f:
-        for v in v2:
-            f.write(v + '\n')
+    header = ['项目路径', 'mk 复杂度', 'bp/go 复杂度', 'hide api', '模块名', '分区', '预装路径'
+        , '包名', '交付手段', '路径', 'Owner', '', '条件编译', '条件编译源码',
+              '条件编译内容', 'Overrides', 'Requires', '编译环境', 'java_shared_libraries', 'java_static_libraries'
+        , 'native_shared_libraries', 'native_static_libraries', 'linked resources', '签名', 'platform_apis', 'region',
+              '机型', '分区', '分区path', '是否条件编译', '风险的条件编译', '目标分区', '原因', 'H1改造内容', '全年改造内容']
+
+    with open('basic.csv') as f:
+        f_csv = csv.reader(f)
+        next(f_csv)  # pass the first column
+        for row in f_csv:
+            v = row[0].strip()
+            if v in v1:
+                mp[v] = row
+
+    with open('a&b.csv', 'w') as f1:
+        fw_csv = csv.writer(f1)
+        with open('advanced.csv') as f:
+            f_csv = csv.reader(f)
+            next(f_csv)  # pass the first column
+            for row in f_csv:
+                v = row[4].strip()
+                if v in v1:
+                    # print(mp[v])
+                    # print(row)
+
+                    p1 = row[0:26]
+                    p2 = mp[v][4:8]
+                    p3 = row[27:38]
+
+                    p = p1 + p2 + p3
+                    print(p)
+                    fw_csv.writerow(p)
+
+    with open('a.csv', 'w') as f1:
+        fw_csv = csv.writer(f1)
+        with open('basic.csv') as f:
+            f_csv = csv.reader(f)
+            next(f_csv)  # pass the first column
+            for row in f_csv:
+                v = row[0].strip()
+                if v in v3:
+                    p1 = ['' for i in range(4)]
+                    p2 = [v]
+                    p3 = ['' for i in range(20)]
+                    p4 = row[4:8]
+                    p5 = ['' for i in range(7)]
+                    p = p1 + p2 + p3 + p4 + p5
+                    fw_csv.writerow(p)
