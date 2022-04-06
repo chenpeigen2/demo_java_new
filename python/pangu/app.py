@@ -47,7 +47,7 @@ if __name__ == '__main__':
               '目标分区H1 - System共用：只处理SKU相关', '原因',
               'H1改造内容',
               '全年改造内容', '',
-              '"迁移Product改造内容（二）不可依赖Native Hidden API"', '"迁移Product改造内容（三）不可依赖Java Hidden API"', 'Gradle编译改造内容'
+              '迁移Product改造内容（二）不可依赖Native Hidden API', '迁移Product改造内容（三）不可依赖Java Hidden API', 'Gradle编译改造内容'
               ]
 
     with open('basic.csv') as f:
