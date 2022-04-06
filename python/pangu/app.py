@@ -103,3 +103,4 @@ if __name__ == '__main__':
                     p3 = row[26:37]
                     p = p1 + p2 + p3
                     fw_csv.writerow(p)
+
