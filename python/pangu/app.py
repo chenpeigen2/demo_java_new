@@ -30,7 +30,6 @@ def csv_to_xls(csv_path, xls_path):
     writer.save()
 
 
-# TODO
 def pretty():
     with open('pretty.csv', 'w') as f1:
         fieldnames = ['模块名', '是否条件编译', '条件编译维度', '风险的条件编译', '分区', 'hide  api + unsupported']
@@ -41,14 +40,14 @@ def pretty():
             for row in f_csv:
                 v = row['分区1']
                 print(row['分区'], row['分区1'])
-                if v is '':
+                if v == '':
                     v = row['分区']
 
-                # print(row['模块名'])
-                # print(row['是否条件编译'])
-                # print(row['条件编译维度'])
-                # print(row['风险的条件编译'])
-                # print(row['hide  api + unsupported'])
+                print(row['模块名'])
+                print(row['是否条件编译'])
+                print(row['条件编译维度'])
+                print(row['风险的条件编译'])
+
                 fw_csv.writerow(
                     {'模块名': row['模块名'], '是否条件编译': row['是否条件编译'], '条件编译维度': row['条件编译维度'], '风险的条件编译': row['风险的条件编译'],
                      '分区': v,
