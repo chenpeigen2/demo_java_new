@@ -102,7 +102,7 @@ if __name__ == '__main__':
             for row in f_csv:
                 v = row[0].strip()
                 if v in v3:
-                    p1 = ['' for i in range(header.index('unsupported api数量'))]
+                    p1 = ['' for i in range(header.index('模块名'))]
                     p2 = [v]
                     p3 = ['' for i in range(header.index('region') - header.index('分区'))]
                     p4 = row[4:8]
