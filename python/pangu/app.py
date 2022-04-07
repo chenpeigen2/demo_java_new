@@ -145,7 +145,7 @@ if __name__ == '__main__':
                 if v in v4:
                     p1 = row[0:header.index('region')]
                     p2 = ['' for i in range(4)]
-                    p3 = row[header.index('是否条件编译'):-1]
+                    p3 = row[28:-1]
                     p = p1 + p2 + p3
                     fw_csv.writerow(p)
 
