@@ -30,6 +30,32 @@ def csv_to_xls(csv_path, xls_path):
     writer.save()
 
 
+# TODO
+def pretty():
+    with open('pretty.csv', 'w') as f1:
+        fieldnames = ['模块名', '是否条件编译', '条件编译维度', '风险的条件编译', '分区', 'hide  api + unsupported']
+        fw_csv = csv.DictWriter(f1, fieldnames=fieldnames)
+        fw_csv.writeheader()
+        with open('gather.csv') as f:
+            f_csv = csv.DictReader(f)
+            for row in f_csv:
+                v = row['分区1']
+                print(row['分区'], row['分区1'])
+                if v is '':
+                    v = row['分区']
+
+                # print(row['模块名'])
+                # print(row['是否条件编译'])
+                # print(row['条件编译维度'])
+                # print(row['风险的条件编译'])
+                # print(row['hide  api + unsupported'])
+                fw_csv.writerow(
+                    {'模块名': row['模块名'], '是否条件编译': row['是否条件编译'], '条件编译维度': row['条件编译维度'], '风险的条件编译': row['风险的条件编译'],
+                     '分区': v,
+                     'hide  api + unsupported': row['hide  api + unsupported']})
+    csv_to_xls('pretty.csv', 'pretty.xlsx')
+
+
 if __name__ == '__main__':
     s1 = set()
     l1 = []
@@ -151,3 +177,5 @@ if __name__ == '__main__':
         csv_to_xls('a.csv', 'a.xlsx')
         csv_to_xls('b.csv', 'b.xlsx')
         csv_to_xls('a&b.csv', 'a&b.xlsx')
+
+        pretty()
