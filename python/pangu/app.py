@@ -176,4 +176,4 @@ if __name__ == '__main__':
         csv_to_xls('b.csv', 'b.xlsx')
         csv_to_xls('a&b.csv', 'a&b.xlsx')
 
-        pretty()
+    pretty()
