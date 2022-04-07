@@ -43,10 +43,10 @@ def pretty():
                 if v == '':
                     v = row['分区']
 
-                print(row['模块名'])
-                print(row['是否条件编译'])
-                print(row['条件编译维度'])
-                print(row['风险的条件编译'])
+                # print(row['模块名'])
+                # print(row['是否条件编译'])
+                # print(row['条件编译维度'])
+                # print(row['风险的条件编译'])
 
                 fw_csv.writerow(
                     {'模块名': row['模块名'], '是否条件编译': row['是否条件编译'], '条件编译维度': row['条件编译维度'], '风险的条件编译': row['风险的条件编译'],
@@ -112,10 +112,9 @@ if __name__ == '__main__':
                 if v in v1:
                     p1 = row[0:header.index('region')]
                     p2 = mp[v][4:8]
-                    p3 = row[header.index('是否条件编译'):-1]
-
+                    print(header.index('是否条件编译'))
+                    p3 = row[28:-1]
                     p = p1 + p2 + p3
-                    print(p)
                     fw_csv.writerow(p)
 
     with open('a.csv', 'w') as f1:
