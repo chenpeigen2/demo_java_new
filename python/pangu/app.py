@@ -32,7 +32,8 @@ def csv_to_xls(csv_path, xls_path):
 
 def pretty():
     with open('pretty.csv', 'w') as f1:
-        fieldnames = ['模块名', '是否条件编译', '条件编译维度', '风险的条件编译', '分区', 'hide  api + unsupported']
+        fieldnames = ['模块名', '是否条件编译', '条件编译维度', '风险的条件编译', '分区', 'hide  api + unsupported', '交付手段', '条件编译', '条件编译源码',
+                      'region', '机型']
         fw_csv = csv.DictWriter(f1, fieldnames=fieldnames)
         fw_csv.writeheader()
         with open('gather.csv') as f:
@@ -51,7 +52,10 @@ def pretty():
                 fw_csv.writerow(
                     {'模块名': row['模块名'], '是否条件编译': row['是否条件编译'], '条件编译维度': row['条件编译维度'], '风险的条件编译': row['风险的条件编译'],
                      '分区': v,
-                     'hide  api + unsupported': row['hide  api + unsupported']})
+                     'hide  api + unsupported': row['hide  api + unsupported'],
+                     '交付手段': row['交付手段'], '条件编译': row['条件编译'], '条件编译源码': row['条件编译源码'], 'region': row['region'],
+                     '机型': row['机型']
+                     })
     csv_to_xls('pretty.csv', 'pretty.xlsx')
 
 
