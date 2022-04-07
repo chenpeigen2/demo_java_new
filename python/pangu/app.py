@@ -175,9 +175,9 @@ if __name__ == '__main__':
             for row in f_csv:
                 fw_csv.writerow(row)
 
-        csv_to_xls('gather.csv', 'gather.xlsx')
-        csv_to_xls('a.csv', 'a.xlsx')
-        csv_to_xls('b.csv', 'b.xlsx')
-        csv_to_xls('a&b.csv', 'a&b.xlsx')
+    csv_to_xls('gather.csv', 'gather.xlsx')
+    csv_to_xls('a.csv', 'a.xlsx')
+    csv_to_xls('b.csv', 'b.xlsx')
+    csv_to_xls('a&b.csv', 'a&b.xlsx')
 
     pretty()
