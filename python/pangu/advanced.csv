@@ -1,0 +1,1179 @@
+﻿项目路径,mk 复杂度,bp/go 复杂度,hide  api + unsupported,hide api,unsupported api数量,模块名,分区,预装路径,包名,交付手段,路径,Owner,,条件编译,条件编译源码,条件编译内容,Overrides,Requires,编译环境,java_shared_libraries,java_static_libraries,native_shared_libraries,native_static_libraries,linked resources,签名,platform_apis,,是否条件编译,条件编译维度,风险的条件编译,是否建议保留在system\system_ext分区,建议保留在system\system_ext分区的原因,"目标分区
+H1 - System共用：只处理SKU相关",原因,H1改造内容,全年改造内容,,"迁移Product改造内容（二）
+不可依赖Native Hidden API","迁移Product改造内容（三）
+不可依赖Java Hidden API",Gradle编译改造内容,,,,,,,,,,
+,,,,,,AiasstVision_L2,SYSTEM,./SYSTEM/app/AiasstVision_L2/AiasstVision_L2.apk,com.xiaomi.aiasst.vision,配置平台,-,,,"支持进版的机型
+不支持进版机型
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,机型,"支持进版的机型
+不支持进版机型
+设备类型(手机、平板)",N,,,,,,,,,,,,,,,,,,,
+packages/apps/Settings,5,2411,,--,,Settings,SYSTEM_EXT,./SYSTEM_EXT/priv-app/Settings/Settings.apk,com.android.settings,,./packages/apps/Settings/Android.bp,,,"机型：AndroidManifest.xml、资源
+安卓版本、国内国际、CPU平台：资源",Android.bp、manifest_overlay.go、res_overlay.go、src_overlay.go、index_generator.go,,无,"privapp_whitelist_com.android.settings
+settings-platform-compat-config
+libtess
+liblept
+libjpgt
+libpngt",,MiuiSettingsSearchLib,Settings-core,"libtess
+liblept
+libjpgt
+libpngt",,"miuisystem
+framework-ext-res",platform,Y,,Y,机型,机型：AndroidManifest.xml、资源,N,,,,无,,,,,,,,,,,,,,,
+packages/apps/MiDrive,76,0,,-,,MiDrive,SYSTEM,./SYSTEM/data-app/MiDrive/MiDrive.apk,com.miui.newmidrive,,./packages/apps/MiDrive/Android.mk,,,"国内国际：所有
+分辨率：prefered_density->下载的apk版本->LOCAL_PREBUILT_MODULE_FILE
+安卓版本：打包后缀名.apk",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/MiDrive/Android.mk,,,,,无,无,,,,platform,,,Y,分辨率,"分辨率：
+      prefered_density->下载的apk版本->LOCAL_PREBUILT_MODULE_FILE",,,,,bredr_or_btadva,,,,,,,,,,,,,,,
+packages/apps/MiuiSystemSdk,528,44,,-,,miuisystem,SYSTEM,./SYSTEM/app/miuisystem/miuisystem.apk,com.miui.system,,./packages/apps/MiuiSystemSdk/library/Android.mk,,,"是否是MIUI11：资源
+ro.miui.customized.region：资源",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/MiuiSystemSdk/library/Android.mk,,,,,,"miuisystem
+miuisystem-common
+miuisystem-misc
+miuisystem-ui
+miuisystem-milink
+miuisystem-payment
+miuisystem-upnp
+miuisystem-bluetooth
+miuisystem-util
+miuisystem-mipub
+miuisystem-yellowpage
+miuisystem-cloud-backup
+miuisystem-telephony",,,"miui
+framework-ext-res",platform,,,Y,地区,ro.miui.customized.region：资源,,,,,bredr_or_btadva,,,,,,,,,,,,,,,
+packages/apps/MiuiSystemUI,424,1302,,-,,MiuiSystemUI,SYSTEM_EXT,./SYSTEM_EXT/priv-app/MiuiSystemUI/MiuiSystemUI.apk,com.android.systemui,,./packages/apps/MiuiSystemUI/packages/SystemUI/Android.bp,,,"MIUI_VENDOR:java文件
+机型（是否有光学指纹）：源文件
+CONFIG_DEVICE_LEVEL（图标分层机型）：源文件
+机型：有线视频充电动画、锁屏指纹布局
+国内国际：有线视频充电动画、源文件",Android.bp、miuisystemui.go、mkhelper.go、fiveg.go,,"MtkSystemUI
+SystemUI、","
+privapp_whitelist_com.android.systemui",,"ims-common
+miuisystemsdk
+miui.gson_gson",MiuiSystemUI-core,,,,,Y,,Y,"MIUI_VENDOR
+
+机型","MIUI_VENDOR:java文件
+机型（是否有光学指纹）：源文件
+CONFIG_DEVICE_LEVEL（图标分层机型）：源文件
+机型：有线视频充电动画、锁屏指纹布局",,,,,无,,,,,,,,,,,,,,,
+,,,1462,1221,241,TeleService,SYSTEM,./SYSTEM/priv-app/TeleService/TeleService.apk,com.android.phone,,./packages/services/Telephony/Android.mk,,,"机型（非L9）：
+      assert资源文件、 resource资源文件、src源文件、清单文件
+
+ 机型支持5g:
+      src源文件、静态jar包
+
+pad\折叠设备：
+      android 静态lib 库、 resource资源文件、清单文件（AndroidManifest.xml）
+
+芯片平台（sdm845 \ LLM低延迟功能）：
+      src源文件、 动态java lib 、静态 jar包
+
+安卓版本+MIUI版本：
+     清单文件（AndroidManifest.xml）、src源文件、动态jar包
+
+
+SUPPORT_VICE_GWSD:
+     src源码
+
+SUPPORT_COTA_OPCONFIG：动态jar包
+
+运营商（ro.miui.customized.region=hk_h3g，香港3g）+机型（qssi、L2\L3）：
+     src源文件
+地域（customized.region=jp_kd）：
+     required(vendor.xiaomi.hardware.securitycomponents-V1.0-java-permission.xml)
+     静态jar包、src源文件",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/services/Telephony/Android.mk?r=6624a2a0,,,"
+vendor.xiaomi.hardware.securitycomponents-V1.0-java-permission.xml",,"telephony-common \
+voip-common \
+ims-common \
+org.apache.http.legacy \
+libprotobuf-java-lite \
+telephony-ext \
+ims-ext-common \
+extphonelib \
+unsupportedappusage \
+miui-framework \
+miui-telephony-common \
+miuisystemsdk \
+miui-gson \
+MiCloudSDK-current \
+qti-telephony-utils \
+androidx.legacy_legacy-preference-v14
+MiuiSettingsSearchLib
+dpmapi
+qti-telephony-utils qti-telephony-hidl-wrapper
+qti-telephony-utils \
+qti-telephony-hidl-wrapper","androidx.legacy_legacy-preference-v14
+miuix.animation_animation_telephony_alpha \
+miuix.appcompat_appcompat_telephony_alpha \
+miuix.graphics_graphics_telephony_alpha \
+miuix.preference_preference_telephony_alpha
+miuix.animation_animation_telephony_beta \
+miuix.appcompat_appcompat_telephony_beta \
+miuix.graphics_graphics_telephony_beta \
+miuix.preference_preference_telephony_beta
+guava \
+volley \
+android-support-annotations\
+ims-ext-common \
+PlatformProperties \
+qcrilhook-static \
+onetrack-sdk
+endor.xiaomi.hardware.misys-V2.0-java
+vendor.qti.hardware.data.latency-V1.0-java
+vendor.qti.latency-V2.0-java vendor.qti.data.factory-V2.2-java
+qcrilhook-static
+qti-telephony-utils
+vendor.xiaomi.hardware.securitycomponents-V1.0-java",,,,"
+platform",Y,,Y,"SUPPORT_COTA_OPCONFIG
+
+SUPPORT_VICE_GWSD","
+COTA机型相关
+SUPPORT_COTA_OPCONFIG：动态jar包
+SUPPORT_VICE_GWSD:  src源码",Y,Hidden Api特别多的,,,无,,,,,,,,,,,,,,,
+,,,539,441,98,Telecom,SYSTEM,./SYSTEM/priv-app/Telecom/Telecom.apk,com.android.server.telecom,,./packages/services/Telecomm/Android.bp,,,PANGU_BUILD：库文件,Android.bp、panguPlugin.go,,,,,"telephony-common
+telephony-ext
+ims-ext-common
+miuisystemsdk
+miui-framework
+miui-telephony-common","
+miuitelecom-res-lib
+miuix.appcompat_appcompat_telecom_beta",,,,platform,Y,,Y,PANGU_BUILD,PANGU_BUILD：库文件,Y,Hidden Api特别多的,,,无,,,,,,,,,,,,,,,
+,,,478,351,127,Bluetooth,SYSTEM,./SYSTEM/app/Bluetooth/Bluetooth.apk,com.android.bluetooth,源码,./vendor/qcom/opensource/commonsys/packages/apps/Bluetooth/Android.bp,,,bredr_or_btadva,https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/vendor/qcom/opensource/commonsys/packages/apps/Bluetooth/Android.bp,,,libbluetooth,,"javax.obex
+telephony-common
+services.net","com.android.vcard
+bluetooth.mapsapi
+sap-api-java-static
+services.net
+libprotobuf-java-lite
+bluetooth-protos-lite
+androidx.core_core
+androidx.lifecycle_lifecycle-livedata
+androidx.room_room-runtime
+OneTrack_SDK
+miuix.appcompat_appcompat_bluetooth_alpha
+miuix.graphics_graphics_bluetooth_alpha
+miuix.textutilities_textutilities_bluetooth_alpha","libbluetooth_qti_jni
+libmiuiblursdk",,miui,platform,Y,,Y,bredr_or_btadva,bredr_or_btadva,,,,,,,,,,,,,,,,,,,,
+packages/apps/PowerKeeper,205,0,438,234,204,PowerKeeper,SYSTEM,./SYSTEM/app/PowerKeeper/PowerKeeper.apk,com.miui.powerkeeper,,./packages/apps/PowerKeeper/Android.mk,,,"MIUI 版本： 动态jar包
+
+
+国内国际 + 机型+TARGET_BUILD_VARIANT模式+android版本号
+ +CPU平台：
+     assert文件、.so
+
+安卓版本：
+     src资源 、动态jar包 、 静态jar包 、 静态android lib
+      静态android lib",,,,libpowerkeeper_jni,,"miui-android-support-v4 miuipushsdkshared miui-protobuf \
+MiuiSettingsSearchLib
+org.apache.http.legacy
+framework-wifi.impl
+framework-connectivity.impl","analytics_sdk \
+android_tensorflow_inference_java_pk \
+gson_sdk \
+powerkeeper_onetrack_sdk
+com.miui.maml-maml
+miuix.recyclerview_recyclerview_miuiextraphoto_alpha
+miuix.nestedheader_nestedheader
+miuix.appcompat_appcompat_miuiextraphoto_alpha
+miuix.preference_miuixpreference
+miuix.pinyin_pinyin
+miuix.log_log
+miuix.graphics_graphics
+com.google.android.material_material
+miuisystemsdk","
+libpowerkeeper_jni
+libs/lib64/tesstwo/libjpgt_pk.so \
+libs/lib64/tesstwo/liblept_pk.so \
+libs/lib64/tesstwo/libpngt_pk.so \
+libs/lib64/tesstwo/libtess_pk.so","
+libpowerkeeper_jni",无,"
+platform",N,,Y,"机型
+TARGET_BUILD_VARIANT模式","
+机型+TARGET_BUILD_VARIANT模式：
+     assert文件、.so",Y,Hidden Api特别多的,,,,,,,,,,,,,,,,,,
+packages/apps/SecurityCore,72,590,206,121,85,SecurityCoreAdd,SYSTEM,./SYSTEM/app/SecurityCoreAdd/SecurityCoreAdd.apk,com.miui.securitycore,,./packages/apps/SecurityCore/Android.mk,,,"安卓版本：
+     源码
+机型+国内国际：
+     静态jar包 、src资源 、载入预制库（onetrack-sdk-1.2.0.jar）",,,,,,"telephony-common \
+cloud-common \
+miui-android-support-v4 \
+miuisystemsdk","miuisdk_static
+miuix.preference_preference_securitycore_alpha \
+miuix.springback_springback-nodeps_securitycore_alpha \
+miuix.appcompat_appcompat_securitycore_alpha \
+miuix.recyclerview_recyclerview_securitycore_alpha \
+miuix.textutilities_textutilities_securitycore_alpha
+onetrack-sdk-1.2.0",,,"
+miui
+miuisystem",platform,N,,Y,机型,"机型：
+     静态jar包 、src资源 、载入预制库（onetrack-sdk-1.2.0.jar）",Y,Hidden Api特别多的,,,,,,,,,,,,,,,,,,
+packages/apps/MiuiBluetooth,402,572,197,108,71,MiuiBluetooth,SYSTEM,./SYSTEM/app/MiuiBluetooth/MiuiBluetooth.apk,com.xiaomi.bluetooth,,./packages/apps/MiuiBluetooth/app/Android.mk,,,"机型（对应不同机型有device_feature源码）：
+     清单文件(AndroidManifest.xml)、src源码
+CPU平台:
+     .so
+
+安卓版本：
+     android静态lib、 静态jar包、required （libxm_bluetooth libjlspeex libaivsopus）、src源文件、adil、
+     预制java lib 、 resource文件
+    
+
+机型（ares chopin）：
+    src源文件",,,,"
+com.xiaomi.bluetooth.xml
+libMiuiBluetooth
+libxm_bluetooth libjlspeex libaivsopus",,"MiCloudSDK-current \
+org.apache.http.legacy
+miuistatssdkshared
+framework-wifi.impl","miuix.preference_preference_miuibluetooth_alpha \
+miuix.appcompat_appcompat_miuibluetooth_alpha
+MiCloudLib-dep-on-micloudsdk-current
+onetrackUtil
+galaxy-fds-core-3.0.39_jar
+galaxy-fds-sdk-android-3.0.39_jar
+guava-18.0_jar
+okhttp3_static_jar okhttp-urlconnection_static_jar \
+okio_static_jar marketsdk gson_jar splitlib
+MMA_SDK miuipushsdkforbluetooth","
+libxm_bluetooth libjlspeex libaivsopus","
+libxm_bluetooth libjlspeex libaivsopus","
+miui
+miuisystem","
+platform",N,,Y,机型,"机型（对应不同机型有device_feature源码）：
+     清单文件(AndroidManifest.xml)、src源码
+
+
+机型（ares chopin）：
+    src源文件",Y,Hidden Api特别多的,,,,,,,,,,,,,,,,,,
+packages/apps/Stk,2,654,164,106,58,Stk,SYSTEM,./SYSTEM/app/Stk/Stk.apk,com.android.stk,,./packages/apps/Stk/Android.bp,,,"PRODUCT_BUILD_CUSTOMIZATION_TEST(运营商定制送测版本)、
+MIUI_CURRENT_CUST_VARIANT(定制的运营商进行删除，去除不必要的文)、
+BUILD_MIUI_CUSTOMIZED_PROP运营商非空
+        ：资源目录",Android.bp、Stk.go,,,,,"telephony-common
+miuisystemsdk
+miui-telephony-common","com.google.android.material_material
+androidx.legacy_legacy-support-core-utils
+miuix.preference_preference_stk_beta
+miuix.appcompat_appcompat_stk_beta",,,,platform,Y,,Y,"PRODUCT_BUILD_CUSTOMIZATION_TEST(运营商定制送测版本)
+
+MIUI_CURRENT_CUST_VARIANT(定制的运营商进行删除，去除不必要的文)",PRODUCT_BUILD_CUSTOMIZATION_TEST(运营商定制送测版本)、 MIUI_CURRENT_CUST_VARIANT(定制的运营商进行删除，去除不必要的文)、 BUILD_MIUI_CUSTOMIZED_PROP运营商非空  ：资源目录,,,,,,,,,,,,,,,,,,,,
+,,,197,93,,NQNfcNci-v1,SYSTEM_EXT,./SYSTEM_EXT/app/NQNfcNci-v1/NQNfcNci-v1.apk,com.android.nfc,,./vendor/nxp/opensource_MW12_V1/commonsys/packages/apps/Nfc/Android.mk,,,"机型(NFC支持): 决定整个脚本是否执行
+
+MIUI版本：静态android lib 、src源码",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/vendor/nxp/opensource_MW12_V1/commonsys/packages/apps/Nfc/Android.mk,,无,,,"
+com.nxp.nfc.nq
+com.xiaomi.nfc","
+miuix.appcompat_appcompat
+androidx.appcompat_appcompat
+vendor.nxp.hardware.nfc-V2.0-java statslog-Nfc","
+ libsn100nfc_nci_jni-v1","
+libsn100nfc_nci_jni-v1","无（被注释了）
+
+# Add miui theme dependency
+#LOCAL_AAPT_INCLUDES := $(call intermediates-dir-for,APPS,miui,,COMMON)/package-export.apk",platform,Y,,Y,机型,机型(NFC支持): 决定整个脚本是否执行,,,,,,,,,,,,,,,,,,,,
+packages/apps/MiCloudSDK,660,16,69,52,17,RtMiCloudSDK,SYSTEM,./SYSTEM/priv-app/RtMiCloudSDK/RtMiCloudSDK.apk,com.xiaomi.micloud.sdk,,./packages/apps/MiCloudSDK/sdk/Android.mk,,,"安卓版本、MIUI版本：动态java lib
+
+
+这个有点难度，需要确认下",,,,,,"miuisdk_pangu org.apache.http.legacy_v0 \
+telephony-common
+miui-framework
+miuisystem
+miuisdk_pangu
+miui-framework
+miuisystem
+mediatek-common
+$(sdk.java_libraries)（需手动确认下）","
+RtMiCloudSDKStatic",,,,"
+platform",N,,Y,未确定,未确定,,,,,,,,,,,,,,,,,,,,
+packages/apps/InCallUI,0,703,78,49,29,InCallUI,SYSTEM,./SYSTEM/priv-app/InCallUI/InCallUI.apk,com.android.incallui,,./packages/apps/InCallUI/Android.bp,,,"芯片：资源文件
+安卓版本：资源文件
+机型是否是折叠屏：资源文件
+机型：manifest文件",Android.bp、incallui.go,,,,,"
+miuisystemsdk
+voip-common","incall.onetrack
+incall.bridge
+incall.recorder
+androidx.core_core
+androidx.customview_customview
+androidx.collection_collection
+miuix.animation_animation_incallui_alpha
+miuix.appcompat_appcompat_incallui_alpha
+miuix.graphics_graphics_incallui_alpha
+miuix.responsive_responsive_incallui_alpha",libmp3_encoder,,,shared,Y,,Y,机型,机型：manifest文件,,,,,,,,,,,,,,,,,,,,
+packages/apps/Cit,218,0,50,35,15,Cit,SYSTEM,./SYSTEM/app/Cit/Cit.apk,com.miui.cit,源码,./packages/apps/Cit/Android.mk,,,"机型BOARD_HAVE_QCOM_FM(fm):
+        java lib、src源文件
+
+
+机型TARGET_USES_NQ_NFC:
+      src源文件
+ 
+
+机型(k20 \ K20pro \ K30)：
+     src源文件
+
+工厂版+ miui版本：
+      src源文件、java静态库 、required module(libcalibration_jni)
+      LOCAL_JNI_SHARED_LIBRARIES",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/Cit/Android.mk?r=b65a026c,,无,"
+libcalibration_jni
+libsfr_lite
+libcitsfr_jni",,"
+qcom.fmradio
+com.xiaomi.sensor
+org.apache.http.legacy
+telephony-common
+qcrilhook android.hidl.base-V1.0-java android.hidl.manager-V1.0-java","
+android-support-constraint-layout
+
+vendor.qti.hardware.radio.qcrilhook-V1.0-java
+vendor.xiaomi.cit.wifi-V1.0-java
+vendor.xiaomi.cit.bluetooth-V1.0-java
+androidx.annotation_annotation
+android-support-v4 
+android-support-v7-appcompat 
+android-support-constraint-layout-solver 
+xmltools 
+logger 
+qr_jar 
+uwb_jar
+vendor.xiaomi.hardware.misys-V1.0-java vendor.xiaomi.hardware.misys-V2.0-java","
+libdc_cal_jni","
+libdc_cal_jni",无,"
+platform",Y,,Y,"机型
+
+工厂版","机型BOARD_HAVE_QCOM_FM(fm):
+        java lib、src源文件
+
+
+机型TARGET_USES_NQ_NFC:
+      src源文件
+ 
+
+机型(k20 \ K20pro \ K30)：
+     src源文件
+
+工厂版+ miui版本：
+      src源文件、java静态库 、required module(libcalibration_jni)、      LOCAL_JNI_SHARED_LIBRARIES",,,,,,,,,,,,,,,,,,,,
+packages/apps/Provision,125,590,115,34,81,Provision,SYSTEM,./SYSTEM/priv-app/Provision/Provision.apk,com.android.provision,,./packages/apps/Provision/Android.mk,,,"机型（平板x6  mocha）：加载pad或者是phone src源代码
+
+pad (通用pad    elish enuma nabu)：加载不同的清单文件
+
+机型（非小米2 venus）+ 国内国际：
+    源码文件、  resource（资源overly）
+    静态java 库、   清单文件
+
+
+安卓版本：
+    resourse文件夹、 src源码、 LOCAL_PRIVILEGED_MODULE",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/Provision/Android.mk?r=df46a400,,,,,"telephony-common MiCloudSDK-current
+android-support-annotations","
+MiuiBoosterSdk \
+MiCloudLib-dep-on-micloudsdk-current \
+ProtoBuf_Javanano \
+ProtoBuf_Java \
+IDM_Sdk
+miuix.appcompat_appcompat_provision_beta \
+miuix.preference_preference_provision_beta \
+miuix.animation_animation_provision_beta \
+miuix.pinyin_pinyin_provision_beta \
+PROVISIONLIB
+OneTrackSdk",,,"
+miui
+miuisystem",platform,N,,Y,机型,"机型（平板x6  mocha）：加载pad或者是phone src源代码
+
+机型（非小米2 venus）：
+    源码文件、  resource（资源overly）
+    静态java 库、   清单文件",Y,Hidden Api特别多的,,,,,,,,,,,,,,,,,,
+,,,61,25,36,AutoRegistration,SYSTEM,./SYSTEM/app/AutoRegistration/AutoRegistration.apk,com.qualcomm.qti.autoregistration,解耦应用,miui/manifest ,,,"
+MIUI_CURRENT_CUST_VARIANT(cn)定制运营商： ",,,,,,,,,,,,,,Y,MIUI_CURRENT_CUST_VARIANT(cn)定制运营商： ,MIUI_CURRENT_CUST_VARIANT(cn)定制运营商： ,,,,,,,,,,,,,,,,,,,,
+packages/apps/TSMClient,365,622,71,25,46,TSMClient,SYSTEM,./SYSTEM/app/TSMClient/TSMClient.apk,com.miui.tsmclient,,./packages/apps/TSMClient/Android.mk,,,"定制运营商+机型+是否存在清单文件(manifest-no-fingerprint.xml)：
+     控制整个脚本是否执行
+
+机型（支持mipay的机型）：
+     java源码 、静态java lib、 清单文件、 asset 资源文件、
+     required module   (MiuiSmartCardService)、  动态jar
+     NO_SHARED_NFC_UID_TARGET_PRODUCTS
+ 
+
+安卓版本：
+     分辨率、清单文件",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/TSMClient/Android.mk?r=eae6d62d,,,"
+UPTsmService NextPay
+MiuiSmartCardService",,"miui-gson \
+miui-eventbus \
+MiCloudSDK-v18 \
+org.simalliance.openmobileapi","miuipushsdk \
+tsmclient-platform \
+universal_image_loader \
+tsm_zxing \
+tsm_glide_disklrucache \
+tsm_izatsdk \
+tsm_AMap2DMap \
+tsm_UPPayAssistEx \
+tsm_UPPayPluginExPro \
+uptsmservice \
+wechat_sdk_android \
+alipay_sdk_android \
+androidx.vectordrawable_vectordrawable-animated \
+androidx.exifinterface_exifinterface \
+androidx.swiperefreshlayout_swiperefreshlayout \
+androidx.localbroadcastmanager_localbroadcastmanager \
+androidx.appcompat_appcompat-latest \
+tsmdkfsdk
+androidx.fragment_fragment-latest \
+androidx.appcompat_appcompat-resources-latest \
+androidx.appcompat_appcompat-latest \
+androidx.preference_preference-latest \
+androidx.vectordrawable_vectordrawable-animated \
+androidx.exifinterface_exifinterface \
+androidx.swiperefreshlayout_swiperefreshlayout \
+androidx.localbroadcastmanager_localbroadcastmanager \
+androidx.legacy_legacy-support-v13 \
+androidx.recyclerview_recyclerview \
+androidx.annotation_annotation \
+miuix.appcompat_appcompat_tsmclient_beta \
+miuix.preference_preference_tsmclient_beta \
+miuix.graphics_graphics_tsmclient_beta \
+miuix.visual-check_visual-check_tsmclient_beta \
+miuix.search.ui_common_tsmclient_beta \
+tsm_lottie
+smartcard","
+libuptsmaddonmi libentryexpro",libuptsmaddonmi libentryexpro,,"
+platform",N,,Y,"定制运营商
+
+机型","定制运营商+机型+是否存在清单文件(manifest-no-fingerprint.xml)：
+     控制整个脚本是否执行
+
+机型（支持mipay的机型）：
+     java源码 、静态java lib、 清单文件、 asset 资源文件、
+     required module   (MiuiSmartCardService)、  动态jar
+     NO_SHARED_NFC_UID_TARGET_PRODUCTS",,,,,,,,,,,,,,,,,,,,
+packages/apps/VoiceTrigger,387,572,61,24,37,VoiceTrigger,SYSTEM,./SYSTEM/app/VoiceTrigger/VoiceTrigger.apk,com.miui.voicetrigger,,./packages/apps/VoiceTrigger/Android.mk,,,"国内国际 + 机型（dipper polaris ursa perseus equuleus cepheus raphael andromeda crux begonia mssi atom bomb cezanne cannon lavender davinci draco cmi qssi cas tucana missi \
+     camellia ares chopin agate pissarro pissarropro light）： 决定整个mk文件是否执行
+
+
+国内国际 、机型(具体手机)：
+      jar、 aar 、so、 java源码、RESOURCE目录、ASSET目录
+      ，是否安装此apk
+    
+ 
+芯片类型：
+     LOCAL_SRC_FILES
+
+安卓版本：
+     静态jar包、动态jar，jni、java源文件
+ 
+",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/VoiceTrigger/Android.mk?r=4de14583,,,,,miui-android-support-v13,"
+VoiceTrigger_annotations
+VoiceTrigger_disklrucache
+gson
+miuix.appcompat_appcompat_VoiceTrigger_alpha \
+miuix.preference_preference_VoiceTrigger_alpha \
+miuix.VoiceTrigger_provisionlib
+VoiceTrigger_gson
+VoiceTrigger_libcompat
+VoiceTrigger_diskLruCache
+VoiceTrigger_gson
+vendor.xiaomi.hardware.misys-V1.0-java
+vendor.xiaomi.hardware.misys-V2.0-java","app/src/main/jniLibs/arm64-v8a/libwebp.so \
+app/src/main/jniLibs/arm64-v8a/libwebpimage.so
+app/src/main/jniLibs/armeabi-v7a/libwebp.so \
+app/src/main/jniLibs/armeabi-v7a/libwebpimage.so
+app/src/main/jniLibs/armeabi-v7a/libimagepipeline.so
+app/src/main/jniLibs/arm64-v8a/libimagepipeline.so
+app/src/main/jniLibs/armeabi-v7a/libstatic-webp.so
+app/src/main/jniLibs/arm64-v8a/libstatic-webp.so
+app/src/main/jniLibs/arm64-v8a/libglide-webp.so
+app/src/main/jniLibs/armeabi-v7a/libglide-webp.so
+libmisys_jni",,"
+miui","
+platform",N,,Y,机型,"机型（dipper polaris ursa perseus equuleus cepheus raphael andromeda crux begonia mssi atom bomb cezanne cannon lavender davinci draco cmi qssi cas tucana missi \
+     camellia ares chopin agate pissarro pissarropro light）： 决定整个mk文件是否执行
+
+
+机型(具体手机)：
+      jar、 aar 、so、 java源码、RESOURCE目录、ASSET目录
+      ，是否安装此apk
+    
+ ",,,,,,,,,,,,,,,,,,,,
+packages/apps/VirtualSim,437,0,34,23,11,VsimCore,SYSTEM,./SYSTEM/app/VsimCore/VsimCore.apk,com.miui.vsimcore,,./packages/apps/VirtualSim/VirtualSim_ROM.mk,,,"国内国际：apk，是否预装，requires-module
+android版本：so, jar
+64位：so
+机型(mtk): so",,,,"vendor.xiaomi.hardware.vsimapp-V1.0-java-permission.xml
+libvsim-client
+libusb_uicc_client_jni
+libvsim_auth
+libroam2free_softsim
+libskbcli.so",,vendor.xiaomi.hardware.vsimapp-V1.0-java,,,,,,,,Y,机型,机型(mtk): so,,,,,,,,,,,,,,,,,,,,
+,,,40,21,19,CameraTools,SYSTEM,./SYSTEM/app/CameraTools/CameraTools.apk,com.xiaomi.cameratools,解耦应用,"miui/manifest 
+
+./prebuilts/decoupled_apps/cameratools-beta/Android.mk",,,机型（evergo evergreen pissarro pissarropro mona psyche poussin ingres fleur veux vida viva miel fog wind rain zeus cupid spes munch rubens mikrn light）：是否预装,,,,,,,,,,,,,,Y,机型,机型（evergo evergreen pissarro pissarropro mona psyche poussin ingres fleur veux vida viva miel fog wind rain zeus cupid spes munch rubens mikrn light）：是否预装,,,,,,,,,,,,,,,,,,,,
+,,,,,,Health,SYSTEM,./SYSTEM/data-app/Health/Health.apk,com.mi.health,配置平台,-,,,"支持进版的地区
+
+心率检测
+
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型
+","支持进版的地区
+机型（心率检测）
+
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+packages/apps/HTMLViewer,82,462,40,18,22,HTMLViewer,SYSTEM,./SYSTEM/app/HTMLViewer/HTMLViewer.apk,com.android.htmlviewer,,./packages/apps/HTMLViewer/Android.mk,,,"机型（多数是红米机型）：
+     assert资源文件
+     清单文件
+
+pad: 
+     pad asset资源、清单文件（AndroidManifest_tablet.xml）
+
+国内国际：
+    java源码
+
+
+安卓版本：
+    jar包
+    lib库
+   资源文件
+    android lib库
+    java源码
+    清单文件",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/HTMLViewer/Android.mk?r=083b7472,,无,无,,"
+miui-android-support-v4
+org.apache.http.legacy
+org.apache.http.legacy.boot","
+miuix.appcompat_appcompat_htmlviewer_beta \
+miuix.textutilities_textutilities_htmlviewer_beta \
+androidx.core_core \
+androidx.legacy_legacy-support-v4 \
+miuix.springback_springback_htmlviewer_beta \
+miui.settings.commonlib_html",无,无,"
+miui",default,N,,Y,机型,"机型（多数是红米机型）：
+     assert资源文件
+     清单文件",,,,,,,,,,,,,,,,,,,,
+,,,,,,MaintenanceMode,SYSTEM,./SYSTEM/app/MaintenanceMode/MaintenanceMode.apk,com.miui.maintenancemode,配置平台,-,,,"
+支持进版的地区
+
+Android SDK 版本
+
+不支持进版机型",,,,,,,,,,,,,,Y,"地区
+
+机型","支持进版的地区
+
+不支持进版机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,mi_connect_service,SYSTEM,./SYSTEM/app/mi_connect_service/mi_connect_service.apk,com.xiaomi.mi_connect_service,配置平台,-,,,"
+支持进版的地区
+
+",,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+packages/apps/MiuiContentCatcher,65,0,30,9,21,MiuiContentCatcher,SYSTEM,./SYSTEM/app/MiuiContentCatcher/MiuiContentCatcher.apk,com.miui.contentcatcher,,./packages/apps/MiuiContentCatcher/Android.mk,,,"工厂版本、国内国际：所有
+安卓版本：资源路径、
+        LOCAL_JAVA_LIBRARIES、LOCAL_STATIC_ANDROID_LIBRARIES、LOCAL_STATIC_JAVA_LIBRARIES
+        LOCAL_AAPT_INCLUDES、LOCAL_USE_AAPT2、LOCAL_FULL_MANIFEST_FILE、LOCAL_PROGUARD_FLAG_FILES",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/MiuiContentCatcher/Android.mk,,无,,,"PLATFORM_SDK_VERSION>25：
+        miuisystemsdk、MiCloudSDK-current
+miui-gson、org.apache.http.legacy","PLATFORM_SDK_VERSION>25：
+        guava、android-support-v4
+        MiCloudLib-dep-on-micloudsdk-current
+volleycatcher
+miuix.preference_miuixpreference",,,miui、framework-miui-res、miuisystem,"
+platform",,,N,工厂版,工厂版、国内国际：所有,N,,,,,,,,,,,,,,,,,,,
+,,,,,,MIGalleryLockscreen,SYSTEM,./SYSTEM/data-app/MIGalleryLockscreen/MIGalleryLockscreen.apk,com.mfashiongallery.emag,配置平台,-,,,"
+支持进版的地区
+
+不支持进版机型
+
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+
+不支持进版机型
+
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MiGameCenterSDKService,SYSTEM,./SYSTEM/priv-app/MiGameCenterSDKService/MiGameCenterSDKService.apk,com.xiaomi.gamecenter.sdk.service,配置平台,-,,,"MIUI 工厂模式
+
+支持进版的地区",,,,,,,,,,,,,,Y,"工厂模式
+地区","MIUI 工厂模式
+支持进版的地区",,,,,,,,,,,,,,,,,,,,
+,,,,,,MiLink,SYSTEM,./SYSTEM/app/MiLink/MiLink.apk,com.milink.service,配置平台,-,,,"
+支持进版的地区
+
+Android SDK 版本
+
+不支持进版机型
+
+支持进版的机型",,,,,,,,,,,,,,Y,机型,"
+支持进版的地区
+
+不支持进版机型
+
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIMediaEditorExplore,SYSTEM,./SYSTEM/data-app/MIMediaEditorExplore/MIMediaEditorExplore.apk,com.miui.mediaeditor,配置平台,-,,,"
+支持进版的地区
+不支持进版机型
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+不支持进版机型
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+packages/apps/MiuiSdk,879,4451,56,8,48,miui,SYSTEM,./SYSTEM/app/miui/miui.apk,com.miui.core,,./packages/apps/MiuiSdk/library/Android.mk,,,"安卓版本：
+        LOCAL_SDK_VERSION（SDK版本）、  src源码
+
+机型（dipper ursa tulip sakura equuleus perseus cepheus lavender \
+    davinci davinciin beryllium grus raphael laurus pyxis vela）：
+        资源文件LOCAL_RESOURCE_DIR
+
+
+BUILD_MIUI版本：
+       resource资源、src源码
+",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/MiuiSdk/library/Android.mk?r=8df85a90,,,"com.miui.core.config.xml
+auto-install.json",,"miuisdk-deps miui-hapticfeedback miui-blurdrawable
+miuisdk-deps miui-hapticfeedback miui-blurdrawable
+miuisdk",,"
+libmiuinative 
+libmiuidiffpatcher","
+libmiuinative
+libmiuidiffpatcher","
+ $(LOCAL_PATH)/vendor-res.apk",default,N,,Y,机型,"机型（dipper ursa tulip sakura equuleus perseus cepheus lavender \
+    davinci davinciin beryllium grus raphael laurus pyxis vela）：
+        资源文件LOCAL_RESOURCE_DIR",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIpay,SYSTEM,./SYSTEM/app/MIpay/MIpay.apk,com.mipay.wallet,配置平台,-,,,"
+折叠屏设备
+设备类型(手机、平板)
+支持进版的地区
+是否支持NFC",,,,,,,,,,,,,,Y,"机型
+地区","
+折叠屏设备
+设备类型(手机、平板)
+支持进版的地区
+是否支持NFC",,,,,,,,,,,,,,,,,,,,
+,,,,,,MISettings,SYSTEM,./SYSTEM/priv-app/MISettings/MISettings.apk,com.xiaomi.misettings,配置平台,-,,,"
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,机型,"
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIShare,SYSTEM,./SYSTEM/priv-app/MIShare/MIShare.apk,com.miui.mishare.connectivity,配置平台,-,,,"
+支持进版的地区
+Android SDK 版本
+不支持进版机型
+设备分档信息（高、中、低）
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+不支持进版机型
+设备分档信息（高、中、低）
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MiShop,SYSTEM,./SYSTEM/data-app/MiShop/MiShop.apk,com.xiaomi.shop,配置平台,-,,,"
+支持进版的地区
+不支持进版机型
+设备类型(手机、平板)
+MIUI 工厂模式
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","
+支持进版的地区
+不支持进版机型
+设备类型(手机、平板)
+MIUI 工厂模式
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+packages/apps/Backup,161,590,10,7,3,Backup,SYSTEM,./SYSTEM/priv-app/Backup/Backup.apk,com.miui.backup,源码,./packages/apps/Backup/Android.mk,,,"机型PAD: ifeq (, $(filter $(TARGET_PRODUCT), mocha latte cappu clover))
+PRODUCT_BUILD_INTERNATIONAL",,,,,,,,,,,,,,Y,机型,机型(mocha latte cappu clover),,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIAccessibility,SYSTEM,./SYSTEM/app/MIUIAccessibility/MIUIAccessibility.apk,com.miui.accessibility,配置平台,-,,,"
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIAiasstService,PRODUCT,./PRODUCT/app/MIUIAiasstService/MIUIAiasstService.apk,com.xiaomi.aiasst.service,配置平台,-,,,"
+支持进版的地区
+不支持进版机型
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+不支持进版机型
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIAod,SYSTEM,./SYSTEM/priv-app/MIUIAod/MIUIAod.apk,com.miui.aod,配置平台,-,,,"机型（屏幕材质类型所有支持aod的机型）：
+      SOONG_CONFIG_miui_legacy_product_options += miui.legacy.product.Aod",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/vendor/miui/configuration/legacy/apps/MiuiAod/main.mk?r=e3a96a87,,,,,,,,,,,,,Y,屏幕材质类型,"屏幕材质类型：
+    SOONG_CONFIG_miui_legacy_product_options += miui.legacy.product.Aod",,,,,,,,,,,,,,,,,,,,
+,,,,,,MiuiBugReport,SYSTEM,./SYSTEM/app/MiuiBugReport/MiuiBugReport.apk,com.miui.bugreport,配置平台,-,,,"
+支持进版的地区",,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUICalculator,SYSTEM,./SYSTEM/data-app/MIUICalculator/MIUICalculator.apk,com.miui.calculator,配置平台,-,,,"
+支持进版的地区
+折叠屏设备
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+折叠屏设备
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUICalendar,SYSTEM,./SYSTEM/priv-app/MIUICalendar/MIUICalendar.apk,com.android.calendar,配置平台,-,,,"
+支持进版的地区
+折叠屏设备
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","
+支持进版的地区
+折叠屏设备
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,,,,,,,
+,,,24,5,19,SoundPicker,SYSTEM,./SYSTEM/priv-app/SoundPicker/SoundPicker.apk,com.android.soundpicker,,./frameworks/base/packages/SoundPicker/Android.bp,,,工厂版本：文件路径,Android.bp、soundpicker_factory.go,,无,,,无,androidx.appcompat_appcompat,,,,media,Y,,Y,工厂版本,工厂版本：文件路径,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUICleanMaster,SYSTEM,./SYSTEM/data-app/MIUICleanMaster/MIUICleanMaster.apk,com.miui.cleanmaster,配置平台,-,,,"
+支持进版的地区
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","
+支持进版的地区
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUICompass,SYSTEM,./SYSTEM/data-app/MIUICompass/MIUICompass.apk,com.miui.compass,配置平台,-,,,"
+支持进版的地区
+设备分档信息（高、中、低）
+设备类型(手机、平板)
+MIUI 工厂模式
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","
+支持进版的地区
+设备分档信息（高、中、低）
+设备类型(手机、平板)
+MIUI 工厂模式
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIContacts,SYSTEM,./SYSTEM/priv-app/MIUIContacts/MIUIContacts.apk,com.android.contacts,配置平台,-,,,"
+支持进版的地区
+支持进版的运营商
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型
+运营商","
+支持进版的地区
+支持进版的运营商
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+packages/apps/MiRcs,202,0,28,5,23,MiRcs,SYSTEM,./SYSTEM/priv-app/MiRcs/MiRcs.apk,com.xiaomi.mircs,,./packages/apps/MiRcs/Android.mk,,,"工厂版本：控制mk文件是否执行
+国内国际：静态java lib、src源码、清单文件（AndroidManifest.xml）
+        LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES
+
+安卓版本：动态java lib
+机型（vince）：vince 强制使用32 bit so
+",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/MiRcs/Android.mk,,,"
+libmtccommon \
+libmtccprof \
+libmtccp \
+libmtcmsg \
+libmtcxdmcommon \
+libpl_droidsonroids_gif \
+libkh",,"telephony-common
+miuisystemsdk
+MiCloudSDK-current
+miui-telephony-common
+org.apache.http.legacy（安卓版本>22）
+mms-common（安卓版本<=22）","amap（国内）
+com.android.vcard
+android-common
+prebuilt_microlog4android
+avatar
+okhttp3
+okio-mircs
+gson-mircs
+MiCloudLib-dep-on-micloudsdk-current
+miuix.preference_miuixpreference
+miuix.graphics_graphics
+miuix.appcompat_appcompat","libmtccommon
+libmtccprof
+libmtccp
+libmtcmsg
+libmtcxdmcommon",,miui,,,,Y,"工厂版本
+
+机型","工厂版本：控制mk文件是否执行
+
+机型（vince）：vince 强制使用32 bit so",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIContentExtension_S,SYSTEM,./SYSTEM/priv-app/MIUIContentExtension_S/MIUIContentExtension_S.apk,com.miui.contentextension,配置平台,-,,,"
+支持进版的地区
+Android SDK 版本
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIDeskClock,SYSTEM,./SYSTEM/app/MIUIDeskClock/MIUIDeskClock.apk,com.android.deskclock,配置平台,-,,,"
+不支持进版机型
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+不支持进版机型
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIDriveMode,SYSTEM,./SYSTEM/data-app/MIUIDriveMode/MIUIDriveMode.apk,com.xiaomi.drivemode,配置平台,-,,,"
+支持进版的地区
+不支持进版机型
+设备分档信息（高、中、低）
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","
+支持进版的地区
+不支持进版机型
+设备分档信息（高、中、低）
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIDuokanReader,SYSTEM,./SYSTEM/data-app/MIUIDuokanReader/MIUIDuokanReader.apk,com.duokan.reader,配置平台,-,,,"
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIEmail,SYSTEM,./SYSTEM/data-app/MIUIEmail/MIUIEmail.apk,com.android.email,配置平台,-,,,"
+折叠屏设备
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIFileExplorer,SYSTEM,./SYSTEM/app/MIUIFileExplorer/MIUIFileExplorer.apk,com.android.fileexplorer,配置平台,-,,,"
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,11,5,6,SystemHelper,SYSTEM,./SYSTEM/priv-app/SystemHelper/SystemHelper.apk,com.mobiletools.systemhelper,解耦应用,"miui/manifest 
+
+./prebuilts/decoupled_apps/oxygen/Android.mk",,,国内国际、机型（非小米Mix-2）:是否预制,,,,,,,,,,,,,,Y,机型,机型（非小米Mix-2）:是否预制,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIGalleryExplore,SYSTEM,./SYSTEM/priv-app/MIUIGalleryExplore/MIUIGalleryExplore.apk,com.miui.gallery,配置平台,-,,,"
+Android SDK 版本
+支持进版的地区
+不支持进版机型
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+不支持进版机型
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIGameCenter,SYSTEM,./SYSTEM/data-app/MIUIGameCenter/MIUIGameCenter.apk,com.xiaomi.gamecenter,配置平台,-,,,"
+支持进版的地区
+折叠屏设备
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","
+支持进版的地区
+设备类型(手机、平板)
+MIUI 工厂模式",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIgreenguard,SYSTEM,./SYSTEM/app/MIUIgreenguard/MIUIgreenguard.apk,com.miui.greenguard,配置平台,-,,,"
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIGuardProvider,SYSTEM,./SYSTEM/app/MIUIGuardProvider/MIUIGuardProvider.apk,com.miui.guardprovider,配置平台,-,,,"
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MiuiHome,SYSTEM,./SYSTEM/priv-app/MiuiHome/MiuiHome.apk,com.miui.home,配置平台,-,,,"
+设备品牌
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,机型,"
+设备品牌
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIHuanji,SYSTEM,./SYSTEM/data-app/MIUIHuanji/MIUIHuanji.apk,com.miui.huanji,配置平台,-,,,"
+支持进版的地区",,,,,,,,,,,,,,Y,地区,"
+支持进版的地区",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIMirror,SYSTEM,./SYSTEM/priv-app/MIUIMirror/MIUIMirror.apk,com.xiaomi.mirror,配置平台,-,,,"
+支持进版的地区
+Android SDK 版本
+支持进版的机型
+设备分档信息（高、中、低）",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+支持进版的机型
+设备分档信息（高、中、低）",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIMmsAndroidS,SYSTEM,./SYSTEM/priv-app/MIUIMmsAndroidS/MIUIMmsAndroidS.apk,com.android.mms,配置平台,-,,,"
+支持进版的机型
+支持进版的地区
+支持进版的运营商
+设备类型(手机、平板)
+折叠屏设备
+不支持进版机型
+Android SDK 版本",,,,,,,,,,,,,,Y,"地区
+机型
+运营商","支持进版的机型
+支持进版的地区
+支持进版的运营商
+设备类型(手机、平板)
+不支持进版机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIMusic,SYSTEM,./SYSTEM/priv-app/MIUIMusic/MIUIMusic.apk,com.miui.player,配置平台,-,,,"
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUINewHome_Removable,SYSTEM,./SYSTEM/data-app/MIUINewHome_Removable/MIUINewHome_Removable.apk,com.miui.newhome,配置平台,-,,,"不支持进版机型
+支持进版的地区
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型","不支持进版机型
+支持进版的地区
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUINotes,SYSTEM,./SYSTEM/data-app/MIUINotes/MIUINotes.apk,com.miui.notes,配置平台,-,,,设备类型(手机、平板),,,,,,,,,,,,,,Y,机型,设备类型(手机、平板),,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUINotificationCenter,SYSTEM,./SYSTEM/app/MIUINotificationCenter/MIUINotificationCenter.apk,com.miui.notification,配置平台,-,,,"支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIPackageInstaller,SYSTEM,./SYSTEM/priv-app/MIUIPackageInstaller/MIUIPackageInstaller.apk,com.miui.packageinstaller,配置平台,-,,,"支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIPersonalAssistant,SYSTEM,./SYSTEM/priv-app/MIUIPersonalAssistant/MIUIPersonalAssistant.apk,com.miui.personalassistant,配置平台,-,,,"支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIQuickSearchBox,SYSTEM,./SYSTEM/priv-app/MIUIQuickSearchBox/MIUIQuickSearchBox.apk,com.android.quicksearchbox,配置平台,-,,,"支持进版的地区
+不支持进版机型
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+不支持进版机型
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIScanner_S,SYSTEM,./SYSTEM/data-app/MIUIScanner_S/MIUIScanner_S.apk,com.xiaomi.scanner,配置平台,-,,,"支持进版的机型
+支持进版的地区
+Android SDK 版本
+不支持进版机型",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的机型
+支持进版的地区
+不支持进版机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIScreenRecorderLite,SYSTEM,./SYSTEM/data-app/MIUIScreenRecorderLite/MIUIScreenRecorderLite.apk,com.miui.screenrecorder,配置平台,-,,,"设备类型(手机、平板)
+支持进版的地区
+不支持进版机型
+MIUI 工厂模式
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","设备类型(手机、平板)
+支持进版的地区
+不支持进版机型
+MIUI 工厂模式
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIScreenshot,SYSTEM,./SYSTEM/app/MIUIScreenshot/MIUIScreenshot.apk,com.miui.screenshot,配置平台,-,,,"
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,机型,设备类型(手机、平板),,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUISecurityAdd,SYSTEM,./SYSTEM/app/MIUISecurityAdd/MIUISecurityAdd.apk,com.miui.securityadd,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUISecurityCenter,SYSTEM,./SYSTEM/priv-app/MIUISecurityCenter/MIUISecurityCenter.apk,com.miui.securitycenter,配置平台,-,,,"支持进版的地区
+不支持进版机型
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+不支持进版机型
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUISecurityInputMethod,SYSTEM,./SYSTEM/app/MIUISecurityInputMethod/MIUISecurityInputMethod.apk,com.miui.securityinputmethod,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUISmsExtraAndroidS,SYSTEM,./SYSTEM/app/MIUISmsExtraAndroidS/MIUISmsExtraAndroidS.apk,com.miui.smsextra,配置平台,-,,,"支持进版的地区
+Android SDK 版本
+不支持进版机型
+折叠屏设备",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+不支持进版机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUISoundRecorderTargetSdk30,SYSTEM,./SYSTEM/data-app/MIUISoundRecorderTargetSdk30/MIUISoundRecorderTargetSdk30.apk,com.android.soundrecorder,配置平台,-,,,"Android SDK 版本
+支持进版的地区
+设备类型(手机、平板)
+折叠屏设备",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUISuperMarket,SYSTEM,./SYSTEM/app/MIUISuperMarket/MIUISuperMarket.apk,com.xiaomi.market,配置平台,-,,,"支持进版的地区
+折叠屏设备
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+packages/apps/MiCloudSync,69,0,9,4,5,MiCloudSync,SYSTEM,./SYSTEM/app/MiCloudSync/MiCloudSync.apk,com.miui.micloudsync,,./packages/apps/MiCloudSync/Android.mk,,,"安卓版本：resource资源文件、动态java lib
+ 
+
+MIUI_PLATFORM_SDK_VERSION：
+     res资源、LOCAL_AAPT_INCLUDES
+
+目标机型( nikel omega)：
+     禁止apk生成odex（LOCAL_DEX_PREOPT）",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/MiCloudSync/Android.mk,,无,,,"org.apache.http.legacy_v0(PLATFORM_SDK_VERSION>22)
+miuisystem_v11
+miuiromsdk_v8
+MiCloudSDK-current","CloudServiceAccountBasic
+MiCloudLib-dep-on-micloudsdk-current
+gson-2.2.4.jar
+logprovider-1.2.0.jar
+mms-alpha-20160120.163537-42.jar
+miuix.core_core
+miuix.graphics_graphics
+miuix.log_log
+androidx.legacy_legacy-support-v4",,,,platform,N,,Y,机型,"目标机型( nikel omega)：
+     禁止apk生成odex（LOCAL_DEX_PREOPT）",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUISystemUIPlugin,SYSTEM,./SYSTEM/app/MIUISystemUIPlugin/MIUISystemUIPlugin.apk,miui.systemui.plugin,配置平台,-,,,设备类型(手机、平板),,,,,,,,,,,,,,Y,机型,设备类型(手机、平板),,,,,,,,,,,,,,,,,,,,
+packages/apps/MiuiExtraPhoto,1370,1050,15,4,11,MiuiExtraPhoto,SYSTEM,./SYSTEM/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk,com.miui.extraphoto,,./packages/apps/MiuiExtraPhoto/Android.mk,,,"安卓版本：
+      动态java lib、src源码
+
+pad: 
+     静态android lib库
+
+机型判断（相机双焦特性机型）：
+      src源码、动态java lib 、静态java lib 、 静态java aar、
+      shared jni、resource资源、      前置虚化等.so、     
+      清单文件     资源目录、清单文件（AndroidManifest.xml）
+      required（libgallery_mpbase \
+      libgallery_arcsoft_dualcam_refocus \
+      libgallery_arcsoft_portrait_lighting \
+      libgallery_arcsoft_portrait_lighting_c \
+      libwa_refocus_extraphoto \
+      libmegvii_bokeh_jni
+      librefocus）",,,,"libgallery_mpbase \
+libgallery_arcsoft_dualcam_refocus \
+libgallery_arcsoft_portrait_lighting \
+libgallery_arcsoft_portrait_lighting_c \
+librefocus
+libmibokeh_gallery \
+librefocus_mibokeh
+librefocus_meitu
+libmiphone_refocus_bokeh \
+libmiphone_bokeh_dynSpot \
+libmialgo_utils_extraphoto \
+libmicamera_dual_bokeh_jni
+librelight_only_extraphoto \
+libmibrain_relighting_jni
+libwa_refocus_extraphoto \
+libmegvii_bokeh_jni
+libmotion_photo_c++_shared \
+libmotion_photo_mace \
+libmisr \
+libselection \
+libmotion_photo
+libdoc_photo_c++_shared \
+libdoc_photo",,"org.apache.http.legacy
+extraphoto_gson","
+extraphoto_adobe_xmp_core \
+extraphoto_okio
+miuix.recyclerview_recyclerview_miuiextraphoto_alpha \
+miuix.appcompat_appcompat_miuiextraphoto_alpha
+miuix.recyclerview_recyclerview_miuiextraphoto_beta \
+miuix.appcompat_appcompat_miuiextraphoto_beta","
+libgallery_mpbase \
+libgallery_arcsoft_dualcam_refocus \
+libgallery_arcsoft_portrait_lighting \
+libgallery_arcsoft_portrait_lighting_c \
+librefocus
+libmibokeh_gallery \
+librefocus_mibokeh
+librefocus_meitu
+libmiphone_refocus_bokeh \
+libmiphone_bokeh_dynSpot \
+libmialgo_utils_extraphoto \
+libmicamera_dual_bokeh_jni
+librelight_only_extraphoto \
+libmibrain_relighting_jni
+libwa_refocus_extraphoto \
+libmegvii_bokeh_jni
+libmotion_photo_c++_shared \
+libmotion_photo_mace \
+libmisr \
+libselection \
+libmotion_photo
+libdoc_photo_c++_shared \
+libdoc_photo","
+libgallery_mpbase \
+libgallery_arcsoft_dualcam_refocus \
+libgallery_arcsoft_portrait_lighting \
+libgallery_arcsoft_portrait_lighting_c \
+librefocus
+libmibokeh_gallery \
+librefocus_mibokeh
+librefocus_meitu
+libmiphone_refocus_bokeh \
+libmiphone_bokeh_dynSpot \
+libmialgo_utils_extraphoto \
+libmicamera_dual_bokeh_jni
+librelight_only_extraphoto \
+libmibrain_relighting_jni
+libwa_refocus_extraphoto \
+libmegvii_bokeh_jni
+libmotion_photo_c++_shared \
+libmotion_photo_mace \
+libmisr \
+libselection \
+libmotion_photo
+libdoc_photo_c++_shared \
+libdoc_photo","
+miuisystem",default,N,,Y,机型,"机型判断（相机双焦特性机型）：
+      src源码、动态java lib 、静态java lib 、 静态java aar、
+      shared jni、resource资源、      前置虚化等.so、     
+      清单文件     资源目录、清单文件（AndroidManifest.xml）
+      required（libgallery_mpbase \
+      libgallery_arcsoft_dualcam_refocus \
+      libgallery_arcsoft_portrait_lighting \
+      libgallery_arcsoft_portrait_lighting_c \
+      libwa_refocus_extraphoto \
+      libmegvii_bokeh_jni
+      librefocus）",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIThemeManager,SYSTEM,./SYSTEM/app/MIUIThemeManager/MIUIThemeManager.apk,com.android.thememanager,配置平台,-,,,"支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUITouchAssistant,SYSTEM,./SYSTEM/app/MIUITouchAssistant/MIUITouchAssistant.apk,com.miui.touchassistant,配置平台,-,,,"
+设备类型(手机、平板)
+MIUI 工厂模式
+支持进版的机型
+支持进版的地区
+设备分档信息（高、中、低）",,,,,,,,,,,,,,Y,"地区
+机型
+MIUI 工厂模式","设备类型(手机、平板)
+MIUI 工厂模式
+支持进版的机型
+支持进版的地区
+设备分档信息（高、中、低）",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIVideo,SYSTEM,./SYSTEM/priv-app/MIUIVideo/MIUIVideo.apk,com.miui.video,配置平台,-,,,"支持进版的地区
+不支持进版的地区",,,,,,,,,,,,,,Y,地区,"支持进版的地区
+不支持进版的地区",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIVipAccount,SYSTEM,./SYSTEM/data-app/MIUIVipAccount/MIUIVipAccount.apk,com.xiaomi.vipaccount,配置平台,-,,,"设备类型(手机、平板)
+支持进版的地区",,,,,,,,,,,,,,Y,"地区
+机型","设备类型(手机、平板)
+支持进版的地区",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIVirtualSim,SYSTEM,./SYSTEM/data-app/MIUIVirtualSim/MIUIVirtualSim.apk,com.miui.virtualsim,配置平台,-,,,"不支持进版机型
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","不支持进版机型
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIVpnSdkManager,SYSTEM,./SYSTEM/app/MIUIVpnSdkManager/MIUIVpnSdkManager.apk,com.miui.vpnsdkmanager,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIWallpaper_List,SYSTEM,./SYSTEM/app/MIUIWallpaper_List/MIUIWallpaper_List.apk,com.miui.miwallpaper,配置平台,-,,,"屏幕材质类型
+不支持进版机型
+设备分档信息（高、中、低）
+折叠屏设备
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,Y,"地区
+机型
+屏幕材质类型","屏幕材质类型
+不支持进版机型
+设备分档信息（高、中、低）
+设备类型(手机、平板)
+支持进版的机型",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIWeather,SYSTEM,./SYSTEM/data-app/MIUIWeather/MIUIWeather.apk,com.miui.weather2,配置平台,-,,,"支持进版的地区
+折叠屏设备
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,11,4,7,ImsRcsService,SYSTEM_EXT,./SYSTEM_EXT/app/ImsRcsService/ImsRcsService.apk,vendor.qti.imsrcs,,./vendor/qcom/proprietary/commonsys/ims-ship/rcs/java/ImsRcsService/Android.mk,,,内存大小：所有,https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/vendor/qcom/proprietary/commonsys/ims-ship/rcs/java/ImsRcsService/Android.mk,,无,,无,"vendor.qti.ims.factory-V2.0-java
+vendor.qti.ims.connection-V1.0-java
+vendor.qti.ims.rcsuce-V1.0-java
+vendor.qti.ims.rcssip-V1.0-java","vendor.qti.ims.configservice-V1.0-java
+vendor.qti.ims.callcapability-V1.0-java",,,,platform,Y,,Y,内存大小,内存大小：所有,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIXiaoAiSpeechEngine,SYSTEM,./SYSTEM/data-app/MIUIXiaoAiSpeechEngine/MIUIXiaoAiSpeechEngine.apk,com.xiaomi.mibrain.speech,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIYellowPage,SYSTEM,./SYSTEM/priv-app/MIUIYellowPage/MIUIYellowPage.apk,com.miui.yellowpage,配置平台,-,,,"支持进版的地区
+不支持进版的运营商
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型
+运营商","支持进版的地区
+不支持进版的运营商
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+,,,,,,MIUIYoupin,SYSTEM,./SYSTEM/data-app/MIUIYoupin/MIUIYoupin.apk,com.xiaomi.youpin,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,PaymentService,SYSTEM,./SYSTEM/app/PaymentService/PaymentService.apk,com.xiaomi.payment,配置平台,-,,,"支持进版的地区
+不支持进版的地区
+不支持进版的运营商",,,,,,,,,,,,,,Y,"地区
+运营商","支持进版的地区
+不支持进版的地区
+不支持进版的运营商",,,,,,,,,,,,,,,,,,,,
+,,,,,,SmartHome,SYSTEM,./SYSTEM/data-app/SmartHome/SmartHome.apk,com.xiaomi.smarthome,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,0,0,0,WfdService,SYSTEM_EXT,./SYSTEM_EXT/priv-app/WfdService/WfdService.apk,com.qualcomm.wfd.service,,./vendor/qcom/proprietary/commonsys/wfd/wdsm/service/Android.mk,,,"($(call is-android-codename,ICECREAM_SANDWICH),true)",,,无,,无,无,无,libwfdnative,,,,,,N,ICECREAM_SANDWICH,"($(call is-android-codename,ICECREAM_SANDWICH),true)",,,,,,,,,,,,,,,,,,,,
+,,,,,,VoiceAssist,SYSTEM,./SYSTEM/app/VoiceAssist/VoiceAssist.apk,com.miui.voiceassist,配置平台,-,,,"Android SDK 版本
+支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,
+packages/apps/CarrierConfig,40,0,,,,CarrierConfig,SYSTEM_EXT,./SYSTEM_EXT/priv-app/CarrierConfig/CarrierConfig.apk,com.android.carrierconfig,源码,./packages/apps/CarrierConfig/Android.mk,,,"MIUI版本 + 机型（是否为空）：
+       resource资源、src源文件、assert资源",https://opengrok2.pt.xiaomi.com/xref/miui-pangu2.0-poc-8450-s-ssi/packages/apps/CarrierConfig/Android.mk,,无,"
+privapp_whitelist_com.android.carrierconfig",,,,,,,platform,Y,,Y,机型,"MIUI版本 + 机型（是否为空）：
+       resource资源、src源文件、assert资源",,,,,,,,,,,,,,,,,,,,
+,,,,,,wps-lite,SYSTEM,./SYSTEM/data-app/wps-lite/wps-lite.apk,cn.wps.moffice_eng.xiaomi.lite,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,XiaomiServiceFrameworkCN,SYSTEM,./SYSTEM/app/XiaomiServiceFrameworkCN/XiaomiServiceFrameworkCN.apk,com.xiaomi.xmsf,配置平台,-,,,支持进版的地区,,,,,,,,,,,,,,Y,地区,支持进版的地区,,,,,,,,,,,,,,,,,,,,
+,,,,,,HybridAccessory,SYSTEM,./SYSTEM/app/HybridAccessory/HybridAccessory.apk,com.miui.hybrid,解耦应用,"miui/manifest 
+
+./prebuilts/decoupled_apps/accessory/Android.mk",,,地区（ro.miui.customized.region=mx_telcel ro.miui.customized.region=lm_cr）：是否预制,,,,,,,,,,,,,,Y,地区,地区（ro.miui.customized.region=mx_telcel ro.miui.customized.region=lm_cr）：是否预制,,,,,无,,,,,,,,,,,,,,,
+,,,,,,XMRemoteController,SYSTEM,./SYSTEM/data-app/XMRemoteController/XMRemoteController.apk,com.duokan.phone.remotecontroller,配置平台,-,,,"支持进版的地区
+机型是否有红外传感器
+不支持进版的地区
+设备分档信息（高、中、低）
+设备类型(手机、平板)",,,,,,,,,,,,,,Y,"地区
+机型","支持进版的地区
+机型是否有红外传感器
+不支持进版的地区
+设备分档信息（高、中、低）
+设备类型(手机、平板)",,,,,,,,,,,,,,,,,,,,

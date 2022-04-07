@@ -1,0 +1,301 @@
+﻿PRODUCT_PACKAGES,类型,类型详细,是否需要迁移,REGION,机型,分区,分区Path,,,,,,,,,,,,,,
+QxwzLocationService,apk,android_app_import,yes,cn,zizhan,system_ext,,,,,,,,,,,,,,,
+ams,apk,LOCAL_MODULE_CLASS := APPS,yes,cn,zizhan,system_ext,,,,,,,,,,,,,,,
+QtiDialer,apk,LOCAL_PACKAGE_NAME,yes,MIUI版本上移除,MIUI版本上移除,system_ext,,,,,,,,,,,,,,,
+MiGameService,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,umi cmi lmi lmipro vangogh cas apollo crux alioth venus renoir haydn star mars thyme psyche cetus enuma elish nabu vili odin argo lisa mona zijin munch,默认System,,,,,,,,,,,,,,,
+MiGameService_8450,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,zeus cupid ingres thor zizhan,默认System,system/app,,,,,,,,,,,,,,
+GameBoosterGlobal,apk,LOCAL_MODULE_CLASS := APPS,yes,国际版,beryllium,默认System,,,,,,,,,,,,,,,
+InProcessNetworkStack,apk,android_app,yes,"
+cn cn_chinatelecom cn_chinamobile cn_chinaunicom",无限制,默认System,,,,,,,,,,,,,,,
+"
+Mms(delete)",apk,,yes,"
+非cn tw id",无限制,默认System,system/priv-app,,,,,,,,,,,,,,
+"
+MiRcs(delete)",apk,,yes,"
+非cn tw id",无限制,默认System,system/priv-app,,,,,,,,,,,,,,
+"
+InCallUI(delete)",apk,,yes,"
+非cn tw id",无限制,默认System,system/priv-app,,,,,,,,,,,,,,
+klobugreport,apk,LOCAL_MODULE_CLASS := APPS,yes,kenzo nikel land prada rolex markw,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+FidoAuthen,apk,LOCAL_PACKAGE_NAME,yes,"
+CN",zeus cupid,默认System,system/app,,,,,,,,,,,,,,
+FidoClient,apk,LOCAL_MODULE_CLASS := APPS,yes,"
+CN",zeus cupid,默认System,system/app,,,,,,,,,,,,,,
+Joyose,apk,LOCAL_MODULE_CLASS := APPS,yes,"
+非 mx_telcel/lm_cr",无限制,默认System,${PRODUCT_OUT}/system/app,,,,,,,,,,,,,,
+YellowPage,apk,LOCAL_MODULE_CLASS := APPS,yes,mx_telcel  lm_cr,无限制,默认System,/system/data-app/YellowPage/YellowPage.apk,,,,,,,,,,,,,,
+GeoLocation,apk,LOCAL_PACKAGE_NAME,yes,国内版,odin zeus cupid ingres thor,默认System,system/app,,,,,,,,,,,,,,
+MiuiCompass,apk,miui_app_import,yes,无限制,"非
+dandelion angelicain angelica cattail \
+angelican enuma elish nabu biloba selene iris XIG02 eos evergo evergreen lilac \
+spes spesn fog wind rain light dandelionrf",默认System,system/data-app,,,,,,,,,,,,,,
+TouchAssistant,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,"angelicain&PROJECT_FP_SUPPORT==n
+和
+非biloba enuma elish nabu selene \
+    eos evergo evergreen lilac spes spesn fog wind rain light dandelionrf",默认System,,,,,,,,,,,,,,,
+"
+VirtualSim",apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,"非
+elish nabu",system或vendor,"system/data-app
+或
+/vendor/data-app",,,,,,,,,,,,,,
+MiuiPrintSpoolerBeta,apk,android_app,no,无限制,elish enuma nabu,默认System,system/app,,,,,,,,,,,,,,
+MiuiPrintSpooler,apk,android_app,no,无限制,"非
+elish enuma nabu",默认System,system/app,,,,,,,,,,,,,,
+MiShare,apk,miui_app_import,yes,无限制,"非
+cactus cereus pine onc ysl sakura sakura_india daisy laurus \
+      olive ginkgo olivelite olivewood dandelion angelica angelicain cattail angelican \
+      willow lime citrus mojito rainbow biloba",默认System,system/priv-app,,,,,,,,,,,,,,
+MiFinance,apk,miui_app_import,yes,国内版,"非
+enuma elish nabu",默认System,system/data-app,,,,,,,,,,,,,,
+Health,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,"非
+enuma elish nabu",默认System,system/data-app,,,,,,,,,,,,,,
+InMipay,apk,LOCAL_MODULE_CLASS := APPS,yes,"mx_telcel 
+lm_cr",无限制,默认System,,,,,,,,,,,,,,,
+SogouInput,apk,LOCAL_MODULE_CLASS := APPS,no,国内版,"非
+enuma elish nabu",默认System,system/app,,,,,,,,,,,,,,
+GooglePinyinIME,apk,LOCAL_MODULE_CLASS := APPS,no,国内版,enuma elish nabu,默认System,system/priv-app,,,,,,,,,,,,,,
+BaiduIME,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,"非
+enuma elish nabu",system或product或cust,"$(MIUI_DATA_APPS_OUT)
+或
+$(MIUI_PRODUCT_DATA_APPS_OUT)
+或
+$(MIUI_DATA_CUSTOMIZED_APPS_OUT)",,,,,,,,,,,,,,
+GalleryPlayerService,apk,LOCAL_MODULE_CLASS := APPS,yes,in,无限制,默认System,,,,,,,,,,,,,,,
+MiuiVideoPlayer,apk,miui_app_import,yes,非in,无限制,默认System,,,,,,,,,,,,,,,
+MiSubScreenUi,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,star,默认System,,,,,,,,,,,,,,,
+MiAssistantImpl_CMCC,apk,LOCAL_MODULE_CLASS := APPS,yes,cmcc,无限制,默认System,,,,,,,,,,,,,,,
+Mipay,apk,miui_app_import,yes,国内版&非cmcc,"非
+enuma elish nabu",默认System,system/app,,,,,,,,,,,,,,
+XMPass,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版&非cmcc,"非
+enuma elish nabu",默认System,/system/data-app/,,,,,,,,,,,,,,
+HealthGlobal,apk,LOCAL_MODULE_CLASS := APPS,yes,国际版,venus,默认System,,,,,,,,,,,,,,,
+MintKeyboard,apk,LOCAL_MODULE_CLASS := APPS,yes,国际版&in,dandelion ginkgo merlin curtana,默认System,,,,,,,,,,,,,,,
+MiuiAod,apk,miui_app_import,yes,无限制,"oled 屏幕
+或
+BOARD_HAVE_OPTICAL_FP==true
+或
+laurus \
+centaur \
+comet \
+full_mint \
+davinci \
+davinciin \
+hercules \
+pavo \
+raphael \
+pyxis \
+raphaelin \
+vela \
+dipper_old \
+dipper \
+equuleus \
+cepheus \
+andromeda \
+crux \
+perseus \
+grus \
+sirius \
+ursa \
+tucana \
+umi \
+cmi \
+toco \
+tocoin \
+draco \
+cetus \
+sweet \
+sweetin \
+mojito \
+rainbow \
+courbet \
+courbetin \
+renoir \
+sunny \
+haydn \
+haydnin \
+alioth \
+aliothin \
+ares \
+matisse \
+rubens",默认System,system/priv-app,,,,,,,,,,,,,,
+MiWallpaper,apk,miui_app_import,yes,无限制,"非
+cmi \
+umi \
+lmiin \
+lmi \
+lmipro \
+cepheus \
+crux \
+raphaelin \
+raphael \
+dipper \
+equuleus \
+perseus \
+ursa \
+monetin \
+monet \
+vangogh \
+atom \
+bomb \
+cas \
+klein \
+cezanne \
+venus \
+haydn \
+star \
+mars \
+renoir \
+alioth \
+thyme \
+ares \
+odin \
+vili \
+agate \
+agatein",默认System,,,,,,,,,,,,,,,
+MiuiWallpaper_SnowMountain,apk,miui_app_import,yes,无限制,"cmi \
+umi \
+lmiin \
+lmi \
+lmipro \
+cepheus \
+crux \
+raphaelin \
+raphael \
+dipper \
+equuleus \
+perseus \
+ursa \
+monetin \
+monet \
+vangogh \
+atom \
+bomb \
+cas \
+klein \
+cezanne \
+venus \
+haydn \
+star \
+mars \
+renoir \
+alioth \
+thyme \
+ares \
+odin \
+vili \
+agate \
+agatein",默认System,,,,,,,,,,,,,,,
+PartnerProvider,apk,LOCAL_PACKAGE_NAME,yes,国际版&非eea&非lm_cr&非mx_telcel,无限制,默认System,,,,,,,,,,,,,,,
+InProcessNetworkStack,apk,android_app,yes,国际版,devices_low_ram,默认System,,,,,,,,,,,,,,,
+PlatformCaptivePortalLogin,apk,android_app,yes,国际版,devices_low_ram,默认System,,,,,,,,,,,,,,,
+PlatformNetworkPermissionConfig,apk,android_app,yes,国际版,devices_low_ram,默认System,,,,,,,,,,,,,,,
+CellBroadcastAppPlatform,apk,android_app,yes,国际版,devices_low_ram,system_ext,,,,,,,,,,,,,,,
+CellBroadcastServiceModulePlatform,apk,android_app,yes,国际版,devices_low_ram,默认System,system/priv-app,,,,,,,,,,,,,,
+DocumentsUIGoogle,apk,module_android_app_set,yes,国际版,tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain,默认System,system/priv-app,,,,,,,,,,,,,,
+CaptivePortalLoginGoogle,apk,module_android_app_set,yes,国际版,tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain,默认System,,,,,,,,,,,,,,,
+NetworkPermissionConfigGoogle,apk,module_android_app_set,yes,国际版,tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain,默认System,,,,,,,,,,,,,,,
+NetworkStackGoogle,apk,module_android_app_set,yes,国际版,tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain,默认System,,,,,,,,,,,,,,,
+CellBroadcastAppPlatform,apk,android_app,yes,国际版,tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain,system_ext,,,,,,,,,,,,,,,
+CellBroadcastServiceModulePlatform,apk,android_app,yes,国际版,tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain,默认System,system/priv-app,,,,,,,,,,,,,,
+DocumentsUIGoogle,apk,module_android_app_set,yes,国际版,"非devices_low_ram
+非tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain",默认System,system/priv-app,,,,,,,,,,,,,,
+CaptivePortalLoginGoogle,apk,module_android_app_set,yes,国际版,"非devices_low_ram
+非tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain",默认System,,,,,,,,,,,,,,,
+NetworkPermissionConfigGoogle,apk,module_android_app_set,yes,国际版,"非devices_low_ram
+非tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain",默认System,,,,,,,,,,,,,,,
+NetworkStackGoogle,apk,module_android_app_set,yes,国际版,"非devices_low_ram
+非tucana davinci davinciin grus pyxis cepheus raphael raphaelin ginkgo willow begonia begoniain",默认System,,,,,,,,,,,,,,,
+beyondGnssService,apk,LOCAL_MODULE_CLASS := APPS,yes,MIUI版本,"非
+elish nabu",system_ext,,,,,,,,,,,,,,,
+MiSecCamService,apk,android_app,yes,CN,haydn haydnin star mars venus odin vili,默认System,,,,,,,,,,,,,,,
+ScreenCalibrate,apk,LOCAL_MODULE_CLASS  := APPS,yes,MIUI版本,无限制,system_ext,/system_ext/app,,,,,,,,,,,,,,
+Mmi,apk,LOCAL_PACKAGE_NAME,yes,工厂版,无限制,system_ext,,,,,,,,,,,,,,,
+WifiAdb,apk,LOCAL_MODULE_CLASS := APPS,yes,工厂版,无限制,默认System,/system/app,,,,,,,,,,,,,,
+autofoil,apk,LOCAL_MODULE_CLASS := APPS,yes,工厂版,无限制,默认System,/system/app,,,,,,,,,,,,,,
+WlanNonSigTest,apk,LOCAL_MODULE_CLASS := APPS,yes,工厂版,无限制,默认System,/system/app,,,,,,,,,,,,,,
+com.xiaomi.www.typecdect,apk,LOCAL_MODULE_CLASS := APPS,yes,工厂版,无限制,默认System,/system/app,,,,,,,,,,,,,,
+ScreenCalibrate,apk,LOCAL_MODULE_CLASS  := APPS,yes,工厂版,无限制,system_ext,/system_ext/app,,,,,,,,,,,,,,
+ FM2,apk,android_app,yes,"MIUI版本
+ifeq ($(BOARD_HAVE_QCOM_FM), true)
+ifeq ($(TARGET_FWK_SUPPORTS_FULL_VALUEADDS), true) ",无限制,system_ext,,,,,,,,,,,,,,,
+TagGoogle,apk,LOCAL_MODULE_CLASS := APPS,yes,"ifeq ($(TARGET_FWK_SUPPORTS_FULL_VALUEADDS), true)",zeus cupid ingres zizhan thor,默认system,,,,,,,,,,,,,,,
+NQNfcNci-v1,apk,LOCAL_PACKAGE_NAME,yes,"ifeq ($(TARGET_FWK_SUPPORTS_FULL_VALUEADDS), true)",zeus cupid ingres zizhan thor,system_ext,,,,,,,,,,,,,,,
+SEMSDemo,apk,LOCAL_PACKAGE_NAME,yes,"ifeq ($(TARGET_FWK_SUPPORTS_FULL_VALUEADDS), true) 工厂版",zeus cupid ingres zizhan thor,system_ext,,,,,,,,,,,,,,,
+SnapdragonSVA,apk,LOCAL_PACKAGE_NAME,yes,MIUI版本,无限制,system_ext,,,,,,,,,,,,,,,
+CameraTestItem,apk,LOCAL_PACKAGE_NAME,yes,工厂版,无限制,默认system,,,,,,,,,,,,,,,
+CameraTest,apk,LOCAL_PACKAGE_NAME,yes,工厂版,无限制,默认system,,,,,,,,,,,,,,,
+BlMmi,apk,LOCAL_PACKAGE_NAME,yes,工厂版,无限制,默认system,,,,,,,,,,,,,,,
+Runin,apk,LOCAL_PACKAGE_NAME,yes,工厂版,无限制,默认system,,,,,,,,,,,,,,,
+AfterRuninCQR,apk,LOCAL_PACKAGE_NAME,yes,工厂版,无限制,默认system,,,,,,,,,,,,,,,
+OTrPBroker,apk,LOCAL_PACKAGE_NAME,yes,CN或不支持区域,无限制,默认system,,,,,,,,,,,,,,,
+BTProductionLineTool,apk,LOCAL_PACKAGE_NAME,yes,工厂版,无限制,默认system,,,,,,,,,,,,,,,
+OOBHelper,apk,LOCAL_PACKAGE_NAME,yes,MIUI版本,无限制,默认system,,,,,,,,,,,,,,,
+OTrPBroker,apk,LOCAL_PACKAGE_NAME,yes,CN,"非
+lmi",默认system,,,,,,,,,,,,,,,
+slaservice,apk,LOCAL_PACKAGE_NAME,yes,MIUII版,umi cmi picasso cezanne lmi gauguin cas cannon atom monet vangogh raphael apollo alioth thyme enuma elish munch psyche,默认system,,,,,,,,,,,,,,,
+MiCreditInStub,apk,LOCAL_MODULE_CLASS := APPS,yes,"国际版
+mx_telcel 
+lm_cr",无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+"
+ThirdAppAssistant",apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+MiPicks,apk,LOCAL_MODULE_CLASS := APPS,yes,"国际版
+非
+mx_telcel 
+lm_cr",无限制,默认System,,,,,,,,,,,,,,,
+IdMipay,apk,miui_app_import,yes,id,无限制,默认System,,,,,,,,,,,,,,,
+SmartHome,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+XMRemoteController,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+Calculator,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+Xiangkan(已解耦),apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,无限制,默认System,/system/data-app,,,,,,,,,,,,,,
+mab,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版&非cmcc,无限制,默认System,system/app,,,,,,,,,,,,,,
+MiuiDriveMode,apk,miui_app_import,yes,无限制,手机&支持DRIVEMODE,默认System,system/data-app,,,,,,,,,,,,,,
+MiDrive,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+MiuiScanner,apk,miui_app_import,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+Notes,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+CleanMaster,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+Weather,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+VipAccount,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+MiMobileNoti,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+XiaoAiSpeechEngine,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+MiShop,apk,miui_app_import,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+XiaomiJrSecurity,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+FreeReader,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+MiuiScreenRecorder,apk,miui_app_import,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
+SmartTravel,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,/system/data-app,,,,,,,,,,,,,,
+MiLens,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+wps-lite,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+Huanji,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+NewHome,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,无限制,默认System,"/system/data-app
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+MiGalleryLockscreen,apk,miui_app_import,yes,无限制,手机,默认System,system/data-app,,,,,,,,,,,,,,
+wps_lite,apk,LOCAL_MODULE_CLASS := APPS,yes,国际版,无限制,默认System,$(MIUI_DATA_APPS_OUT),,,,,,,,,,,,,,
+cn.cj.pe_cactus_cereus,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,$(MIUI_DATA_APPS_OUT),,,,,,,,,,,,,,
+com.chinamobile.mcloud_cactus_cereus,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,$(MIUI_DATA_APPS_OUT),,,,,,,,,,,,,,
+com.cmcc.cmvideo_cactus_cereus,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,$(MIUI_DATA_APPS_OUT),,,,,,,,,,,,,,
+com.standardar.service,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,默认System,$(MIUI_DATA_APPS_OUT),,,,,,,,,,,,,,
+MiBrowserGlobal,apk,LOCAL_MODULE_CLASS := APPS,yes,国际版,无限制,默认System,"默认System
+或
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+GlobalFashiongallery,apk,LOCAL_MODULE_CLASS := APPS,yes,国际版,无限制,system或vendor,"$(MIUI_VENDOR_DATA_APPS_OUT)
+或
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+PeelMiRemote,apk,LOCAL_MODULE_CLASS := APPS,yes,无限制,无限制,system或vendor或cust,"$(MIUI_DATA_APPS_OUT)
+$(MIUI_VENDOR_DATA_APPS_OUT)
+$(MIUI_DATA_CUSTOMIZED_APPS_OUT)",,,,,,,,,,,,,,
+Browser,apk,LOCAL_MODULE_CLASS := APPS,yes,国内版,无限制,默认System,"默认System
+或
+$(MIUI_DATA_APPS_OUT)",,,,,,,,,,,,,,
+MiGalleryLockscreen,apk,,yes,无限制,无限制,默认System,system/data-app,,,,,,,,,,,,,,
