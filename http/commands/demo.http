@@ -19,3 +19,14 @@ Host: localhost:5984
     "password": "123456"
 }
 
+### auth for a test
+GET /_session HTTP/1.1
+Host: localhost:5984
+Accept: application/json
+Cookie: AuthSession=YWRtaW46NjI1MTk0MkM6qD6HbFpKFTqwr7vbt3q675ZMvE4
+
+### get the item albums
+GET /albums/6e1295ed6c29495e54cc05947f18c8af HTTP/1.1
+Host: localhost:5984
+Accept: application/json
+Cookie: AuthSession=YWRtaW46NjI1MTk2QTA6iY66Iah0_LGLsy6yCQW93jSYGNI
