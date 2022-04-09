@@ -1,0 +1,21 @@
+### hello world
+HEAD / HTTP/1.1
+Host: localhost:5984
+
+### command
+GET /albums HTTP/1.1
+Accept: application/json
+Host: localhost:5984
+
+### auth
+POST /_session HTTP/1.1
+Accept: application/json
+Content-Length: 37
+Content-Type: application/json
+Host: localhost:5984
+
+{
+    "name": "admin",
+    "password": "123456"
+}
+
