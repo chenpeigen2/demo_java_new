@@ -74,7 +74,7 @@ Cookie: YWRtaW46NjI1MTlGRDc67xHuRjkKKoXzgsNgVJUPTr3qQ3k
 GET /albums/FishStew HTTP/1.1
 Accept: application/json
 Host: localhost:5984
-Cookie: YWRtaW46NjI1MTlGRDc67xHuRjkKKoXzgsNgVJUPTr3qQ3k
+Cookie: AuthSession=YWRtaW46NjI1MUE3MTE6KnNNwFQcOkwcmeKtCuloYi5_VXI
 
 ### update the spec data with the id
 POST /albums HTTP/1.1
@@ -97,3 +97,6 @@ Cookie: YWRtaW46NjI1MUEzMzQ6gTk5_E0ZqqkJXbDECOWSpjiaFck
 
 # Introduction For The CouchDB
 # https://www.osgeo.cn/couchdb-documentation/api/index.html
+
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie
