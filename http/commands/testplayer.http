@@ -15,6 +15,11 @@ PUT /testplayer HTTP/1.1
 Accept: application/json
 Host: localhost:5984
 
+### get the database info
+GET /testplayer HTTP/1.1
+Accept: application/json
+Host: localhost:5984
+
 ### init the database
 POST /testplayer HTTP/1.1
 Accept: application/json

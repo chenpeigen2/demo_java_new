@@ -41,7 +41,8 @@ GET /_uuids?count=10 HTTP/1.1
 Accept: application/json
 Host: localhost:5984
 
-### create a specfic doc for the albumn database
+### create a specfic doc for the albumn database 
+#使用提供的JSON文档结构在指定的数据库中创建新文档。
 POST /albums HTTP/1.1
 Accept: application/json
 Host: localhost:5984
