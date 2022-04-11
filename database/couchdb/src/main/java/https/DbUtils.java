@@ -1,7 +1,9 @@
 package https;
 
+import lombok.SneakyThrows;
 import okhttp3.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -89,23 +91,25 @@ public class DbUtils {
         }
     }
 
-    public static void insertDocumentToDataBase(String db_name) {
+    public static <T> void insertDocumentToDataBase(String db_name, T data) {
         if (!authed) auth();
         var header = Headers.of(m);
 
-        var body = RequestBody.create("""
-                {
-                    "servings": 4,
-                    "subtitle": "Delicious with fresh bread",
-                    "title": "Fish Stew"
-                }
-                """, MediaType.get("application/json"));
+        RequestBody body = null;
 
+        if (data instanceof String s) {
+            body = RequestBody.create(s, MediaType.get("application/json"));
+        }
+
+        if (data instanceof File f) {
+            body = RequestBody.create(f, MediaType.get("application/json"));
+        }
+
+        if (body == null) throw new IllegalArgumentException("Type error");
 
         var r = new Request.Builder().url(HOST + db_name).headers(header)
                 .method("POST", body)
                 .build();
-
 
         try {
             var res = client.newCall(r).execute();
@@ -119,9 +123,18 @@ public class DbUtils {
     }
 
     public static void main(String[] args) {
+
+        var data = """
+                {
+                    "servings": 4,
+                    "subtitle": "Delicious with fresh bread",
+                    "title": "Fish Stew"
+                }
+                """;
+
 //        createDataBase("helloworld");
 //        getDataBaseInfo("helloworld");
-        insertDocumentToDataBase("helloworld");
+        insertDocumentToDataBase("helloworld", data);
 //        deleteDataBase("helloworld");
 //        getDataBaseInfo("albums");
     }
