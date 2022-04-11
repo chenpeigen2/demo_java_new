@@ -1,12 +1,13 @@
 package https;
 
-import lombok.SneakyThrows;
 import okhttp3.*;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+
+//https://square.github.io/okhttp/4.x/okhttp/okhttp3/
 
 public class DbUtils {
 
@@ -157,6 +158,13 @@ public class DbUtils {
         }
     }
 
+    public static void designDocs(String db_name) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+
+        var r = new Request.Builder().url(HOST + )
+    }
+
     public static void main(String[] args) {
 
         var data = """
@@ -182,8 +190,6 @@ public class DbUtils {
         findAllDocs("helloworld");
 
         findAllDocs("helloworld", keys);
-
-
 
 
 //        deleteDataBase("helloworld");
