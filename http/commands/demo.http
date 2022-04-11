@@ -2,11 +2,6 @@
 HEAD / HTTP/1.1
 Host: localhost:5984
 
-### command
-GET /albums HTTP/1.1
-Accept: application/json
-Host: localhost:5984
-
 ### auth
 POST /_session HTTP/1.1
 Accept: application/json
@@ -18,6 +13,17 @@ Host: localhost:5984
     "name": "admin",
     "password": "123456"
 }
+
+### create the database 创建新数据库。数据库名称 {{db}}
+PUT /albums HTTP/1.1
+Accept: application/json
+Host: localhost:5984
+
+
+### get the database 获取有关指定数据库的信息。
+GET /albums HTTP/1.1
+Accept: application/json
+Host: localhost:5984
 
 ### auth for a test
 GET /_session HTTP/1.1
@@ -33,11 +39,6 @@ Cookie: AuthSession=YWRtaW46NjI1MTk2QTA6iY66Iah0_LGLsy6yCQW93jSYGNI
 
 ### test build for a doc
 HEAD /db/SpaghettiWithMeatballs HTTP/1.1
-Accept: application/json
-Host: localhost:5984
-
-### uuids for a test
-GET /_uuids?count=10 HTTP/1.1
 Accept: application/json
 Host: localhost:5984
 
@@ -92,6 +93,12 @@ Cookie: YWRtaW46NjI1MUEzMzQ6gTk5_E0ZqqkJXbDECOWSpjiaFck
     "subtitle": "------Delicious with fresh bread",
     "title": "Fish Stew"
 }
+
+
+### uuids for a test
+GET /_uuids?count=10 HTTP/1.1
+Accept: application/json
+Host: localhost:5984
 
 # Introduction For The HTTP Protocol
 # https://www.cnblogs.com/shamo89/p/10151968.html
