@@ -113,13 +113,29 @@ public class DbUtils {
 
         try {
             var res = client.newCall(r).execute();
-
             System.out.println(res.body().string());
 
         } catch (IOException e) {
             e.printStackTrace();
+            authed = false;
         }
 
+    }
+
+    public static void findAllDocs(String db_name) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+
+        var r = new Request.Builder().url(HOST + db_name + "/_all_docs").headers(header)
+                .build();
+
+        try {
+            var res = client.newCall(r).execute();
+            System.out.println(res.body().string());
+        } catch (IOException e) {
+            e.printStackTrace();
+            authed = false;
+        }
     }
 
     public static void main(String[] args) {
@@ -132,10 +148,10 @@ public class DbUtils {
                 }
                 """;
 
-//        createDataBase("helloworld");
-//        getDataBaseInfo("helloworld");
+        createDataBase("helloworld");
+        getDataBaseInfo("helloworld");
         insertDocumentToDataBase("helloworld", data);
-//        deleteDataBase("helloworld");
-//        getDataBaseInfo("albums");
+        findAllDocs("helloworld");
+        deleteDataBase("helloworld");
     }
 }
