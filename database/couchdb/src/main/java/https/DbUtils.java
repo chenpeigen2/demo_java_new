@@ -89,10 +89,40 @@ public class DbUtils {
         }
     }
 
+    public static void insertDocumentToDataBase(String db_name) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+
+        var body = RequestBody.create("""
+                {
+                    "servings": 4,
+                    "subtitle": "Delicious with fresh bread",
+                    "title": "Fish Stew"
+                }
+                """, MediaType.get("application/json"));
+
+
+        var r = new Request.Builder().url(HOST + db_name).headers(header)
+                .method("POST", body)
+                .build();
+
+
+        try {
+            var res = client.newCall(r).execute();
+
+            System.out.println(res.body().string());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
     public static void main(String[] args) {
-        createDataBase("helloworld");
-        getDataBaseInfo("helloworld");
-        deleteDataBase("helloworld");
+//        createDataBase("helloworld");
+//        getDataBaseInfo("helloworld");
+        insertDocumentToDataBase("helloworld");
+//        deleteDataBase("helloworld");
 //        getDataBaseInfo("albums");
     }
 }
