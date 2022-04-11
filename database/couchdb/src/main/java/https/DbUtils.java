@@ -138,6 +138,25 @@ public class DbUtils {
         }
     }
 
+    public static void findAllDocs(String db_name, String condition) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+
+        var body = RequestBody.create(condition, MediaType.get("application/json"));
+
+        var r = new Request.Builder().url(HOST + db_name + "/_all_docs").headers(header)
+                .method("POST", body)
+                .build();
+
+        try {
+            var res = client.newCall(r).execute();
+            System.out.println(res.body().string());
+        } catch (IOException e) {
+            e.printStackTrace();
+            authed = false;
+        }
+    }
+
     public static void main(String[] args) {
 
         var data = """
@@ -148,10 +167,25 @@ public class DbUtils {
                 }
                 """;
 
+        var keys = """
+                {
+                     "keys" : [
+                         "19be9942f7136548f7dfb284cc006f75",
+                         "19be9942f7136548f7dfb284cc006354"
+                     ]
+                 }
+                 """;
+
         createDataBase("helloworld");
         getDataBaseInfo("helloworld");
         insertDocumentToDataBase("helloworld", data);
         findAllDocs("helloworld");
-        deleteDataBase("helloworld");
+
+        findAllDocs("helloworld", keys);
+
+
+
+
+//        deleteDataBase("helloworld");
     }
 }
