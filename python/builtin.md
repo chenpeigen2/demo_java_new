@@ -20,7 +20,7 @@
 | T    | [`tuple()`](https://docs.python.org/zh-cn/3/library/functions.html#func-tuple) | [`type()`](https://docs.python.org/zh-cn/3/library/functions.html#type) |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |
 | V    | [`vars()`](https://docs.python.org/zh-cn/3/library/functions.html#vars) |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |
 | Z    | [`zip()`](https://docs.python.org/zh-cn/3/library/functions.html#zip) |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |
-| _    |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |
+| _    | [`__import__()`](https://docs.python.org/zh-cn/3/library/functions.html#import__) |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |
 
 > # 内置常量
 >
@@ -52,5 +52,11 @@ class bytes([source[, encoding[, errors]]]) #返回一个新的“bytes”对象
 
 ``` 
 vars() 返回模块、类、实例或任何其它具有 __dict__ 属性的对象的 __dict__ 属性。
+```
+
+### _
+
+``` 
+__import__() 函数用于动态加载类和函数 。
 ```
 
