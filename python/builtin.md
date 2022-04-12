@@ -2,7 +2,7 @@
 
 | A    | [`abs()`](https://docs.python.org/zh-cn/3/library/functions.html#abs) | [`aiter()`](https://docs.python.org/zh-cn/3/library/functions.html#aiter) | [`all()`](https://docs.python.org/zh-cn/3/library/functions.html#all) | [`any()`](https://docs.python.org/zh-cn/3/library/functions.html#any) | [`anext()`](https://docs.python.org/zh-cn/3/library/functions.html#anext) | [`ascii()`](https://docs.python.org/zh-cn/3/library/functions.html#ascii) |                                                              |                                                              |
 | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| B    |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |
+| B    | [`bin()`](https://docs.python.org/zh-cn/3/library/functions.html#bin) | [`bool()`](https://docs.python.org/zh-cn/3/library/functions.html#bool) | [`breakpoint()`](https://docs.python.org/zh-cn/3/library/functions.html#breakpoint) | [`bytearray()`](https://docs.python.org/zh-cn/3/library/functions.html#func-bytearray) | [`bytes()`](https://docs.python.org/zh-cn/3/library/functions.html#func-bytes) |                                                              |                                                              |                                                              |
 | C    | [`callable()`](https://docs.python.org/zh-cn/3/library/functions.html#callable) | [`chr()`](https://docs.python.org/zh-cn/3/library/functions.html#chr) | [`classmethod()`](https://docs.python.org/zh-cn/3/library/functions.html#classmethod) | [`complex()`](https://docs.python.org/zh-cn/3/library/functions.html#complex) |                                                              |                                                              |                                                              |                                                              |
 | D    | [`delattr()`](https://docs.python.org/zh-cn/3/library/functions.html#delattr) | [`dict()`](https://docs.python.org/zh-cn/3/library/functions.html#func-dict) | [`dir()`](https://docs.python.org/zh-cn/3/library/functions.html#dir) | [`divmod()`](https://docs.python.org/zh-cn/3/library/functions.html#divmod) |                                                              |                                                              |                                                              |                                                              |
 | E    |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |                                                              |
@@ -35,4 +35,16 @@
 > **Ellipsis**
 >
 > **__debug__**
+
+### 内置函数
+
+#### b
+
+``` text
+bin() # bin(x) 将整数转变为以“0b”前缀的二进制字符串。format() for replace
+bool() # 返回布尔值，True 或 False。
+breakpoint(*args, **kws) #此函数会在调用时将你陷入调试器中。
+class bytearray([source[, encoding[, errors]]]) #返回一个新的 bytes 数组。
+class bytes([source[, encoding[, errors]]]) #返回一个新的“bytes”对象，这是一个不可变序列，包含范围为 0 <= x < 256 的整数。
+```
 
