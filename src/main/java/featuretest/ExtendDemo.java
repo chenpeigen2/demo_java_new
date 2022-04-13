@@ -12,7 +12,10 @@ class BASE {
 
     public void a() {
         System.out.println("super a");
+        b();
         this.b();
+        System.out.println(this.x);
+        System.out.println("-----------------");
     }
 
     public void b() {
