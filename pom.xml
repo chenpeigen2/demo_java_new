@@ -39,6 +39,7 @@
         <module>database/mongo</module>
         <module>bc/algorithm</module>
         <module>database/couchdb</module>
+        <module>asm/core</module>
     </modules>
 
     <properties>
