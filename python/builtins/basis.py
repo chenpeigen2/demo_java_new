@@ -273,3 +273,14 @@ if __name__ == '__main__':
     另见 二进制序列类型 --- bytes, bytearray, memoryview 和 bytearray 对象。
     """
     print(bytearray(b'runoob'))
+
+    """
+    all() 函数用于判断给定的可迭代参数 iterable 中的所有元素是否都为 TRUE，如果是返回 True，否则返回 False。
+    元素除了是 0、空、None、False 外都算 True。
+    any() 函数用于判断给定的可迭代参数 iterable 是否全部为 False，则返回 False，如果有一个为 True，则返回 True。
+    """
+    print(all(['a', 'b', 'c', 'd']))  # True
+    print(all(['a', 'b', '', 'd']))  # False
+    print(all([0, 1, 2, 3]))  # False
+    print(any(['a', 'b', '', 'd']))  # 列表list，存在一个为空的元素
+    print(any([0, '', False]))  # 列表list,元素全为0,'',false

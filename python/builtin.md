@@ -38,9 +38,20 @@
 
 ### 内置函数
 
+###  a
+
+``` python
+abs() #返回一个数的绝对值。 
+aiter()
+all() #all() 函数用于判断给定的可迭代参数 iterable 中的所有元素是否都为 TRUE，如果是返回 True，否则返回 False。
+any() #any() 函数用于判断给定的可迭代参数 iterable 是否全部为 False，则返回 False，如果有一个为True，则返回 True。
+anext()
+ascii()
+```
+
 #### b
 
-``` text
+``` python
 bin() # bin(x) 将整数转变为以“0b”前缀的二进制字符串。format() for replace
 bool() # 返回布尔值，True 或 False。
 breakpoint(*args, **kws) #此函数会在调用时将你陷入调试器中。
@@ -50,13 +61,13 @@ class bytes([source[, encoding[, errors]]]) #返回一个新的“bytes”对象
 
 #### v
 
-``` 
-vars() 返回模块、类、实例或任何其它具有 __dict__ 属性的对象的 __dict__ 属性。
+``` python
+vars() # 返回模块、类、实例或任何其它具有 __dict__ 属性的对象的 __dict__ 属性。
 ```
 
 ### _
 
-``` 
-__import__() 函数用于动态加载类和函数 。
+``` python
+__import__() # 函数用于动态加载类和函数 。
 ```
 
