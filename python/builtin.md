@@ -43,7 +43,7 @@
 ``` python
 abs() #返回一个数的绝对值。 
 aiter()
-all() #all() 函数用于判断给定的可迭代参数 iterable 中的所有元素是否都为 TRUE，如果是返回 True，否则返回 False。
+all() #all() 函数用于判断给定的可迭代参数 iterable 中的所有元素是否都为 TRUE，如果是返回 True，否则返回 False。元素除了是 0、空、None、False 外都算 True。
 any() #any() 函数用于判断给定的可迭代参数 iterable 是否全部为 False，则返回 False，如果有一个为True，则返回 True。
 anext()
 ascii()
@@ -58,6 +58,13 @@ breakpoint(*args, **kws) #此函数会在调用时将你陷入调试器中。
 class bytearray([source[, encoding[, errors]]]) #返回一个新的 bytes 数组。
 class bytes([source[, encoding[, errors]]]) #返回一个新的“bytes”对象，这是一个不可变序列，包含范围为 0 <= x < 256 的整数。
 ```
+
+### c
+
+```python
+```
+
+
 
 #### v
 
