@@ -27,7 +27,7 @@ public class HelloWorld extends ClassLoader {
          * 第五个参数：当前类父类的名字 接口的父类是Object当该类是Object的时候为空
          * 第六个参数：接口的名字 可以为空
          */
-        cw.visit(Opcodes.V1_6, Opcodes.ACC_PUBLIC, "Example", null, "java/lang/Object", null);
+        cw.visit(Opcodes.V18, Opcodes.ACC_PUBLIC, "Example", null, "java/lang/Object", null);
         /*
          * 创建一个写默认构造器的MethodWriter
          * 第一个参数：方法的访问标记
@@ -52,7 +52,7 @@ public class HelloWorld extends ClassLoader {
         // 调用System类的PrintStream类的out
         mv.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
         // 压入"Hello World!" 常量
-        mv.visitLdcInsn("Hello World!");
+        mv.visitLdcInsn("Hello World From ASM");
         // 执行定义在PrintStream中的println方法
         mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V");
         mv.visitInsn(Opcodes.RETURN);
