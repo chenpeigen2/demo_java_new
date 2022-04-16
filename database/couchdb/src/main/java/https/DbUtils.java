@@ -158,11 +158,35 @@ public class DbUtils {
         }
     }
 
-    public static void designDocs(String db_name) {
+    public static void filterDocs(String db_name) {
         if (!authed) auth();
         var header = Headers.of(m);
+        var body = RequestBody.create("""
+                     {
+                         "selector": {
+                             "servings": {"$gt": 1}
+                         },
+                         "fields": ["_id", "_rev", "servings", "title"],
+                         "sort": [{"servings": "asc"}],
+                         "limit": 2,
+                         "skip": 0,
+                         "execution_stats": true
+                     }
+                """, MediaType.get("application/json"));
+        var r = new Request.Builder().url(HOST + db_name + "/_find").headers(header)
+                .method("POST", body)
+                .build();
 
-        var r = new Request.Builder().url(HOST + )
+        try {
+            var res = client.newCall(r).execute();
+            System.out.println(res.body().string());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void createIndex(String db_name) {
+        if (!authed) auth();
     }
 
     public static void main(String[] args) {
@@ -184,13 +208,16 @@ public class DbUtils {
                  }
                  """;
 
-        createDataBase("helloworld");
-        getDataBaseInfo("helloworld");
+//        createDataBase("helloworld");
+//        getDataBaseInfo("helloworld");
         insertDocumentToDataBase("helloworld", data);
         findAllDocs("helloworld");
 
-        findAllDocs("helloworld", keys);
+        filterDocs("helloworld");
 
+//        findAllDocs("helloworld", keys);
+
+//        deleteDataBase("helloworld");
 
 //        deleteDataBase("helloworld");
     }
