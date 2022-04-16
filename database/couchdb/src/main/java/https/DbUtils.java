@@ -29,6 +29,9 @@ public class DbUtils {
         }};
     }
 
+    /**
+     * below is couchdb api
+     */
     public static void auth() {
         RequestBody body = new FormBody.Builder()
                 .add("name", "admin")
@@ -48,6 +51,9 @@ public class DbUtils {
         }
     }
 
+    /**
+     * below is the database api
+     */
     public static void createDataBase(String db_name) {
         if (!authed) auth();
         var headers = Headers.of(m);
@@ -184,7 +190,6 @@ public class DbUtils {
         var r = new Request.Builder().url(HOST + db_name + "/_find").headers(header)
                 .method("POST", body)
                 .build();
-
         try {
             var res = client.newCall(r).execute();
             System.out.println(res.body().string());
@@ -197,6 +202,13 @@ public class DbUtils {
      * @param db_name db-name we are about to use to create the idx
      */
     public static void createIndex(String db_name) {
+        var info = """
+                {"index": {"fields": ["servings"]}, "name": "servings-index", "type": "json"}
+                """;
+        createIndex(db_name, info);
+    }
+
+    public static void createIndex(String db_name, String info) {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create("""
@@ -212,6 +224,13 @@ public class DbUtils {
             e.printStackTrace();
         }
     }
+
+    /**
+     * below is the document api
+     */
+
+
+
 
     public static void main(String[] args) {
 
