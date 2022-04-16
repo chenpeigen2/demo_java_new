@@ -158,10 +158,11 @@ public class DbUtils {
         }
     }
 
+    /**
+     * @param db_name db,name we are going to use
+     */
     public static void filterDocs(String db_name) {
-        if (!authed) auth();
-        var header = Headers.of(m);
-        var body = RequestBody.create("""
+        String filter = """
                      {
                          "selector": {
                              "servings": {"$gt": 1}
@@ -172,7 +173,14 @@ public class DbUtils {
                          "skip": 0,
                          "execution_stats": true
                      }
-                """, MediaType.get("application/json"));
+                """;
+        filterDocs(db_name, filter);
+    }
+
+    public static void filterDocs(String db_name, String filter) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+        var body = RequestBody.create(filter, MediaType.get("application/json"));
         var r = new Request.Builder().url(HOST + db_name + "/_find").headers(header)
                 .method("POST", body)
                 .build();
@@ -185,8 +193,24 @@ public class DbUtils {
         }
     }
 
+    /**
+     * @param db_name db-name we are about to use to create the idx
+     */
     public static void createIndex(String db_name) {
         if (!authed) auth();
+        var header = Headers.of(m);
+        var body = RequestBody.create("""
+                {"index": {"fields": ["servings"]}, "name": "servings-index", "type": "json"}
+                """, MediaType.get("application/json"));
+        var r = new Request.Builder().url(HOST + db_name + "/_index").headers(header)
+                .method("POST", body)
+                .build();
+        try {
+            var res = client.newCall(r).execute();
+            System.out.println(res.body().string());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public static void main(String[] args) {
@@ -210,8 +234,10 @@ public class DbUtils {
 
 //        createDataBase("helloworld");
 //        getDataBaseInfo("helloworld");
-        insertDocumentToDataBase("helloworld", data);
-        findAllDocs("helloworld");
+//        insertDocumentToDataBase("helloworld", data);
+//        findAllDocs("helloworld");
+
+//        createIndex("helloworld");
 
         filterDocs("helloworld");
 
