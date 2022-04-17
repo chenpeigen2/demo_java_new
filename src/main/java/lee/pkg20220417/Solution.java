@@ -26,6 +26,20 @@ public class Solution {
         return ans;
     }
 
+    public String mostCommonWord1(String paragraph, String[] banned) {
+        var frq = new HashMap<String, Integer>();
+        var ban_ = new HashSet<String>();
+        Arrays.stream(banned)
+                .map(String::toLowerCase)
+                .forEach(ban_::add);
+        Arrays.stream(paragraph.split("[^a-zA-Z]+"))
+                .map(String::toLowerCase)
+                .filter(s -> !ban_.contains(s))
+                .forEach(s -> frq.put(s, frq.getOrDefault(s, 0) + 1));
+        var first = frq.entrySet().stream().max(Comparator.comparingInt(Map.Entry::getValue));
+        return first.get().getKey();
+    }
+
     public static void main(String[] args) {
         var app = new Solution();
         var ans = app.mostCommonWord("Bob. hIt, baLl", new String[]{"bob", "hit"});
