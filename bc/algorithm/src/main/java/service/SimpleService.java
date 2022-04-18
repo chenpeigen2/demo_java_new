@@ -1,6 +1,7 @@
 package service;
 
 import com.google.gson.Gson;
+import config.Config;
 import entity.Node;
 
 import java.io.BufferedReader;
@@ -16,8 +17,8 @@ public class SimpleService extends AbsService {
     volatile Gson gson = new Gson();
 
 
-    public SimpleService(int id) {
-        super(id);
+    public SimpleService(int id, Config config) {
+        super(id, config);
     }
 
     /**

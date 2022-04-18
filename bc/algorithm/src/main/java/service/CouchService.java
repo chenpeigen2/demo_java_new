@@ -1,15 +1,17 @@
 package service;
 
+import config.Config;
 import entity.Node;
 import service.extension.CouchDbExtension;
 import utils.DbUtils;
 
 public class CouchService extends AbsService {
 
-    CouchDbExtension dbExtension = new CouchDbExtension();
+    private final CouchDbExtension dbExtension;
 
-    public CouchService(int sid) {
-        super(sid);
+    public CouchService(int sid, Config config) {
+        super(sid, config);
+        dbExtension = new CouchDbExtension(config);
     }
 
     @Override

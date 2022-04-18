@@ -1,5 +1,6 @@
 package service.extension;
 
+import config.Config;
 import utils.DbUtils;
 
 /**
@@ -8,21 +9,37 @@ import utils.DbUtils;
  */
 public class CouchDbExtension {
 
-//    DbUtils dbUtils = new DbUtils();
+    private final Config config;
+
+    private final DbUtils dbUtils;
+
+    public CouchDbExtension(Config config) {
+        this.config = config;
+        dbUtils = new DbUtils(config);
+    }
 
     public void createDb() {
 
     }
 
+    /**
+     * find doc with the filter condition (case find all docs is useless for the case)
+     */
     public void findAllFilterDoc() {
 
     }
 
 
+    /**
+     * add bulk docs in one http
+     */
     public void addDocs() {
 
     }
 
+    /**
+     * add single-doc in one http
+     */
     public void addDoc() {
 
     }
