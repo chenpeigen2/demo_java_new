@@ -22,7 +22,10 @@ public class ServiceHelper {
                 service = new SimpleService(sid);
                 mType = type;
             }
-            case TYPE_1 -> System.out.println("TYPE_1");
+            case TYPE_COUCHDB -> {
+                service = new CouchService(sid);
+                mType = type;
+            }
             case TYPE_2 -> System.out.println("TYPE_2");
             default -> System.out.println("default");
         }

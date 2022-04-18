@@ -4,5 +4,5 @@ package service;
  * service types
  */
 public enum ServiceType {
-    DEFAULT, TYPE_1, TYPE_2
+    DEFAULT, TYPE_COUCHDB, TYPE_2
 }

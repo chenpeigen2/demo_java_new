@@ -1,15 +1,27 @@
 package utils;
 
+import config.Config;
 import lombok.SneakyThrows;
-import okhttp3.*;
 import okhttp3.Response;
+import okhttp3.*;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 public class DbUtils {
+
+    private Config config;
+
+    public DbUtils() {
+
+    }
+
+    public DbUtils(Config config) {
+        this.config = config;
+    }
+
     public String Cookie;
 
     private static final OkHttpClient client;
@@ -21,7 +33,8 @@ public class DbUtils {
     private final String HOST = "http://localhost:5984/";
 
     static {
-        client = new OkHttpClient();
+        client = new OkHttpClient.Builder()
+                .build();
         m = new HashMap<>() {{
             put("Accept", "application/json");
             put("Content-Type", "application/json");
@@ -33,6 +46,14 @@ public class DbUtils {
      */
     @SneakyThrows
     public void auth() {
+        // fix configs for the client
+        if (config.getTime_interval() != -1) {
+            client.newBuilder()
+                    .connectTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
+                    .readTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
+                    .writeTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
+                    .build();
+        }
         RequestBody body = new FormBody.Builder()
                 .add("name", "admin")
                 .add("password", "123456").build();
@@ -40,11 +61,12 @@ public class DbUtils {
                 .headers(Headers.of(m))
                 .method("POST", body)
                 .build();
-        var res = client.newCall(r).execute();
-        var cookie_list = res.headers().values("Set-Cookie");
-        Cookie = cookie_list.get(0);
-        authed = true;
-        m.put("Cookie", Cookie);
+        try (var res = client.newCall(r).execute()) {
+            var cookie_list = res.headers().values("Set-Cookie");
+            Cookie = cookie_list.get(0);
+            authed = true;
+            m.put("Cookie", Cookie);
+        }
     }
 
     @SneakyThrows
@@ -116,7 +138,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public Response findAllDocs(String db_name) {
+    public Response allDocs(String db_name) {
         if (!authed) auth();
         var header = Headers.of(m);
         var r = new Request.Builder().url(HOST + db_name + "/_all_docs").headers(header)
@@ -181,14 +203,14 @@ public class DbUtils {
     }
 
     public static void main(String[] args) {
-        var app = new DbUtils();
-        var res = app.findAllDocs("helloworld");
-        try {
-            if (res.body() != null) {
-                System.out.println(res.body().string());
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+//        var app = new DbUtils();
+//        var res = app.allDocs("helloworld");
+//        try {
+//            if (res.body() != null) {
+//                System.out.println(res.body().string());
+//            }
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 }
