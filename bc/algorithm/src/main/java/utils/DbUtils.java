@@ -24,7 +24,7 @@ public class DbUtils {
 
     public String Cookie;
 
-    private static final OkHttpClient client;
+    private final static OkHttpClient client;
 
     private final static Map<String, String> m;
 
