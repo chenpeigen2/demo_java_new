@@ -9,15 +9,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class DbUtils {
-    public static String Cookie;
+    public String Cookie;
 
-    private final static OkHttpClient client;
+    private static final OkHttpClient client;
 
     private final static Map<String, String> m;
 
-    private static volatile boolean authed = false;
+    private volatile boolean authed = false;
 
-    private static final String HOST = "http://localhost:5984/";
+    private final String HOST = "http://localhost:5984/";
 
     static {
         client = new OkHttpClient();
@@ -31,7 +31,7 @@ public class DbUtils {
      * auth
      */
     @SneakyThrows
-    public static void auth() {
+    public void auth() {
         RequestBody body = new FormBody.Builder()
                 .add("name", "admin")
                 .add("password", "123456").build();
@@ -47,7 +47,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response createDb(String db_name) {
+    public Response createDb(String db_name) {
         if (!authed) auth();
         var headers = Headers.of(m);
         RequestBody body = new FormBody.Builder().build();
@@ -58,7 +58,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response getDbInfo(String db_name) {
+    public Response getDbInfo(String db_name) {
         if (!authed) auth();
         var headers = Headers.of(m);
         var r = new Request.Builder().url(HOST + db_name).headers(headers).build();
@@ -66,7 +66,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response deleteDb(String db_name) {
+    public Response deleteDb(String db_name) {
         if (!authed) auth();
         var headers = Headers.of(m);
         var r = new Request.Builder().url(HOST + db_name).headers(headers)
@@ -76,7 +76,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static <T> Response addDoc(String db_name, T data) {
+    public <T> Response addDoc(String db_name, T data) {
         if (!authed) auth();
         var header = Headers.of(m);
         RequestBody body = null;
@@ -94,7 +94,17 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response findAllDocs(String db_name) {
+    public Response deleteDoc(String db_name, String docId) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+        var r = new Request.Builder().url(HOST + db_name + "/" + docId).headers(header)
+                .delete()
+                .build();
+        return client.newCall(r).execute();
+    }
+
+    @SneakyThrows
+    public Response findAllDocs(String db_name) {
         if (!authed) auth();
         var header = Headers.of(m);
         var r = new Request.Builder().url(HOST + db_name + "/_all_docs").headers(header)
@@ -103,7 +113,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response findAllDocs(String db_name, String condition) {
+    public Response findAllDocs(String db_name, String condition) {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create(condition, MediaType.get("application/json"));
@@ -114,7 +124,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response filterDocs(String db_name, String filter) {
+    public Response filterDocs(String db_name, String filter) {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create(filter, MediaType.get("application/json"));
@@ -125,7 +135,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response createIndex(String db_name, String info) {
+    public Response createIndex(String db_name, String info) {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create("""
@@ -138,7 +148,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public static Response findSpecDoc(String db_name, String docId) {
+    public Response findSpecDoc(String db_name, String docId) {
         if (!authed) auth();
         var header = Headers.of(m);
         var r = new Request.Builder().url(HOST + db_name + "/" + docId).headers(header)
