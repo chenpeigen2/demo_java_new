@@ -228,8 +228,19 @@ public class DbUtils {
     /**
      * below is the document api
      */
-
-
+    public static void findSpecDoc(String db_name, String docId) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+        var r = new Request.Builder().url(HOST + db_name + "/" + docId).headers(header)
+                .get()
+                .build();
+        try {
+            var res = client.newCall(r).execute();
+            System.out.println(res.body().string());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 
     public static void main(String[] args) {
@@ -254,16 +265,18 @@ public class DbUtils {
 //        createDataBase("helloworld");
 //        getDataBaseInfo("helloworld");
 //        insertDocumentToDataBase("helloworld", data);
-//        findAllDocs("helloworld");
+        findAllDocs("helloworld");
 
 //        createIndex("helloworld");
 
-        filterDocs("helloworld");
+//        filterDocs("helloworld");
 
 //        findAllDocs("helloworld", keys);
 
 //        deleteDataBase("helloworld");
 
 //        deleteDataBase("helloworld");
+
+        findSpecDoc("helloworld", "19be9942f7136548f7dfb284cc006354");
     }
 }
