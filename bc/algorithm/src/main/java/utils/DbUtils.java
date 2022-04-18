@@ -5,6 +5,7 @@ import okhttp3.*;
 import okhttp3.Response;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -94,6 +95,17 @@ public class DbUtils {
     }
 
     @SneakyThrows
+    public Response addBulkDoc(String db_name, String data) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+        RequestBody body = RequestBody.create(data, MediaType.get("application/json"));
+        var r = new Request.Builder().url(HOST + db_name + "/_bulk_docs")
+                .method("POST", body)
+                .build();
+        return client.newCall(r).execute();
+    }
+
+    @SneakyThrows
     public Response deleteDoc(String db_name, String docId) {
         if (!authed) auth();
         var header = Headers.of(m);
@@ -124,6 +136,27 @@ public class DbUtils {
     }
 
     @SneakyThrows
+    public Response findSpecDoc(String db_name, String docId) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+        var r = new Request.Builder().url(HOST + db_name + "/" + docId).headers(header)
+                .get()
+                .build();
+        return client.newCall(r).execute();
+    }
+
+    @SneakyThrows
+    public Response findBulkDoc(String db_name, String data) {
+        if (!authed) auth();
+        var header = Headers.of(m);
+        var body = RequestBody.create(data, MediaType.get("application/json"));
+        var r = new Request.Builder().url(HOST + db_name + "/_bulk_get").headers(header)
+                .method("POST", body)
+                .build();
+        return client.newCall(r).execute();
+    }
+
+    @SneakyThrows
     public Response filterDocs(String db_name, String filter) {
         if (!authed) auth();
         var header = Headers.of(m);
@@ -147,18 +180,15 @@ public class DbUtils {
         return client.newCall(r).execute();
     }
 
-    @SneakyThrows
-    public Response findSpecDoc(String db_name, String docId) {
-        if (!authed) auth();
-        var header = Headers.of(m);
-        var r = new Request.Builder().url(HOST + db_name + "/" + docId).headers(header)
-                .get()
-                .build();
-        return client.newCall(r).execute();
-    }
-
     public static void main(String[] args) {
-        var a = getDbInfo("helloworld");
-        System.out.println(a);
+        var app = new DbUtils();
+        var res = app.findAllDocs("helloworld");
+        try {
+            if (res.body() != null) {
+                System.out.println(res.body().string());
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
