@@ -40,6 +40,32 @@ class Solution(object):
 
         return [lines, width]
 
+    ans = []
+
+    def lexicalOrder(self, n: int) -> List[int]:
+        for i in range(1, 10):
+            self.dfs(i, n)
+        return self.ans
+
+    def dfs(self, idx: int, limit: int):
+        if idx > limit:
+            return
+        self.ans.append(idx)
+        for i in range(10):
+            self.dfs(10 * idx + i, limit)
+
+
+    # public List<Integer> lexicalOrder(int n) {
+    #     for (int i = 1; i <= 9; i++) dfs(i, n);
+    #     return ans;
+    # }
+    #
+    # void dfs(int cur, int limit) {
+    #     if (cur > limit) return;
+    #     ans.add(cur);
+    #     for (int i = 0; i <= 9; i++)
+    #         dfs(cur * 10 + i, limit);
+    # }
 
 # https://leetcode-cn.com/problems/insert-delete-getrandom-o1/
 class RandomizedSet:
