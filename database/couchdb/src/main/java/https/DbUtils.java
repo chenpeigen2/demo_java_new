@@ -1,5 +1,6 @@
 package https;
 
+import lombok.SneakyThrows;
 import okhttp3.*;
 
 import java.io.File;
@@ -32,6 +33,7 @@ public class DbUtils {
     /**
      * below is couchdb api
      */
+    @SneakyThrows
     public static void auth() {
         RequestBody body = new FormBody.Builder()
                 .add("name", "admin")
@@ -40,15 +42,13 @@ public class DbUtils {
                 .headers(Headers.of(m))
                 .method("POST", body)
                 .build();
-        try {
-            var res = client.newCall(r).execute();
-            var cookie_list = res.headers().values("Set-Cookie");
-            Cookie = cookie_list.get(0);
-            authed = true;
-            m.put("Cookie", Cookie);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+
+        var res = client.newCall(r).execute();
+        var cookie_list = res.headers().values("Set-Cookie");
+        Cookie = cookie_list.get(0);
+        authed = true;
+        m.put("Cookie", Cookie);
+
     }
 
     /**
