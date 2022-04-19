@@ -1,9 +1,16 @@
 package service.extension;
 
+import com.google.gson.Gson;
 import config.Config;
+import entity.Node;
+import org.apache.commons.io.FileUtils;
 import utils.DbUtils;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
+import java.util.Map;
 
 /**
  * extension for couch db , for add a default
@@ -26,12 +33,13 @@ public class CouchDbExtension {
      * }
      */
     public void createDb() {
-        var res = dbUtils.createDb("cars");
-        if (res.body() != null) {
-            try {
-                System.out.println(res.body().string());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+        try (var res = dbUtils.createDb("cars")) {
+            if (res.body() != null) {
+                try {
+                    System.out.println(res.body().string());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
         }
     }
@@ -49,10 +57,26 @@ public class CouchDbExtension {
      */
     public void addDocs() {
 
-        var data = """
-                """;
+        String data = null;
+        try {
+            data = FileUtils.readFileToString(new File("/Volumes/T7/demo_java/bc/algorithm/src/main/resources/" + "all.json"), "utf-8");
 
-        dbUtils.addBulkDoc("cars", data);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        if (data != null) {
+            try (var res = dbUtils.addBulkDoc("cars", data)) {
+                if (res.body() != null) {
+                    try {
+                        System.out.println(res.body().string());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }
+
     }
 
     /**
@@ -72,6 +96,7 @@ public class CouchDbExtension {
 
     public static void main(String[] args) {
         CouchDbExtension couchDbExtension = new CouchDbExtension(null);
-        couchDbExtension.createDb();
+//        couchDbExtension.createDb();
+        couchDbExtension.addDocs();
     }
 }

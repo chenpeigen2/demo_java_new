@@ -121,7 +121,7 @@ public class DbUtils {
         if (!authed) auth();
         var header = Headers.of(m);
         RequestBody body = RequestBody.create(data, MediaType.get("application/json"));
-        var r = new Request.Builder().url(HOST + db_name + "/_bulk_docs")
+        var r = new Request.Builder().url(HOST + db_name + "/_bulk_docs").headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
