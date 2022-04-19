@@ -147,7 +147,7 @@ public class DbUtils {
     }
 
     @SneakyThrows
-    public Response findAllDocs(String db_name, String condition) {
+    public Response allDocs(String db_name, String condition) {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create(condition, MediaType.get("application/json"));

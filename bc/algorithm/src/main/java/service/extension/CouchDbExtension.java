@@ -51,6 +51,10 @@ public class CouchDbExtension {
 
     }
 
+    public void filterFind() {
+
+    }
+
 
     /**
      * add bulk docs in one http
@@ -86,17 +90,25 @@ public class CouchDbExtension {
 
     }
 
-    public void findSpecDoc() {
-
+    public void findSpecDoc(String docId) {
+        try (var res = dbUtils.findSpecDoc("cars", docId)) {
+            if (res.body() != null) {
+                try {
+                    System.out.println(res.body().string());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
     }
 
-    public void filterFind() {
-
-    }
 
     public static void main(String[] args) {
         CouchDbExtension couchDbExtension = new CouchDbExtension(null);
 //        couchDbExtension.createDb();
-        couchDbExtension.addDocs();
+//        couchDbExtension.addDocs();
+
+        couchDbExtension.findSpecDoc("a");
+
     }
 }
