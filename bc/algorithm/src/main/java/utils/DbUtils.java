@@ -47,7 +47,7 @@ public class DbUtils {
     @SneakyThrows
     public void auth() {
         // fix configs for the client
-        if (config.getTime_interval() != -1) {
+        if (config != null && config.getTime_interval() != -1) {
             client.newBuilder()
                     .connectTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
                     .readTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)

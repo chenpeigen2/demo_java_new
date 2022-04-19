@@ -3,6 +3,8 @@ package service.extension;
 import config.Config;
 import utils.DbUtils;
 
+import java.io.IOException;
+
 /**
  * extension for couch db , for add a default
  * if you are watch this ,it's better for u to make a file like this
@@ -19,7 +21,14 @@ public class CouchDbExtension {
     }
 
     public void createDb() {
-
+        var res = dbUtils.createDb("cars");
+        if (res.body() != null) {
+            try {
+                System.out.println(res.body().string());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     /**
@@ -50,5 +59,10 @@ public class CouchDbExtension {
 
     public void filterFind() {
 
+    }
+
+    public static void main(String[] args) {
+        CouchDbExtension couchDbExtension = new CouchDbExtension(null);
+        couchDbExtension.createDb();
     }
 }
