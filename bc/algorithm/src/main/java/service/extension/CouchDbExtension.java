@@ -20,6 +20,11 @@ public class CouchDbExtension {
         dbUtils = new DbUtils(config);
     }
 
+    /**
+     * {
+     * "ok": true
+     * }
+     */
     public void createDb() {
         var res = dbUtils.createDb("cars");
         if (res.body() != null) {
@@ -44,6 +49,10 @@ public class CouchDbExtension {
      */
     public void addDocs() {
 
+        var data = """
+                """;
+
+        dbUtils.addBulkDoc("cars", data);
     }
 
     /**
