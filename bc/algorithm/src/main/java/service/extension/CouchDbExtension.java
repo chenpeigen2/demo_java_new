@@ -10,6 +10,7 @@ import utils.JsonUtils;
 import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * extension for couch db , for add a default
@@ -104,19 +105,27 @@ public class CouchDbExtension {
         }
     }
 
+    /**
+     * @return ids we are need to find the doc , may return null
+     */
     public String[] keys() {
+        String[] keys = null;
         try (var res = dbUtils.allDocs("cars")) {
             if (res.body() != null) {
                 try {
                     var body = res.body().string();
                     var doc = gson.fromJson(body, AllDocs.class);
-                    System.out.println(doc);
+                    keys = new String[doc.getTotal_rows()]; //init the keys
+                    for (int i = 0; i < doc.getRows().size(); i++) {
+                        keys[i] = doc.getRows().get(i).getId();
+                    }
+
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
             }
         }
-        return null;
+        return keys;
     }
 
 
@@ -127,7 +136,11 @@ public class CouchDbExtension {
 
 //        couchDbExtension.findSpecDoc("a");
 
-        couchDbExtension.keys();
+        var ans = couchDbExtension.keys();
+
+        for (String an : ans) {
+            System.out.println(an);
+        }
 
 //        try (var res = couchDbExtension.dbUtils.uuids(5)) {
 //            if (res.body() != null) {

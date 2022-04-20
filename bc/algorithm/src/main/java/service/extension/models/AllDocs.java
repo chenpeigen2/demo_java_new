@@ -12,7 +12,7 @@ public class AllDocs {
 
 
     @Data
-    static
+    public static
     class Container {
         String id;
         String key;
