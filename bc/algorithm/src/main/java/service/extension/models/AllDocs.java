@@ -1,0 +1,27 @@
+package service.extension.models;
+
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+public class AllDocs {
+    private int total_rows;
+    private int offset;
+    private List<Container> rows;
+
+
+    @Data
+    static
+    class Container {
+        String id;
+        String key;
+        REV value;
+
+        @Data
+        static
+        class REV {
+            String rev;
+        }
+    }
+}

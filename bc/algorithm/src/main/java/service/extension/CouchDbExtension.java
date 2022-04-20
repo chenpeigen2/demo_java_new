@@ -2,15 +2,13 @@ package service.extension;
 
 import com.google.gson.Gson;
 import config.Config;
-import entity.Node;
 import org.apache.commons.io.FileUtils;
+import service.extension.models.AllDocs;
 import utils.DbUtils;
+import utils.JsonUtils;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
-import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -18,6 +16,8 @@ import java.util.Objects;
  * if you are watch this ,it's better for u to make a file like this
  */
 public class CouchDbExtension {
+
+    private static Gson gson = JsonUtils.gson;
 
     private final Config config;
 
@@ -104,6 +104,21 @@ public class CouchDbExtension {
         }
     }
 
+    public String[] keys() {
+        try (var res = dbUtils.allDocs("cars")) {
+            if (res.body() != null) {
+                try {
+                    var body = res.body().string();
+                    var doc = gson.fromJson(body, AllDocs.class);
+                    System.out.println(doc);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+        return null;
+    }
+
 
     public static void main(String[] args) {
         CouchDbExtension couchDbExtension = new CouchDbExtension(null);
@@ -112,16 +127,28 @@ public class CouchDbExtension {
 
 //        couchDbExtension.findSpecDoc("a");
 
-        try (var res = couchDbExtension.dbUtils.uuids(5)) {
-            if (res.body() != null) {
-                try {
-                    System.out.println(res.body().string());
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            }
+        couchDbExtension.keys();
 
-        }
+//        try (var res = couchDbExtension.dbUtils.uuids(5)) {
+//            if (res.body() != null) {
+//                try {
+//                    System.out.println(res.body().string());
+//                } catch (IOException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            }
+//
+//        }
+
+//        try (var res = couchDbExtension.dbUtils.allDocs("cars")) {
+//            if (res.body() != null) {
+//                try {
+//                    System.out.println(res.body().string());
+//                } catch (IOException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            }
+//        }
 
     }
 }
