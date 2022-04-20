@@ -24,7 +24,7 @@ public class DbUtils {
 
     public String Cookie;
 
-    private final static OkHttpClient client;
+    private static OkHttpClient client;
 
     private final static Map<String, String> m;
 
@@ -41,6 +41,12 @@ public class DbUtils {
         }};
     }
 
+    private HttpUrl.Builder getBaseUrlBuilder() {
+        return new HttpUrl.Builder().scheme("http")
+                .host("127.0.0.1")
+                .port(5984);
+    }
+
     @SneakyThrows
     public Response up() {
         var r = new Request.Builder().url(HOST + "_up")
@@ -51,12 +57,9 @@ public class DbUtils {
 
     @SneakyThrows
     public Response uuids(int cnt) {
-        HttpUrl url = new HttpUrl.Builder().scheme("http")
-                .host("127.0.0.1")
-                .port(5984)
+        var url = getBaseUrlBuilder()
                 .addPathSegment("_uuids")
-                .addQueryParameter("count", String.valueOf(cnt))
-                .build();
+                .addQueryParameter("count", String.valueOf(cnt)).build();
 
         var r = new Request.Builder().url(url)
                 .get()
@@ -71,7 +74,7 @@ public class DbUtils {
     public void auth() {
         // fix configs for the client
         if (config != null && config.getTime_interval() != -1) {
-            client.newBuilder()
+            client = client.newBuilder()
                     .connectTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
                     .readTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
                     .writeTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
