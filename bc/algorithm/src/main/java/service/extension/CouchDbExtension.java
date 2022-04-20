@@ -11,6 +11,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * extension for couch db , for add a default
@@ -63,7 +64,8 @@ public class CouchDbExtension {
 
         String data = null;
         try {
-            data = FileUtils.readFileToString(new File("/Volumes/T7/demo_java/bc/algorithm/src/main/resources/" + "all.json"), "utf-8");
+            String all = Objects.requireNonNull(this.getClass().getClassLoader().getResource("all.json")).getFile();
+            data = FileUtils.readFileToString(new File(all), "utf-8");
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -108,7 +110,18 @@ public class CouchDbExtension {
 //        couchDbExtension.createDb();
 //        couchDbExtension.addDocs();
 
-        couchDbExtension.findSpecDoc("a");
+//        couchDbExtension.findSpecDoc("a");
+
+        try (var res = couchDbExtension.dbUtils.uuids(5)) {
+            if (res.body() != null) {
+                try {
+                    System.out.println(res.body().string());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+
+        }
 
     }
 }

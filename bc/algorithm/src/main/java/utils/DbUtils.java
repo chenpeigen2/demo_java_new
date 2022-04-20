@@ -41,6 +41,29 @@ public class DbUtils {
         }};
     }
 
+    @SneakyThrows
+    public Response up() {
+        var r = new Request.Builder().url(HOST + "_up")
+                .get()
+                .build();
+        return client.newCall(r).execute();
+    }
+
+    @SneakyThrows
+    public Response uuids(int cnt) {
+        HttpUrl url = new HttpUrl.Builder().scheme("http")
+                .host("127.0.0.1")
+                .port(5984)
+                .addPathSegment("_uuids")
+                .addQueryParameter("count", String.valueOf(cnt))
+                .build();
+
+        var r = new Request.Builder().url(url)
+                .get()
+                .build();
+        return client.newCall(r).execute();
+    }
+
     /**
      * auth
      */
@@ -76,6 +99,27 @@ public class DbUtils {
         RequestBody body = new FormBody.Builder().build();
         var r = new Request.Builder().url(HOST + db_name).headers(headers)
                 .method("PUT", body)
+                .build();
+        return client.newCall(r).execute();
+    }
+
+    @SneakyThrows
+    public Response allDbs() {
+        if (!authed) auth();
+        var headers = Headers.of(m);
+        var r = new Request.Builder().url(HOST + "_all_dbs").headers(headers)
+                .get()
+                .build();
+        return client.newCall(r).execute();
+    }
+
+    @SneakyThrows
+    public Response dbsInfo(String data) {
+        if (!authed) auth();
+        var headers = Headers.of(m);
+        RequestBody body = RequestBody.create(data, MediaType.get("application/json"));
+        var r = new Request.Builder().url(HOST + "_dbs_info").headers(headers)
+                .get()
                 .build();
         return client.newCall(r).execute();
     }
