@@ -80,7 +80,7 @@ public class Query {
      */
     public void loadService() {
         if (!isNull()) return;
-        service = ServiceHelper.getService(config.getSID(), ServiceType.DEFAULT,config);
+        service = ServiceHelper.getService(config.getSID(), ServiceType.TYPE_COUCHDB, config);
         config.setService(service);
     }
 
