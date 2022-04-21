@@ -6,6 +6,8 @@ import utils.FileUtils;
 import java.io.File;
 import java.io.IOException;
 
+//./create_android_sdk -f /mnt/data/create_android_sdk/input/framework.jar -r /mnt/data/create_android_sdk/input/framework-res.apk
+
 public class Main {
     static void run() throws IOException {
         FileUtils.initFile();
