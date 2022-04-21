@@ -16,15 +16,11 @@ public class CouchService extends AbsService {
 
     @Override
     public Node query(String key) {
-        // TODO
-        dbExtension.findAllFilterDoc();
-        return null;
+        return dbExtension.query(key);
     }
 
     @Override
     public String[] ids() {
-        // TODO
-//        dbUtils.findAllDocs(null, null);
-        return new String[0];
+        return dbExtension.ids();
     }
 }

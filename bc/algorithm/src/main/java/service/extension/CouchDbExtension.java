@@ -2,8 +2,10 @@ package service.extension;
 
 import com.google.gson.Gson;
 import config.Config;
+import entity.Node;
 import org.apache.commons.io.FileUtils;
 import service.extension.models.AllDocs;
+import service.extension.models.Doc;
 import utils.DbUtils;
 import utils.JsonUtils;
 
@@ -105,10 +107,12 @@ public class CouchDbExtension {
         }
     }
 
+    /* -----------------------------------API Start----------------------------------------*/
+
     /**
      * @return ids we are need to find the doc , may return null
      */
-    public String[] keys() {
+    public String[] ids() {
         String[] keys = null;
         try (var res = dbUtils.allDocs("cars")) {
             if (res.body() != null) {
@@ -128,6 +132,25 @@ public class CouchDbExtension {
         return keys;
     }
 
+    public Node query(String key) {
+        Node node = null;
+        try (var res = dbUtils.findSpecDoc("cars", key)) {
+            if (res.body() != null) {
+                try {
+                    var body = res.body().string();
+                    Doc doc = gson.fromJson(body, Doc.class);
+                    Doc.Data data = doc.getData();
+                    node = new Node(key, data.toString());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+        return node;
+    }
+
+
+    /* -----------------------------------API End----------------------------------------*/
 
     public static void main(String[] args) {
         CouchDbExtension couchDbExtension = new CouchDbExtension(null);
@@ -136,11 +159,17 @@ public class CouchDbExtension {
 
 //        couchDbExtension.findSpecDoc("a");
 
-        var ans = couchDbExtension.keys();
+        var ans = couchDbExtension.ids();
 
         for (String an : ans) {
             System.out.println(an);
         }
+
+
+        var node = couchDbExtension.query("a");
+
+        System.out.println(node.value());
+        System.out.println(node.key());
 
 //        try (var res = couchDbExtension.dbUtils.uuids(5)) {
 //            if (res.body() != null) {
