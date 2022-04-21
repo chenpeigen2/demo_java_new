@@ -78,6 +78,22 @@ if __name__ == '__main__':
     print(v)
 
     """
+    enumerate(iterable, start=0)
+    返回一个枚举对象。iterable 必须是一个序列，或 iterator，或其他支持迭代的对象。
+    enumerate() 函数用于将一个可遍历的数据对象(如列表、元组或字符串)组合为一个索引序列，同时列出数据和数据下标，一般用在 for 循环当中。
+    """
+    seasons = ['Spring', 'Summer', 'Fall', 'Winter']
+    print(list(enumerate(seasons)))
+    print(list(enumerate(seasons, start=1)))  # 下标从 1 开始
+    seq = ['one', 'two', 'three']
+    for i, element in enumerate(seq):
+        print(i, element)
+
+    """
+    eval(expression[, globals[, locals]])
+    """
+
+    """
     pow(base, exp[, mod])
     返回 base 的 exp 次幂；如果 mod 存在，则返回 base 的 exp 次幂对 mod 
     取余（比 pow(base, exp) % mod 更高效）。 两参数形式 pow(base, exp) 等价于乘方运算符: base**exp。
