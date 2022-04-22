@@ -42,14 +42,20 @@ Defines the Java binding of the IETF Generic Security Services API (GSS-API).
 java.security.sasl
 Defines Java support for the IETF Simple Authentication and Security Layer (SASL).
 
+> define the sql
+ ```text
 java.sql
 Defines the JDBC API.
 java.sql.rowset
 Defines the JDBC RowSet API.
 java.transaction.xa
 Defines an API for supporting distributed transactions in JDBC.
+```
 
+> define The XML
+```text
 -[x]java.xml
 Defines the Java API for XML Processing (JAXP), the Streaming API for XML (StAX), the Simple API for XML (SAX), and the W3C Document Object Model (DOM) API.
 -[x]java.xml.crypto
 Defines the API for XML cryptography.
+```
