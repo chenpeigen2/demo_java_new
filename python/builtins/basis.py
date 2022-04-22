@@ -309,3 +309,71 @@ if __name__ == '__main__':
     print(all([0, 1, 2, 3]))  # False
     print(any(['a', 'b', '', 'd']))  # 列表list，存在一个为空的元素
     print(any([0, '', False]))  # 列表list,元素全为0,'',false
+
+    """
+    @staticmethod¶ 将方法转换为静态方法。
+    @classmethod¶ 把一个方法封装成类方法。
+    
+    静态方法对象
+    静态方法对象提供了一种胜过上文所述将函数对象转换为方法对象的方式。 
+    静态方法对象是对任意其他对象的包装器，通常用来包装用户自定义的方法对象。 当从类或类实例获取一个静态方法对象时，实际返回的是经过包装的对象，它不会被进一步转换。 静态方法对象也是可调用对象。 静态方法对象可通过内置的 staticmethod() 构造器来创建。
+
+    类方法对象
+    类方法对象和静态方法一样是对其他对象的封装，会改变从类或类实例获取该对象的方式。
+    类方法对象在此类获取操作中的行为已在上文 "用户定义方法" 一节中描述。类方法对象可通过内置的 classmethod() 构造器来创建。
+    https://docs.python.org/zh-cn/3/reference/datamodel.html#types
+    https://www.bilibili.com/read/cv902958/
+    
+    https://blog.csdn.net/alaitian/article/details/82505487
+    """
+
+
+    class cal:
+        cal_name = '计算器'
+
+        def __init__(self, x, y):
+            self.x = x
+            self.y = y
+
+        @property  # 在cal_add函数前加上@property，使得该函数可直接调用，封装起来
+        def cal_add(self):
+            return self.x + self.y
+
+            # 在cal_info函数前加上@classmethon，则该函数变为类方法，
+
+        @classmethod  # 该函数只能访问到类的数据属性，不能获取实例的数据属性
+        def cal_info(cls):  # python自动传入位置参数cls就是类本身
+            print('这是一个%s' % cls.cal_name)  # cls.cal_name调用类自己的数据属性
+
+        @staticmethod
+        def cal_info_static():
+            print('这是一个%s' % cal.cal_name)  # cls.cal_name调用类自己的数据属性
+
+
+    cal.cal_info()  # >>> '这是一个计算器'
+    cal.cal_info_static()  # >>> '这是一个计算器'
+
+
+    class Fuck:
+        sex = 'NTH'  # 这就是非绑定的属性
+
+        @staticmethod
+        def sta():
+            return Fuck.sex
+
+        @classmethod
+        def cla(cls):
+            return cls.sex  # @classmethod里面必须要传入一个参数，这个参数代表就是当前的类
+
+
+    class Fuck_everybody(Fuck):  # 因为Fuck_everybody继承了父类Fuck，所以Fuck_everybody可以调用父类的sta()方法与cla()方法
+        pass
+
+
+    print(Fuck_everybody.sta())
+    print(Fuck_everybody.cla())
+    # 然后我突然不爽，把Fuck删掉了
+    del Fuck
+    # 那么，你再试试
+    # print(Fuck_everybody.sta())
+    print(Fuck_everybody.cla())  # 类方法还是可以照样执行的
