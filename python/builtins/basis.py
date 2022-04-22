@@ -91,7 +91,16 @@ if __name__ == '__main__':
 
     """
     eval(expression[, globals[, locals]])
+    eval() 函数用来执行一个字符串表达式，并返回表达式的值。
     """
+    x = 7
+    print(eval('3 * x'))
+    print("#################")
+
+    """
+    exec()
+    """
+    exec("print('hello world exec')")
 
     """
     pow(base, exp[, mod])
