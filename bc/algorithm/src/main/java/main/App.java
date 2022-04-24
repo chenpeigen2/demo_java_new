@@ -4,16 +4,23 @@ import config.Config;
 import query.Partition;
 
 public class App {
+    private final static Config config;
 
-    public static void main(String[] args) {
-        Config config = new Config();
-        // we only should set the three elements
+    static {
+        config = new Config();
+        initConfig();
+    }
+
+
+    private static void initConfig() {
         config.setSID(1);
         config.setThreshold(0.8f);
         config.setTime_interval(1000);
-        var app = new Partition(config);
-        var ans = app.domMethod();
-        System.out.println(ans);
+    }
+
+    public static void main(String[] args) {
+        MultiRetry multiRetry = new MultiRetry();
+        multiRetry.queryWithTry(config);
     }
 
 }

@@ -9,9 +9,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class Response extends ConcurrentHashMap<String, Object> {
 
-    private static final int ERROR_CODE = 303;
+    public static final int ERROR_CODE = 303;
 
-    private static final int SUCCESS_CODE = 200;
+    public static final int SUCCESS_CODE = 200;
 
     private static final String ERROR_MSG = """
             I am very sorry your answer is wrong
