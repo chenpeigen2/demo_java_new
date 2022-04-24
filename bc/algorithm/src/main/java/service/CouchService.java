@@ -2,8 +2,7 @@ package service;
 
 import config.Config;
 import entity.Node;
-import service.extension.CouchDbExtension;
-import utils.DbUtils;
+import service.extension.couchdb.CouchDbExtension;
 
 public class CouchService extends AbsService {
 

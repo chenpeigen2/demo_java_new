@@ -1,11 +1,11 @@
-package service.extension;
+package service.extension.couchdb;
 
 import com.google.gson.Gson;
 import config.Config;
 import entity.Node;
 import org.apache.commons.io.FileUtils;
-import service.extension.models.AllDocs;
-import service.extension.models.Doc;
+import service.extension.couchdb.models.AllDocs;
+import service.extension.couchdb.models.Doc;
 import utils.DbUtils;
 import utils.JsonUtils;
 

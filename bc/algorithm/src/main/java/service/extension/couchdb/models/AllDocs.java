@@ -1,4 +1,4 @@
-package service.extension.models;
+package service.extension.couchdb.models;
 
 import lombok.Data;
 
