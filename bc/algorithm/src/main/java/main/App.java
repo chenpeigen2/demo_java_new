@@ -1,7 +1,6 @@
 package main;
 
 import config.Config;
-import query.Partition;
 
 public class App {
     private final static Config config;
