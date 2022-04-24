@@ -9,8 +9,8 @@ public class GenerationN {
         H = 12;
     }
 
-    int m;
-    float λ;
+    private int m;
+    private float λ;
 
     public GenerationN(int m, float λ) {
         this.m = m;
