@@ -12,7 +12,6 @@ import utils.JsonUtils;
 import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 /**
  * extension for couch db , for add a default
