@@ -14,13 +14,10 @@ public class MultiRetry {
     public void queryWithTry(Config config) {
         for (int i = 0; i < RetryCnt; i++) {
             Response res = query(config);
-            if (Response.ERROR_CODE == (Integer) res.get("code")) {
+            if (Response.SUCCESS_CODE == (Integer) res.get("code")) {
+                System.out.println("=========" + i + "=========");
                 System.out.println(res);
-                System.out.println("=/////");
-            } else {
-                System.out.println("===========");
-                System.out.println(res);
-                System.out.println("===========");
+                break;
             }
         }
     }
