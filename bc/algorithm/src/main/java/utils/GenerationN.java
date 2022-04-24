@@ -37,7 +37,7 @@ public class GenerationN {
         return sum;
     }
 
-    public long getTop() {
+    private long getTop() {
         long ans = 0;
         for (int i = (int) Math.ceil(λ * m); i <= m; i++) {
             ans += (C(H, i) * C(M - H, m - i));
@@ -45,7 +45,7 @@ public class GenerationN {
         return ans;
     }
 
-    public long getBase() {
+    private long getBase() {
         long ans = 0;
         for (int i = (int) Math.ceil(λ * m); i <= m; i++) {
             ans += (C(H, i) * C(M - H, m - i) + C(H, m - i) * C(M - H, i));
