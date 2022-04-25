@@ -1,16 +1,16 @@
 package utils;
 
 public class GenerationN {
-    private static final int M;
-    private static final int H;
+    private static final int M; // 区块链节点数量
+    private static final int H; // 区块链中诚实节点数据 >= 2/3 * M
 
     static {
         M = 20;
         H = 12;
     }
 
-    private int m;
-    private float λ;
+    private int m; // 本次查询查询节点数量
+    private float λ; // 本次查询partition percentage >= thresh-hold (fixed value)
 
     public GenerationN(int m, float λ) {
         this.m = m;
@@ -60,8 +60,8 @@ public class GenerationN {
     }
 
     public static void main(String[] args) {
-        var app = new GenerationN(4, 0.767f);
+        var app = new GenerationN(8, 0.767f);
         var ans = app.infPBA();
-        System.out.println(ans);
+        System.out.println(ans); // 可信度
     }
 }
