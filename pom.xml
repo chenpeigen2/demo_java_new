@@ -40,6 +40,7 @@
         <module>bc/algorithm</module>
         <module>database/couchdb</module>
         <module>asm/core</module>
+        <module>compile/apt</module>
     </modules>
 
     <properties>
