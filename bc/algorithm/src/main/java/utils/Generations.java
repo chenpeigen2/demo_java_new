@@ -1,7 +1,9 @@
 package utils;
 
+import lombok.Data;
 import utils.models.Pair;
 
+@Data
 public class Generations {
     private static final int M; // 区块链节点数量
     private static final int H; // 区块链中诚实节点数据 >= 2/3 * M
@@ -13,6 +15,9 @@ public class Generations {
 
     private int m; // 本次查询查询节点数量
     private float λ; // 本次查询partition percentage >= thresh-hold (fixed value)
+
+    public Generations() {
+    }
 
     public Generations(int m, float λ) {
         this.m = m;
