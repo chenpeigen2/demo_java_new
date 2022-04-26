@@ -8,9 +8,7 @@ import builder.FileBuilder;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 import java.util.regex.Pattern;
 
 public final class FileUtils {
@@ -95,14 +93,11 @@ public final class FileUtils {
     }
 
     public static void afterIter() {
-        File androidTiramisu = new FileBuilder(new File(RAW))
+        new FileBuilder(new File(RAW))
                 .queryNameHere("android")
                 .makeJarHere()
                 .copyToReplace(mPanguFolder)
-                .build();
-        new FileBuilder(androidTiramisu)
                 .compressTo(OUTPUT);
-        FileBuilder.delete(androidTiramisu);
         FileBuilder.delete(new FileBuilder(new File(RAW)).build());
     }
 
@@ -217,7 +212,7 @@ public final class FileUtils {
 
     public static void iterAndroidJar() throws IOException {
         FileUtils.checkNotNull(mAndroidInAndroidJar);
-        FileUtils.iterEvent = new IterEvent() {
+        FileUtils.iterEvent = new FileUtils.IterEvent() {
             final Path target = mAndroidInAndroidJar.toPath();
 
             @Override
@@ -239,7 +234,7 @@ public final class FileUtils {
 
     public static void iterFrameworkJar() throws IOException {
         FileUtils.checkNotNull(mAndroidInFrameworkJar);
-        FileUtils.iterEvent = new IterEvent() {
+        FileUtils.iterEvent = new FileUtils.IterEvent() {
             final Path target = mAndroidInAndroidJar.toPath();
 
             @Override
@@ -261,3 +256,4 @@ public final class FileUtils {
     }
 
 }
+

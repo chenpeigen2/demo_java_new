@@ -1,18 +1,21 @@
 package builder;
 
 import org.apache.commons.compress.archivers.ArchiveEntry;
-import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
-import org.apache.commons.compress.archivers.zip.ZipArchiveInputStream;
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;
 import org.apache.commons.compress.utils.IOUtils;
+import utils.FileUtils;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.Objects;
+import java.util.*;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
+import static utils.CommandUtils.runCommand;
 import static java.nio.file.FileVisitResult.CONTINUE;
 import static java.nio.file.FileVisitResult.SKIP_SUBTREE;
 import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
@@ -29,15 +32,8 @@ public final class FileBuilder {
         mFile = file;
     }
 
-    public FileBuilder file(File file) {
-        mFile = file;
-        return this;
-    }
-
     private void changeFileToThis(File file) {
-        if (file == null) {
-            throw new RuntimeException("can't assign file to a null object");
-        }
+        FileUtils.checkNotNull(file, "can't assign file to a null object");
         mFile = file;
         refresh();
     }
@@ -74,26 +70,9 @@ public final class FileBuilder {
         return queryNameHere("android.jar");
     }
 
-    private void runCommand(String cmd) {
-        System.out.println("cmd: " + cmd);
-        try {
-            ProcessBuilder pb = new ProcessBuilder("/bin/bash", "-c", cmd);
-            final Process p = pb.start();
-            BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()));
-            String line;
-            while ((line = br.readLine()) != null) {
-                System.out.println(line);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException("cmd failed" + e);
-        }
-    }
-
-
     private FileBuilder copy(Path source, Path target) {
-        if (source == null || target == null) {
-            throw new RuntimeException("the file to copy from or copy to has not been specified");
-        }
+        FileUtils.checkNotNull(source, "source file has not been specified");
+        FileUtils.checkNotNull(target, "target file has not been specified");
         // check if target is a directory
         boolean isDir = Files.isDirectory(target);
         File sourceToFile = source.toFile();
@@ -151,12 +130,10 @@ public final class FileBuilder {
      * @return compressed file
      */
     private FileBuilder compress() {
-        if (mZipToHold == null) {
-            throw new RuntimeException("the file to store zip has not been specified");
-        }
+        FileUtils.checkNotNull(mZipToHold, "the file to store zip has not been specified");
         System.out.println("compressing " + mFile.getAbsolutePath());
         delete(mZipToHold);
-        ArrayList<File> fileArrayList = new ArrayList<>();
+        List<File> fileArrayList = new ArrayList<>();
         getFiles(mFile, fileArrayList);
         try (ZipArchiveOutputStream zipArchiveOutputStream = new ZipArchiveOutputStream(new FileOutputStream(mZipToHold))) {
             for (File file : fileArrayList) {
@@ -186,26 +163,29 @@ public final class FileBuilder {
      * @return the extracted directory
      */
     private FileBuilder extract() {
-        if (mFolderToExtract == null) {
-            throw new RuntimeException("the directory to extract to has not been specified");
-        }
+        FileUtils.checkNotNull(mFolderToExtract, "the directory to extract to has not been specified");
         if (!supportSuffixToExtract(mFile)) {
             throw new IllegalArgumentException("can not extract file endsWith" + getSuffix(mFile));
         }
         System.out.println("extract to " + mFolderToExtract.getAbsolutePath());
 
+        String fileNameWithoutSuffix = getFileNameWithoutSuffix(mFile);
         File zipRootFolder = new File(mFolderToExtract + File.separator + getFileNameWithoutSuffix(mFile));
         delete(zipRootFolder);
         File zipExtractPath = null;
 
-        try (ZipArchiveInputStream inputStream = new ZipArchiveInputStream(new FileInputStream(mFile))) {
-            ZipArchiveEntry entry;
-            while ((entry = inputStream.getNextZipEntry()) != null) {
+        try (ZipFile zipFile = new ZipFile(mFile)) {
+            Enumeration<? extends ZipEntry> entries = zipFile.entries();
+            while (entries.hasMoreElements()) {
+                ZipEntry entry = entries.nextElement();
                 if (zipExtractPath == null) {
-                    zipExtractPath = entry.getName().startsWith(getFileNameWithoutSuffix(mFile)) ? mFolderToExtract : zipRootFolder;
+                    zipExtractPath = entry.getName().startsWith(fileNameWithoutSuffix) ? mFolderToExtract : zipRootFolder;
                 }
                 File f = new File(zipExtractPath, entry.getName());
                 if (entry.isDirectory()) {
+                    if (!isValidDestPath(mFolderToExtract.getAbsolutePath(), f.getAbsolutePath())) {
+                        throw new IOException("Final directory output path is invalid: " + f.getAbsolutePath());
+                    }
                     if (!f.isDirectory() && !f.mkdirs()) {
                         throw new IOException("failed to create directory " + f);
                     }
@@ -214,23 +194,57 @@ public final class FileBuilder {
                     if (!parent.isDirectory() && !parent.mkdirs()) {
                         throw new IOException("failed to create directory " + parent);
                     }
-                    try (OutputStream o = Files.newOutputStream(f.toPath())) {
-                        IOUtils.copy(inputStream, o);
+                    try (InputStream inputStream = zipFile.getInputStream(entry);
+                         FileOutputStream outputStream = new FileOutputStream(f)) {
+                        IOUtils.copy(inputStream, outputStream);
                     }
                 }
             }
         } catch (IOException e) {
             throw new RuntimeException("failed to extract file " + mFolderToExtract.getName() + " " + e);
         }
+
+//        try (ZipArchiveInputStream inputStream = new ZipArchiveInputStream(new FileInputStream(mFile))) {
+//            ZipArchiveEntry entry;
+//            while ((entry = inputStream.getNextZipEntry()) != null) {
+//                if (zipExtractPath == null) {
+//                    zipExtractPath = entry.getName().startsWith(getFileNameWithoutSuffix(mFile)) ? mFolderToExtract : zipRootFolder;
+//                }
+//                File f = new File(zipExtractPath, entry.getName());
+//                if (entry.isDirectory()) {
+//                    if (!f.isDirectory() && !f.mkdirs()) {
+//                        throw new IOException("failed to create directory " + f);
+//                    }
+//                } else {
+//                    File parent = f.getParentFile();
+//                    if (!parent.isDirectory() && !parent.mkdirs()) {
+//                        throw new IOException("failed to create directory " + parent);
+//                    }
+//                    try (OutputStream o = Files.newOutputStream(f.toPath())) {
+//                        IOUtils.copy(inputStream, o);
+//                    }
+//                }
+//            }
+//        } catch (IOException e) {
+//            throw new RuntimeException("failed to extract file " + mFolderToExtract.getName() + " " + e);
+//        }
         System.out.println("extract succeed in: " + zipRootFolder.getAbsolutePath());
         changeFileToThis(zipRootFolder);
         return this;
     }
 
+    private static boolean isValidDestPath(String targetDir, String destPathStr) {
+        // validate the destination path of a ZipFile entry,
+        // and return true or false telling if it's valid or not.
+
+        Path destPath = Paths.get(destPathStr);
+        Path destPathNormalized = destPath.normalize(); //remove ../../ etc.
+
+        return destPathNormalized.toString().startsWith(targetDir + File.separator);
+    }
+
     private FileBuilder query() {
-        if (mQueryName == null) {
-            throw new RuntimeException("the query name has not been specified");
-        }
+        FileUtils.checkNotNull(mQueryName, "the query name has not been specified");
         boolean recursive = false;
         if (mQueryTargetFolder == null) {
             recursive = true;
@@ -343,9 +357,9 @@ public final class FileBuilder {
      */
     public FileBuilder extractHere() {
         mFolderToExtract = mFile.getParentFile();
-        if (mFile.getName().endsWith(".apk")) {
-            return unzipApkFileHere();
-        }
+//        if (mFile.getName().endsWith(".apk")) {
+//            return unzipApkFileHere();
+//        }
         return extract();
     }
 
@@ -357,9 +371,9 @@ public final class FileBuilder {
      */
     public FileBuilder extractTo(String folder) {
         mFolderToExtract = new File(folder);
-        if (mFile.getName().endsWith(".apk")) {
-            return unzipApkFileTo(mFolderToExtract);
-        }
+//        if (mFile.getName().endsWith(".apk")) {
+//            return unzipApkFileTo(mFolderToExtract);
+//        }
         return extract();
     }
 
@@ -395,6 +409,9 @@ public final class FileBuilder {
                 .singleChild();
     }
 
+    /**
+     * @param file delete the spec file
+     */
     public static void delete(File file) {
         if (file == null || !file.exists()) {
             return;
@@ -418,7 +435,16 @@ public final class FileBuilder {
         }
     }
 
-    private static void getFiles(File folder_dir, ArrayList<File> res) {
+    /**
+     * @param folder_dir folder/file we are using to get all files
+     * @param res        holder for the files
+     */
+    private static void getFiles(File folder_dir, List<File> res) {
+        if (folder_dir == null || !folder_dir.exists()) return;
+        if (folder_dir.isFile()) {
+            res.add(folder_dir);
+            return;
+        }
         File[] files = folder_dir.listFiles();
         for (File file : Objects.requireNonNull(files)) {
             if (file.isFile()) {
@@ -430,10 +456,24 @@ public final class FileBuilder {
         }
     }
 
-    private static String entryName(File file, File root_dir) throws IOException {
+    /**
+     * @param file     file/dir relative path according to the root_dir
+     * @param root_dir root_dir [cd .]
+     * @return relative path
+     */
+    private static String entryName(File file, File root_dir) {
+        FileUtils.checkNotNull(file, "file can't be null");
+        FileUtils.checkNotNull(root_dir, "root_dir can't be null");
+        if (!root_dir.isDirectory()) {
+            throw new RuntimeException("root_dir should be a dir");
+        }
         return root_dir.toPath().relativize(file.toPath()).toString();
     }
 
+    /**
+     * @param file file we are getting the suffix
+     * @return the suffix string such as sample.txt -> txt
+     */
     private static String getSuffix(File file) {
         if (file.isDirectory()) {
             throw new RuntimeException("can not acquire suffix from a directory");
@@ -446,17 +486,12 @@ public final class FileBuilder {
         return fileName.substring(fileName.lastIndexOf("."));
     }
 
+    /**
+     * @param file file/dir we are getting the name with
+     * @return the prefix string such as sample.txt -> sample
+     */
     private static String getFileNameWithoutSuffix(File file) {
         String fileName = file.getName();
-        int idx = fileName.lastIndexOf(".");
-        if (idx < 0) {
-            return fileName;
-        }
-        return fileName.substring(0, fileName.lastIndexOf("."));
-    }
-
-    private static String getAbsPathWithoutSuffix(File file) {
-        String fileName = file.getAbsolutePath();
         int idx = fileName.lastIndexOf(".");
         if (idx < 0) {
             return fileName;
@@ -489,6 +524,10 @@ public final class FileBuilder {
         return this;
     }
 
+    /**
+     * @param source the path to the file
+     * @param target the output stream to write to
+     */
     private void copyFile(Path source, Path target) {
         CopyOption[] options = new CopyOption[]{REPLACE_EXISTING};
         try {
@@ -498,6 +537,10 @@ public final class FileBuilder {
         }
     }
 
+    /**
+     * custom FileVisitor
+     * for copy only
+     */
     private class TreeCopier implements FileVisitor<Path> {
         private final Path source;
         private final Path target;
@@ -545,3 +588,4 @@ public final class FileBuilder {
     }
 
 }
+

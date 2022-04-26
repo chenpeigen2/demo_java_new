@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.TreeSet;
 
-public class CliArgs {
+public final class CliArgs {
     private String[] args;
     private final HashMap<String, Integer> switchIndexes = new HashMap<>();
     private final TreeSet<Integer> takenIndexes = new TreeSet<>();
@@ -167,3 +167,4 @@ public class CliArgs {
     }
 
 }
+
