@@ -41,6 +41,7 @@
         <module>database/couchdb</module>
         <module>asm/core</module>
         <module>compile/apt</module>
+        <module>auto/autovalue</module>
     </modules>
 
     <properties>
