@@ -99,7 +99,7 @@ public class Generations {
         double holder = Double.MAX_VALUE;
         Pair p = new Pair();
         for (int m = 1; m <= M; m++) {
-            for (float λ = 0.5f; λ <= 1; λ += 0.05) {
+            for (float λ = 1f; λ > 0.5f; λ -= 0.05) {
                 try {
                     long top = getTop(m, λ);
                     long base = getBase(m, λ);
