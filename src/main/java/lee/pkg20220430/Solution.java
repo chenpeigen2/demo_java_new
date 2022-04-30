@@ -61,12 +61,45 @@ public class Solution {
         return cnt;
     }
 
+    // add some attempts
+    public static int[] qsort(int arr[], int start, int end) {
+        int pivot = arr[start];
+        int mid = sortArrayByParity(arr, pivot, start, end);
+        if (start < mid) {
+            qsort(arr, start, mid);
+        }
+
+        if (mid + 1 < end) {
+            qsort(arr, mid + 1, end);
+        }
+        return arr;
+    }
+
+    public static int sortArrayByParity(int[] nums, int pivot, int start, int end) {
+        int i = start;
+        for (int j = end; i < j; i++) {
+            if (nums[i] >= pivot) {
+                int c = nums[j];
+                nums[j--] = nums[i];
+                nums[i--] = c;
+            }
+        }
+        return i;
+    }
+
     public static void main(String[] args) {
+
+
         var nums = new int[]{
-                1, 3, 6
+                1, 2, 3
         };
-        var app = new Solution();
-        var ans = app.smallestRangeI(nums, 3);
-        System.out.println(ans);
+
+        var ans = qsort(nums, 0, nums.length - 1);
+
+        Arrays.stream(ans).forEach(System.out::println);
+
+//        var app = new Solution();
+//        var ans = app.smallestRangeI(nums, 3);
+//        System.out.println(ans);
     }
 }
