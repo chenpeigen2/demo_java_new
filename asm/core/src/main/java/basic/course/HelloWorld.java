@@ -38,6 +38,7 @@ public class HelloWorld extends ClassLoader {
          */
         MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V", null, null);
         // 压入this变量
+        mv.visitCode();
         mv.visitVarInsn(Opcodes.ALOAD, 0);
         // 执行父类构造器
         mv.visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/Object", "<init>", "()V");
