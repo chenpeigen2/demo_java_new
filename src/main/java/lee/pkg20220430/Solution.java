@@ -20,6 +20,47 @@ public class Solution {
         return Math.max(0, max - min - 2 * k);
     }
 
+    //    https://leetcode-cn.com/problems/shu-zu-zhong-de-ni-xu-dui-lcof/
+    public int reversePairs(int[] nums) {
+        int len = nums.length;
+        if (len < 2) return 0;
+        int[] temp = new int[len];
+        return reversePairs(nums, 0, len - 1, temp);
+    }
+
+    private int reversePairs(int[] nums, int left, int right, int[] temp) {
+        if (left == right) return 0;
+        int mid = (right - left) / 2 + left;
+        int leftCnt = reversePairs(nums, left, mid, temp);
+        int rightCnt = reversePairs(nums, mid + 1, right, temp);
+        if (nums[mid] <= nums[mid + 1]) {
+            return leftCnt + rightCnt;
+        }
+        return leftCnt + rightCnt + mergeAndCount(nums, left, mid, right, temp);
+    }
+
+    private int mergeAndCount(int[] nums, int left, int mid, int right, int[] temp) {
+        for (int i = left; i <= right; i++) {
+            temp[i] = nums[i];
+        }
+        int i = left;
+        int j = mid + 1;
+        int cnt = 0;
+        for (int k = left; k <= right; k++) {
+            if (i == mid + 1) {
+                nums[k] = temp[j++];
+            } else if (j == right + 1) {
+                nums[k] = temp[i++];
+            } else if (temp[i] <= temp[j]) {
+                nums[k] = temp[i++];
+            } else {
+                nums[k] = temp[j++];
+                cnt += (mid - i + 1);
+            }
+        }
+        return cnt;
+    }
+
     public static void main(String[] args) {
         var nums = new int[]{
                 1, 3, 6
