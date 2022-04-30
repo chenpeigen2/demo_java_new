@@ -1,3 +1,5 @@
 /io/okio/.gradle/
 /io/okio/.build/
 /target/
+/asm/core/target/
+/bc/algorithm/target/
