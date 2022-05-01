@@ -5,6 +5,7 @@ import entity.Node;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.SneakyThrows;
+import service.AbsService;
 import service.Service;
 import service.ServiceHelper;
 import service.ServiceType;
@@ -15,19 +16,21 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class Query {
+public class Query implements Serviceable, Queryable {
     /**
      * the config
      */
     @NonNull
     @Getter
     private final Config config;
-
     /**
      * the service
      */
-    @Getter
-    private Service service;
+    private static final ThreadLocal<Service> service;
+
+    static {
+        service = new ThreadLocal<>();
+    }
 
     public Query(@NonNull Config config) {
         this.config = config;
@@ -39,55 +42,55 @@ public class Query {
     private static final int DEFAULT_LEN = 12;
 
     /**
-     * @param keys the given query keys
+     * @param condition condition the query use
      * @return we find all the data,and prepare the partition
      */
+    @Override
     @SneakyThrows
-    List<Node> queries(List<String> keys) {
-        // fist it should load the service
-        loadService();
+    public List<Node> query(String condition, List<String> sids) {
         ExecutorService pool = Executors.newFixedThreadPool(DEFAULT_LEN);
-        // query
         List<Node> query = new ArrayList<>();
-        // use the countdownLatch
-        final CountDownLatch latch = new CountDownLatch(keys.size());
-        keys.forEach(key -> pool.submit(() -> {
-            Node node = service.query(key);
+        final CountDownLatch latch = new CountDownLatch(sids.size());
+        sids.forEach(sid -> pool.submit(() -> {
+            loadService(sid);
+            Node node = service.get().query(condition);
             if (node != null) {
                 query.add(node);
             }
             latch.countDown();
         }));
-        // await
         latch.await();
         System.out.println(query);
-        // shutdown the pool
         if (!pool.isShutdown()) pool.shutdown();
         return query;
     }
 
     /**
-     * @return key ids the node we are monitoring
-     */
-    public String[] ids() {
-        // fist it should load the service
-        loadService();
-        return service.ids();
-    }
-
-    /**
      * load the service we are calling
      */
-    public void loadService() {
-        if (!isNull()) return;
-        service = ServiceHelper.getService(config.getSID(), ServiceType.TYPE_COUCHDB, config);
-        config.setService(service);
+    public void loadService(String sid) {
+        if (!isNull() || checkSid(sid)) return;
+        service.set(createService(sid));
     }
 
     /**
      * @return true if the service ,false service is not null
      */
     private boolean isNull() {
-        return service == null;
+        return service.get() == null;
+    }
+
+    /**
+     * @param sid service id
+     * @return if thread hold the same return true,else false
+     */
+    private boolean checkSid(String sid) {
+        AbsService s = (AbsService) service.get();
+        return s.getSid().equals(sid);
+    }
+
+    @Override
+    public Service createService(String sid) {
+        return ServiceHelper.createService(sid, ServiceType.TYPE_COUCHDB, config);
     }
 }

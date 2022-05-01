@@ -1,26 +1,19 @@
-package query;
+package exec;
 
+import common.Reachable;
 import config.Config;
 import entity.Node;
 import lombok.Getter;
 import lombok.NonNull;
+import query.Query;
 import utils.MD5Utils;
 import utils.QuickQueue;
 import utils.Response;
 import utils.ShuffleUtils;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-public class Partition {
-
-    /**
-     * the ids that the user can reach ,so it should be recognized as keys
-     */
-    private String[] ids;
-
+public class Partition implements Reachable {
     @Getter
     @NonNull
     private final Config config;
@@ -35,17 +28,14 @@ public class Partition {
     /**
      * the core method
      */
-    public Response domMethod() {
+    public Response domMethod(String condition) {
         // init the query
         query = new Query(config);
-        // init the service and make the config set the service (opt)
-        query.loadService();
         // we find all the ids
-        if (ids == null) ids = query.ids();
         // then we need to get cut ids
-        String[] cut_ids = ShuffleUtils.randomChoose(ids, config);
+        String[] cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), config);
         // we then find the answers
-        List<Node> queries = query.queries(Arrays.stream(cut_ids).toList());
+        List<Node> queries = query.query(condition, Arrays.stream(cut_ids).toList());
 
         // analyze
         return analyze(queries);
@@ -86,5 +76,14 @@ public class Partition {
         m.put(en, DATA); //  but why
 
         return Response.SuccessCode(m);
+    }
+
+    @Override
+    public List<String> sids() {
+        List<String> l = new ArrayList<>();
+        l.add("a");
+        l.add("b");
+        l.add("c");
+        return l;
     }
 }

@@ -1,19 +1,19 @@
 package main;
 
 import config.Config;
-import query.Partition;
+import exec.Partition;
 import utils.Response;
 
-public class MultiRetry {
+public class MultiQuery {
     static int RetryCnt;
 
     static {
         RetryCnt = 5;
     }
 
-    public void queryWithTry(Config config) {
+    public void queryWithTry(Config config, String condition) {
         for (int i = 0; i < RetryCnt; i++) {
-            Response res = query(config);
+            Response res = query(config, condition);
             if (Response.SUCCESS_CODE == (Integer) res.get("code")) {
                 System.out.println("=========" + i + "=========");
                 System.out.println(res);
@@ -22,8 +22,8 @@ public class MultiRetry {
         }
     }
 
-    public Response query(Config config) {
+    public Response query(Config config, String condition) {
         var app = new Partition(config);
-        return app.domMethod();
+        return app.domMethod(condition);
     }
 }

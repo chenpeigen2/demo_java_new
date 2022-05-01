@@ -12,14 +12,14 @@ public class App {
 
 
     private static void initConfig() {
-        config.setSID(1);
         config.setThreshold(0.8f);
         config.setTime_interval(1000);
     }
 
     public static void main(String[] args) {
-        MultiRetry multiRetry = new MultiRetry();
-        multiRetry.queryWithTry(config);
+        MultiQuery multiRetry = new MultiQuery();
+        String condition = "";
+        multiRetry.queryWithTry(config, condition);
     }
 
 }

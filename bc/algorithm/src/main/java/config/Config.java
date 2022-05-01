@@ -1,7 +1,6 @@
 package config;
 
 import lombok.Data;
-import service.Service;
 
 import java.util.List;
 
@@ -22,11 +21,6 @@ public class Config {
     private long time_interval;
 
     /**
-     * a service ID
-     */
-    private int SID;
-
-    /**
      * the cnt of the nodes
      */
     private int NODE_COUNT;
@@ -36,28 +30,19 @@ public class Config {
      */
     private List<String> NODES_KEYS;
 
-    /**
-     * the service represent this config
-     */
-    private Service service;
 
-    /**
-     * @param SID the service id
-     */
-    public void config(int SID) {
+    public void config() {
         int default_threshold = -1;
         int default_time_interval = -1;
-        config(default_threshold, SID, default_time_interval);
+        config(default_threshold, default_time_interval);
     }
 
     /**
      * @param threshold     value 0 < x <= 1
-     * @param SID           service id
      * @param time_interval time interval
      */
-    public void config(int threshold, int SID, int time_interval) {
+    public void config(int threshold, int time_interval) {
         this.threshold = threshold;
-        this.SID = SID;
         this.time_interval = time_interval;
     }
 }

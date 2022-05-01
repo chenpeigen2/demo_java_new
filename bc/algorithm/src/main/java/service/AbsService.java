@@ -2,6 +2,7 @@ package service;
 
 import config.Config;
 import lombok.Getter;
+import lombok.Setter;
 
 public abstract class AbsService implements Service {
 
@@ -11,12 +12,13 @@ public abstract class AbsService implements Service {
     protected final Config config;
 
     /**
-     * the SID
+     * service id that represents the service
      */
     @Getter
-    private final int sid;
+    @Setter
+    private String sid;
 
-    public AbsService(int sid, Config config) {
+    public AbsService(String sid, Config config) {
         this.sid = sid;
         this.config = config;
     }

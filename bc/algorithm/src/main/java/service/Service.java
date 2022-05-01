@@ -8,17 +8,12 @@ import java.util.Map;
 import java.util.Properties;
 
 public interface Service {
-    /**
-     * @param key the node-key
-     * @return the node-value
-     */
-    Node query(String key);
 
     /**
-     * @return the ids -key that the service can reach
-     * it can represent the M nodes KEYS
+     * @param condition query-condition
+     * @return the node-value
      */
-    String[] ids();
+    Node query(String condition);
 
     /**
      * add some tricks
