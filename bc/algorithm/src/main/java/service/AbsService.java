@@ -3,9 +3,8 @@ package service;
 import config.Config;
 import lombok.Getter;
 import lombok.Setter;
-import service.extension.ServiceMapper;
 
-public abstract class AbsService implements Service, ServiceMapper {
+public abstract class AbsService implements Service {
 
     /**
      * config support for the future

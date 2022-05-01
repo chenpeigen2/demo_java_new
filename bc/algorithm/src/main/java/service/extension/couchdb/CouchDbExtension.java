@@ -30,10 +30,11 @@ public class CouchDbExtension {
         dbUtils = new DbUtils(config);
     }
 
-    public CouchDbExtension(Config config, String host) {
+    public CouchDbExtension(Config config, String host, int PORT) {
         this.config = config;
         dbUtils = new DbUtils(config);
         dbUtils.setHOST(host);
+        dbUtils.setPORT(PORT);
     }
 
     /**
