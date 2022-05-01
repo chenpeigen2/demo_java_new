@@ -10,11 +10,9 @@ public class ShuffleUtils {
 
     private static Random rand;
 
-    public static String[] randomChoose(String[] ids, @NonNull Config config) {
+    public static String[] randomChoose(String[] ids, int cnt) {
         shuffle(ids);
-        // cut idx what we should query
-        int cut_idx = rand.nextInt(ids.length);
-        return Arrays.copyOf(ids, cut_idx);
+        return Arrays.copyOf(ids, cnt);
     }
 
 

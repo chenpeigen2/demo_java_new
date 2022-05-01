@@ -29,15 +29,9 @@ public class Partition implements Reachable {
      * the core method
      */
     public Response domMethod(String condition) {
-        // init the query
         query = new Query(config);
-        // we find all the ids
-        // then we need to get cut ids
-        String[] cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), config);
-        // we then find the answers
+        String[] cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), 5);
         List<Node> queries = query.query(condition, Arrays.stream(cut_ids).toList());
-
-        // analyze
         return analyze(queries);
     }
 
@@ -108,5 +102,16 @@ public class Partition implements Reachable {
         l.add("y");
         l.add("z");
         return l;
+    }
+
+    public static void main(String[] args) {
+        Config co = new Config();
+        var app = new Partition(co);
+        var ans = app.sids().toArray(String[]::new);
+        System.out.println();
+        String[] cut_ids = ShuffleUtils.randomChoose(ans, 5);
+        for (String an : cut_ids) {
+            System.out.println(an);
+        }
     }
 }

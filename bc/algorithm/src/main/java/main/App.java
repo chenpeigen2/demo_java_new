@@ -18,7 +18,7 @@ public class App {
     public static void main(String[] args) {
         MultiQuery multiRetry = new MultiQuery();
         String condition = ""; // the condition we are using , and now is couchdb
-        multiRetry.queryWithTry(config, condition);
+        multiRetry.query(config, condition);
     }
 
 }

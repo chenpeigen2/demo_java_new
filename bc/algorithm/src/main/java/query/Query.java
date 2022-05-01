@@ -91,6 +91,6 @@ public class Query implements Serviceable, Queryable {
 
     @Override
     public Service createService(String sid) {
-        return ServiceHelper.createService(sid, ServiceType.TYPE_COUCHDB, config);
+        return ServiceHelper.createService(sid, ServiceType.TYPE_COUCHDB);
     }
 }

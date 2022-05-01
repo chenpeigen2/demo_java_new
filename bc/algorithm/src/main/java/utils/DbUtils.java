@@ -1,6 +1,5 @@
 package utils;
 
-import config.Config;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
@@ -10,18 +9,11 @@ import okhttp3.*;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 public class DbUtils {
 
-    private Config config;
-
     public DbUtils() {
 
-    }
-
-    public DbUtils(Config config) {
-        this.config = config;
     }
 
     public String Cookie;
@@ -83,14 +75,16 @@ public class DbUtils {
      */
     @SneakyThrows
     public void auth() {
-        // fix configs for the client
-        if (config != null && config.getTime_interval() != -1) {
-            client = client.newBuilder()
-                    .connectTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
-                    .readTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
-                    .writeTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
-                    .build();
-        }
+
+//        // fix configs for the client
+//        if (config != null && config.getTime_interval() != -1) {
+//            client = client.newBuilder()
+//                    .connectTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
+//                    .readTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
+//                    .writeTimeout(config.getTime_interval(), TimeUnit.MILLISECONDS)
+//                    .build();
+//        }
+
         RequestBody body = new FormBody.Builder()
                 .add("name", "admin")
                 .add("password", "123456").build();

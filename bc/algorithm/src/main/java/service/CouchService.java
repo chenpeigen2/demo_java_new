@@ -9,10 +9,10 @@ public class CouchService extends AbsService {
 
     private final CouchDbExtension dbExtension;
 
-    public CouchService(String sid, Config config) {
-        super(sid, config);
+    public CouchService(String sid) {
+        super(sid);
         CouchDbServiceHolder holder = new CouchDbServiceHolder();
-        dbExtension = new CouchDbExtension(config, holder.host(getSid()), holder.port(sid));
+        dbExtension = new CouchDbExtension(holder.host(getSid()), holder.port(sid));
     }
 
     @Override

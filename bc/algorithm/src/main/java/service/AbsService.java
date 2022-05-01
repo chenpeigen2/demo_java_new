@@ -7,19 +7,13 @@ import lombok.Setter;
 public abstract class AbsService implements Service {
 
     /**
-     * config support for the future
-     */
-    protected final Config config;
-
-    /**
      * service id that represents the service
      */
     @Getter
     @Setter
     private String sid;
 
-    public AbsService(String sid, Config config) {
+    public AbsService(String sid) {
         this.sid = sid;
-        this.config = config;
     }
 }

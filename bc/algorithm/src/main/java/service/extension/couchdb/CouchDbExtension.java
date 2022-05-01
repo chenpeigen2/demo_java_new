@@ -21,18 +21,14 @@ public class CouchDbExtension {
 
     private static final Gson gson = JsonUtils.gson;
 
-    private final Config config;
-
     private final DbUtils dbUtils;
 
-    public CouchDbExtension(Config config) {
-        this.config = config;
-        dbUtils = new DbUtils(config);
+    public CouchDbExtension() {
+        dbUtils = new DbUtils();
     }
 
-    public CouchDbExtension(Config config, String host, int PORT) {
-        this.config = config;
-        dbUtils = new DbUtils(config);
+    public CouchDbExtension( String host, int PORT) {
+        dbUtils = new DbUtils();
         dbUtils.setHOST(host);
         dbUtils.setPORT(PORT);
     }
@@ -159,7 +155,7 @@ public class CouchDbExtension {
     /* -----------------------------------API End----------------------------------------*/
 
     public static void main(String[] args) {
-        CouchDbExtension couchDbExtension = new CouchDbExtension(null);
+        CouchDbExtension couchDbExtension = new CouchDbExtension();
 //        couchDbExtension.createDb();
 //        couchDbExtension.addDocs();
 
