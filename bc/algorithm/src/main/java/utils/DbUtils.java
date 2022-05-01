@@ -18,7 +18,7 @@ public class DbUtils {
 
     public String Cookie;
 
-    private static OkHttpClient client;
+    private static final OkHttpClient client;
 
     private final static Map<String, String> m;
 
@@ -259,6 +259,7 @@ public class DbUtils {
         var r = new Request.Builder().url(url).headers(header)
                 .get()
                 .build();
+        System.out.println(r);
         return client.newCall(r).execute();
     }
 

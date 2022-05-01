@@ -11,6 +11,7 @@ import service.ServiceType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -40,15 +41,29 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
     @Override
     @SneakyThrows
     public List<Node> query(String condition, List<String> sids) {
+        List<Node> query = new CopyOnWriteArrayList<>();
+        executeSync(query, condition, sids);
+        return query;
+    }
+
+    private void executeSync(List<Node> query, String condition, List<String> sids) {
+        for (String sid : sids) {
+            Node n = createService(sid).query(condition);
+            System.out.println(n);
+            query.add(n);
+        }
+    }
+
+    @SneakyThrows
+    private void executeAsync(List<Node> query, String condition, List<String> sids) {
         ExecutorService pool = Executors.newFixedThreadPool(DEFAULT_LEN);
-        List<Node> query = new ArrayList<>();
         final CountDownLatch latch = new CountDownLatch(sids.size());
         sids.forEach(sid -> pool.submit(() -> {
             loadService(sid);
-            System.out.println(service.get());
             Node node = service.get().query(condition);
-            System.out.println("<<<<<<<<<<< >>>>>>>>>>");
+            System.out.println(sid + "<<<<<<<<<<< >>>>>>>>>>");
             System.out.println(node);
+            System.out.println(sid + ">>>>>>>>>>> <<<<<<<<<<");
             if (node != null) {
                 query.add(node);
             }
@@ -56,8 +71,8 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
         }));
         latch.await();
         if (!pool.isShutdown()) pool.shutdown();
-        return query;
     }
+
 
     /**
      * load the service we are calling

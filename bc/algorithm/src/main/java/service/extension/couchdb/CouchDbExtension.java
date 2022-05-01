@@ -135,19 +135,23 @@ public class CouchDbExtension {
     }
 
 
-    public Node query(String key) {
+    public Node query(String condition) {
         Node node = null;
-        try (var res = dbUtils.findSpecDoc("cars", key)) {
+        try (var res = dbUtils.findSpecDoc("cars", condition)) {
             if (res.body() != null) {
+                System.out.println(res);
                 try {
                     var body = res.body().string();
                     Doc doc = gson.fromJson(body, Doc.class);
                     Doc.Data data = doc.getData();
-                    node = new Node(key, data.toString());
+                    node = new Node(condition, data.toString());
                 } catch (IOException e) {
+                    e.printStackTrace();
                     throw new RuntimeException(e);
                 }
             }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
         return node;
     }
