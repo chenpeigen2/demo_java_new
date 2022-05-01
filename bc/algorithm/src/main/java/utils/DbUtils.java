@@ -20,7 +20,7 @@ public class DbUtils {
 
     private static final OkHttpClient client;
 
-    private final static Map<String, String> m;
+    private final Map<String, String> m;
 
     private volatile boolean authed = false;
 
@@ -35,6 +35,9 @@ public class DbUtils {
     static {
         client = new OkHttpClient.Builder()
                 .build();
+    }
+
+    {
         m = new HashMap<>() {{
             put("Accept", "application/json");
             put("Content-Type", "application/json");

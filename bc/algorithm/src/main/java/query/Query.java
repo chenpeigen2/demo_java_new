@@ -41,7 +41,7 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
     @SneakyThrows
     public List<Node> query(String condition, List<String> sids) {
         List<Node> query = new CopyOnWriteArrayList<>();
-        executeSync(query, condition, sids);
+        executeAsync(query, condition, sids);
         return query;
     }
 
