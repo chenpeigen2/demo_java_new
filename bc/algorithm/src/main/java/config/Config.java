@@ -2,8 +2,6 @@ package config;
 
 import lombok.Data;
 
-import java.util.List;
-
 /**
  * the system configs
  */
@@ -19,17 +17,6 @@ public class Config {
      * a time interval
      */
     private long time_interval;
-
-    /**
-     * the cnt of the nodes
-     */
-    private int NODE_COUNT;
-
-    /**
-     * if we want to query the data,we first should get the keys so that we can fnd this node
-     */
-    private List<String> NODES_KEYS;
-
 
     public void config() {
         int default_threshold = -1;
