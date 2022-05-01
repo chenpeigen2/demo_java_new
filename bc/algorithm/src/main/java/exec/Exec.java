@@ -42,8 +42,7 @@ public class Exec implements Reachable {
     private Response analyze(List<Node> queries) {
         QuickQueue quickQueue = new QuickQueue();
 
-        float len = queries.size();
-        System.out.println(len);
+        int len = queries.size();
 
         // data 数据
         queries.forEach(query -> {
@@ -54,7 +53,7 @@ public class Exec implements Reachable {
         String DATA = quickQueue.getMaxKey();
         String en = MD5Utils.md5(DATA);
 
-        float percent = MAX_CNT / len;
+        float percent = (float) MAX_CNT / len;
 
         System.out.println(MAX_CNT);
 
@@ -62,14 +61,15 @@ public class Exec implements Reachable {
             return Response.ErrorCode();
         }
 
-        if (percent < config.getThreshold()) {
+        if (percent < pair.getΛ()) {
             return Response.WeakErrorCode();
         }
 
-        // then the answer is completely be trust
+        System.out.println(pair);
+        var gen = new Generations(len, percent);
         Map<String, String> m = new HashMap<>();
         m.put(en, DATA); //  but why
-
+        m.put("θ", String.valueOf(gen.infPBA()));
         return Response.SuccessCode(m);
     }
 

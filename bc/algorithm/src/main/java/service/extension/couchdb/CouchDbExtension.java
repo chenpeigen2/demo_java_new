@@ -2,7 +2,6 @@ package service.extension.couchdb;
 
 import com.google.gson.Gson;
 import entity.Node;
-import lombok.SneakyThrows;
 import org.apache.commons.io.FileUtils;
 import service.extension.couchdb.models.AllDocs;
 import service.extension.couchdb.models.Doc;
