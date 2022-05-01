@@ -19,7 +19,7 @@ import java.util.Objects;
  */
 public class CouchDbExtension {
 
-    private static Gson gson = JsonUtils.gson;
+    private static final Gson gson = JsonUtils.gson;
 
     private final Config config;
 
@@ -28,6 +28,12 @@ public class CouchDbExtension {
     public CouchDbExtension(Config config) {
         this.config = config;
         dbUtils = new DbUtils(config);
+    }
+
+    public CouchDbExtension(Config config, String host) {
+        this.config = config;
+        dbUtils = new DbUtils(config);
+        dbUtils.setHOST(host);
     }
 
     /**
