@@ -9,8 +9,8 @@ public class Generations {
     private static final int H; // 区块链中诚实节点数据 >= 2/3 * M
 
     static {
-        M = 20;
-        H = 12;
+        M = 26;
+        H = 20;
     }
 
     private int m; // 本次查询查询节点数量

@@ -1,7 +1,7 @@
 package main;
 
 import config.Config;
-import exec.Partition;
+import exec.Exec;
 import utils.Response;
 
 public class MultiQuery {
@@ -23,7 +23,7 @@ public class MultiQuery {
     }
 
     public Response query(Config config, String condition) {
-        var app = new Partition(config);
-        return app.domMethod(condition);
+        var app = new Exec(config);
+        return app.partition(condition);
     }
 }

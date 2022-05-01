@@ -6,14 +6,12 @@ import entity.Node;
 import lombok.Getter;
 import lombok.NonNull;
 import query.Query;
-import utils.MD5Utils;
-import utils.QuickQueue;
-import utils.Response;
-import utils.ShuffleUtils;
+import utils.*;
+import utils.models.Pair;
 
 import java.util.*;
 
-public class Partition implements Reachable {
+public class Exec implements Reachable {
     @Getter
     @NonNull
     private final Config config;
@@ -21,17 +19,20 @@ public class Partition implements Reachable {
     @Getter
     private Query query;
 
-    public Partition(@NonNull Config config) {
+    private Pair pair;
+
+    public Exec(@NonNull Config config) {
         this.config = config;
     }
 
     /**
      * the core method
      */
-    public Response domMethod(String condition) {
+    public Response partition(String condition) {
         query = new Query(config);
-        String[] cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), 5);
-        List<Node> queries = query.query(condition, Arrays.stream(cut_ids).toList());
+        pair = new Generations().optimize(config.getThreshold());
+        var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.getM());
+        var queries = query.query(condition, Arrays.stream(cut_ids).toList());
         return analyze(queries);
     }
 
@@ -106,10 +107,13 @@ public class Partition implements Reachable {
 
     public static void main(String[] args) {
         Config co = new Config();
-        var app = new Partition(co);
+        co.setThreshold(0.89f); // set the threshold
+        var app = new Exec(co);
         var ans = app.sids().toArray(String[]::new);
         System.out.println();
-        String[] cut_ids = ShuffleUtils.randomChoose(ans, 5);
+        var p = new Generations().optimize(co.getThreshold());
+        System.out.println(p);
+        String[] cut_ids = ShuffleUtils.randomChoose(ans, p.getM());
         for (String an : cut_ids) {
             System.out.println(an);
         }
