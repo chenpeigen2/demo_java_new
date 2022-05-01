@@ -1,6 +1,8 @@
 package utils;
 
 import config.Config;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.SneakyThrows;
 import okhttp3.Response;
 import okhttp3.*;
@@ -30,7 +32,13 @@ public class DbUtils {
 
     private volatile boolean authed = false;
 
-    private final String HOST = "http://localhost:5984/";
+    @Setter
+    @Getter
+    private String HOST = "127.0.0.1";
+
+    @Setter
+    @Getter
+    private int PORT = 5984;
 
     static {
         client = new OkHttpClient.Builder()
@@ -43,13 +51,16 @@ public class DbUtils {
 
     private HttpUrl.Builder getBaseUrlBuilder() {
         return new HttpUrl.Builder().scheme("http")
-                .host("127.0.0.1")
-                .port(5984);
+                .host(HOST)
+                .port(PORT);
     }
 
     @SneakyThrows
     public Response up() {
-        var r = new Request.Builder().url(HOST + "_up")
+        var url = getBaseUrlBuilder()
+                .addPathSegment("_up")
+                .build();
+        var r = new Request.Builder().url(url)
                 .get()
                 .build();
         return client.newCall(r).execute();
@@ -83,7 +94,12 @@ public class DbUtils {
         RequestBody body = new FormBody.Builder()
                 .add("name", "admin")
                 .add("password", "123456").build();
-        var r = new Request.Builder().url(HOST + "_session")
+
+        var url = getBaseUrlBuilder()
+                .addPathSegment("_session")
+                .build();
+
+        var r = new Request.Builder().url(url)
                 .headers(Headers.of(m))
                 .method("POST", body)
                 .build();
@@ -100,7 +116,10 @@ public class DbUtils {
         if (!authed) auth();
         var headers = Headers.of(m);
         RequestBody body = new FormBody.Builder().build();
-        var r = new Request.Builder().url(HOST + db_name).headers(headers)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .build();
+        var r = new Request.Builder().url(url).headers(headers)
                 .method("PUT", body)
                 .build();
         return client.newCall(r).execute();
@@ -110,7 +129,10 @@ public class DbUtils {
     public Response allDbs() {
         if (!authed) auth();
         var headers = Headers.of(m);
-        var r = new Request.Builder().url(HOST + "_all_dbs").headers(headers)
+        var url = getBaseUrlBuilder()
+                .addPathSegment("_all_dbs")
+                .build();
+        var r = new Request.Builder().url(url).headers(headers)
                 .get()
                 .build();
         return client.newCall(r).execute();
@@ -121,7 +143,10 @@ public class DbUtils {
         if (!authed) auth();
         var headers = Headers.of(m);
         RequestBody body = RequestBody.create(data, MediaType.get("application/json"));
-        var r = new Request.Builder().url(HOST + "_dbs_info").headers(headers)
+        var url = getBaseUrlBuilder()
+                .addPathSegment("_dbs_info")
+                .build();
+        var r = new Request.Builder().url(url).headers(headers)
                 .get()
                 .build();
         return client.newCall(r).execute();
@@ -131,7 +156,10 @@ public class DbUtils {
     public Response getDbInfo(String db_name) {
         if (!authed) auth();
         var headers = Headers.of(m);
-        var r = new Request.Builder().url(HOST + db_name).headers(headers).build();
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .build();
+        var r = new Request.Builder().url(url).headers(headers).build();
         return client.newCall(r).execute();
     }
 
@@ -139,7 +167,10 @@ public class DbUtils {
     public Response deleteDb(String db_name) {
         if (!authed) auth();
         var headers = Headers.of(m);
-        var r = new Request.Builder().url(HOST + db_name).headers(headers)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .build();
+        var r = new Request.Builder().url(url).headers(headers)
                 .delete()
                 .build();
         return client.newCall(r).execute();
@@ -157,7 +188,10 @@ public class DbUtils {
             body = RequestBody.create(f, MediaType.get("application/json"));
         }
         if (body == null) throw new IllegalArgumentException("Type error");
-        var r = new Request.Builder().url(HOST + db_name).headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .build();
+        var r = new Request.Builder().url(db_name).headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
@@ -168,7 +202,11 @@ public class DbUtils {
         if (!authed) auth();
         var header = Headers.of(m);
         RequestBody body = RequestBody.create(data, MediaType.get("application/json"));
-        var r = new Request.Builder().url(HOST + db_name + "/_bulk_docs").headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment("_bulk_docs")
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
@@ -178,7 +216,11 @@ public class DbUtils {
     public Response deleteDoc(String db_name, String docId) {
         if (!authed) auth();
         var header = Headers.of(m);
-        var r = new Request.Builder().url(HOST + db_name + "/" + docId).headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment(docId)
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .delete()
                 .build();
         return client.newCall(r).execute();
@@ -188,7 +230,11 @@ public class DbUtils {
     public Response allDocs(String db_name) {
         if (!authed) auth();
         var header = Headers.of(m);
-        var r = new Request.Builder().url(HOST + db_name + "/_all_docs").headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment("_all_docs")
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .build();
         return client.newCall(r).execute();
     }
@@ -198,7 +244,11 @@ public class DbUtils {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create(condition, MediaType.get("application/json"));
-        var r = new Request.Builder().url(HOST + db_name + "/_all_docs").headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment("_all_docs")
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
@@ -208,7 +258,11 @@ public class DbUtils {
     public Response findSpecDoc(String db_name, String docId) {
         if (!authed) auth();
         var header = Headers.of(m);
-        var r = new Request.Builder().url(HOST + db_name + "/" + docId).headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment(docId)
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .get()
                 .build();
         return client.newCall(r).execute();
@@ -219,7 +273,11 @@ public class DbUtils {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create(data, MediaType.get("application/json"));
-        var r = new Request.Builder().url(HOST + db_name + "/_bulk_get").headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment("_bulk_get")
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
@@ -230,7 +288,11 @@ public class DbUtils {
         if (!authed) auth();
         var header = Headers.of(m);
         var body = RequestBody.create(filter, MediaType.get("application/json"));
-        var r = new Request.Builder().url(HOST + db_name + "/_find").headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment("_find")
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
@@ -243,7 +305,11 @@ public class DbUtils {
         var body = RequestBody.create("""
                 {"index": {"fields": ["servings"]}, "name": "servings-index", "type": "json"}
                 """, MediaType.get("application/json"));
-        var r = new Request.Builder().url(HOST + db_name + "/_index").headers(header)
+        var url = getBaseUrlBuilder()
+                .addPathSegment(db_name)
+                .addPathSegment("_index")
+                .build();
+        var r = new Request.Builder().url(url).headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
