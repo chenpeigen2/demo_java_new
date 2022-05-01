@@ -2,7 +2,6 @@ package query;
 
 import config.Config;
 import entity.Node;
-import lombok.Getter;
 import lombok.NonNull;
 import lombok.SneakyThrows;
 import service.AbsService;
@@ -16,13 +15,10 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class Query implements Serviceable, Queryable {
-    /**
-     * the config
-     */
-    @NonNull
-    @Getter
-    private final Config config;
+/**
+ * @param config the config
+ */
+public record Query(@NonNull Config config) implements Serviceable, Queryable {
     /**
      * the service
      */
@@ -30,10 +26,6 @@ public class Query implements Serviceable, Queryable {
 
     static {
         service = new ThreadLocal<>();
-    }
-
-    public Query(@NonNull Config config) {
-        this.config = config;
     }
 
     /**
@@ -53,14 +45,16 @@ public class Query implements Serviceable, Queryable {
         final CountDownLatch latch = new CountDownLatch(sids.size());
         sids.forEach(sid -> pool.submit(() -> {
             loadService(sid);
+            System.out.println(service.get());
             Node node = service.get().query(condition);
+            System.out.println("<<<<<<<<<<< >>>>>>>>>>");
+            System.out.println(node);
             if (node != null) {
                 query.add(node);
             }
             latch.countDown();
         }));
         latch.await();
-        System.out.println(query);
         if (!pool.isShutdown()) pool.shutdown();
         return query;
     }
@@ -68,15 +62,15 @@ public class Query implements Serviceable, Queryable {
     /**
      * load the service we are calling
      */
-    public void loadService(String sid) {
-        if (!isNull() || checkSid(sid)) return;
+    public synchronized void loadService(String sid) {
+        if (!isNull() && checkSid(sid)) return;
         service.set(createService(sid));
     }
 
     /**
      * @return true if the service ,false service is not null
      */
-    private boolean isNull() {
+    private synchronized boolean isNull() {
         return service.get() == null;
     }
 
@@ -85,6 +79,7 @@ public class Query implements Serviceable, Queryable {
      * @return if thread hold the same return true,else false
      */
     private boolean checkSid(String sid) {
+        if (service.get() == null) return false;
         AbsService s = (AbsService) service.get();
         return s.getSid().equals(sid);
     }

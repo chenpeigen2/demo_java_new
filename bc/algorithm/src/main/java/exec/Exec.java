@@ -32,6 +32,7 @@ public class Exec implements Reachable {
         query = new Query(config);
         pair = new Generations().optimize(config.getThreshold());
         var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.getM());
+        Arrays.stream(cut_ids).forEach(System.out::println);
         var queries = query.query(condition, Arrays.stream(cut_ids).toList());
         return analyze(queries);
     }

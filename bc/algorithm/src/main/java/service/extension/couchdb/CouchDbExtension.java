@@ -1,8 +1,8 @@
 package service.extension.couchdb;
 
 import com.google.gson.Gson;
-import config.Config;
 import entity.Node;
+import lombok.SneakyThrows;
 import org.apache.commons.io.FileUtils;
 import service.extension.couchdb.models.AllDocs;
 import service.extension.couchdb.models.Doc;
@@ -27,7 +27,7 @@ public class CouchDbExtension {
         dbUtils = new DbUtils();
     }
 
-    public CouchDbExtension( String host, int PORT) {
+    public CouchDbExtension(String host, int PORT) {
         dbUtils = new DbUtils();
         dbUtils.setHOST(host);
         dbUtils.setPORT(PORT);
@@ -133,6 +133,7 @@ public class CouchDbExtension {
         }
         return keys;
     }
+
 
     public Node query(String key) {
         Node node = null;

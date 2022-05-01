@@ -1,6 +1,5 @@
 package service;
 
-import config.Config;
 import entity.Node;
 import service.extension.couchdb.CouchDbExtension;
 import service.extension.couchdb.CouchDbServiceHolder;
@@ -15,6 +14,10 @@ public class CouchService extends AbsService {
         dbExtension = new CouchDbExtension(holder.host(getSid()), holder.port(sid));
     }
 
+    /**
+     * @param condition query-condition
+     * @return the query answer
+     */
     @Override
     public Node query(String condition) {
         return dbExtension.query(condition);
