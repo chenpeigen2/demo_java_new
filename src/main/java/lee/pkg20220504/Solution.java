@@ -25,7 +25,7 @@ public class Solution {
     }
 
     public int findTheWinner1(int n, int k) {
-        if (n <= 1) return n;
+        if (n <= 1) return 1;
         int ans = (findTheWinner1(n - 1, k) + k) % n;
         return ans == 0 ? n : ans;
     }
