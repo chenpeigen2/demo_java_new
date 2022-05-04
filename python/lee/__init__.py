@@ -54,7 +54,6 @@ class Solution(object):
         for i in range(10):
             self.dfs(10 * idx + i, limit)
 
-
     # public List<Integer> lexicalOrder(int n) {
     #     for (int i = 1; i <= 9; i++) dfs(i, n);
     #     return ans;
@@ -66,6 +65,7 @@ class Solution(object):
     #     for (int i = 0; i <= 9; i++)
     #         dfs(cur * 10 + i, limit);
     # }
+
 
 # https://leetcode-cn.com/problems/insert-delete-getrandom-o1/
 class RandomizedSet:
@@ -95,6 +95,15 @@ class RandomizedSet:
 
     def getRandom(self) -> int:
         return random.choice(self.nums)
+
+    def findTheWinner(self, n: int, k: int) -> int:
+        if n <= 1:
+            return n
+        ans = (self.findTheWinner(n - 1, k) + k) % n
+        if ans == 0:
+            return k
+        else:
+            return ans
 
 
 if __name__ == '__main__':
