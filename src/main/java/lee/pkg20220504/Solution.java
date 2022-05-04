@@ -24,6 +24,8 @@ public class Solution {
         return queue.peek();
     }
 
+    // 0 1 2 3 %4 = 0 1 2 3
+    // 1 2 3 4 %4 = 1 2 3 0
     public int findTheWinner1(int n, int k) {
         if (n <= 1) return 1;
         int ans = (findTheWinner1(n - 1, k) + k) % n;
