@@ -105,6 +105,18 @@ class RandomizedSet:
         else:
             return ans
 
+    def numSubarrayProductLessThanK(self, nums: List[int], k: int) -> int:
+        ret = 0
+        prod = 1
+        i = 0
+        for j, value in enumerate(nums):
+            prod *= value
+            while i <= j and prod >= k:
+                prod /= nums[i]
+                i += 1
+            ret += (j - i + 1)
+        return ret
+
 
 if __name__ == '__main__':
     soul = Solution()
