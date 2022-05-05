@@ -161,7 +161,7 @@ public class CouchDbExtension {
     public static void main(String[] args) {
         {
             CouchDbExtension couchDbExtension = new CouchDbExtension();
-            couchDbExtension.dbUtils.setPORT(5985);
+            couchDbExtension.dbUtils.setPORT(5988);
             couchDbExtension.createDb();
             couchDbExtension.addDocs();
         }
