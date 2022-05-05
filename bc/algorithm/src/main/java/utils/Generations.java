@@ -64,8 +64,6 @@ public class Generations {
      * @return the PBA
      */
     public double infPBA() {
-        System.out.println(getTop());
-        System.out.println(getBase());
         return (double) getTop() / (double) getBase();
     }
 

@@ -60,9 +60,7 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
         sids.forEach(sid -> pool.submit(() -> {
             loadService(sid);
             Node node = service.get().query(condition);
-            System.out.println(sid + "<<<<<<<<<<< >>>>>>>>>>");
             System.out.println(node);
-            System.out.println(sid + ">>>>>>>>>>> <<<<<<<<<<");
             if (node != null) {
                 query.add(node);
             }
