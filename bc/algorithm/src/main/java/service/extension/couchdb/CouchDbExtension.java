@@ -159,44 +159,12 @@ public class CouchDbExtension {
     /* -----------------------------------API End----------------------------------------*/
 
     public static void main(String[] args) {
-        CouchDbExtension couchDbExtension = new CouchDbExtension();
-//        couchDbExtension.createDb();
-//        couchDbExtension.addDocs();
-
-//        couchDbExtension.findSpecDoc("a");
-
-        var ans = couchDbExtension.ids();
-
-        for (String an : ans) {
-            System.out.println(an);
+        {
+            CouchDbExtension couchDbExtension = new CouchDbExtension();
+            couchDbExtension.dbUtils.setPORT(5985);
+            couchDbExtension.createDb();
+            couchDbExtension.addDocs();
         }
-
-
-        var node = couchDbExtension.query("a");
-
-        System.out.println(node.value());
-        System.out.println(node.key());
-
-//        try (var res = couchDbExtension.dbUtils.uuids(5)) {
-//            if (res.body() != null) {
-//                try {
-//                    System.out.println(res.body().string());
-//                } catch (IOException e) {
-//                    throw new RuntimeException(e);
-//                }
-//            }
-//
-//        }
-
-//        try (var res = couchDbExtension.dbUtils.allDocs("cars")) {
-//            if (res.body() != null) {
-//                try {
-//                    System.out.println(res.body().string());
-//                } catch (IOException e) {
-//                    throw new RuntimeException(e);
-//                }
-//            }
-//        }
 
     }
 }
