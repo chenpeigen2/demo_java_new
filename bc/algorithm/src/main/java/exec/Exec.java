@@ -75,34 +75,7 @@ public class Exec implements Reachable {
 
     @Override
     public List<String> sids() {
-        List<String> l = new ArrayList<>();
-        l.add("a");
-        l.add("b");
-        l.add("c");
-        l.add("d");
-        l.add("e");
-        l.add("f");
-        l.add("g");
-        l.add("h");
-        l.add("i");
-        l.add("j");
-        l.add("k");
-        l.add("l");
-        l.add("m");
-        l.add("n");
-        l.add("o");
-        l.add("p");
-        l.add("q");
-        l.add("r");
-        l.add("s");
-        l.add("t");
-        l.add("u");
-        l.add("v");
-        l.add("w");
-        l.add("x");
-        l.add("y");
-        l.add("z");
-        return l;
+        return JsonUtils.sids();
     }
 
     public static void main(String[] args) {
