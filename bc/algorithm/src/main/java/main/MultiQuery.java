@@ -23,7 +23,7 @@ public class MultiQuery {
     }
 
     public Response query(Config config, String condition) {
-        var app = new Exec(config);
-        return app.partition(condition);
+        var exec = new Exec(config);
+        return exec.partition(condition);
     }
 }
