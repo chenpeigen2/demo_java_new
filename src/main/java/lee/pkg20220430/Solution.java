@@ -21,6 +21,7 @@ public class Solution {
     }
 
     //    https://leetcode-cn.com/problems/shu-zu-zhong-de-ni-xu-dui-lcof/
+
     public int reversePairs(int[] nums) {
         int len = nums.length;
         if (len < 2) return 0;
