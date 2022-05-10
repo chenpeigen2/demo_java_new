@@ -117,7 +117,26 @@ class RandomizedSet:
             ret += (j - i + 1)
         return ret
 
+    # https://leetcode.cn/problems/di-string-match/
+    def diStringMatch(self, s: str) -> List[int]:
+        l, r = 0, len(s)
+        ans = []
+        for s1 in s:
+            if s1 == "I":
+                ans.append(l)
+                l += 1
+            else:
+                ans.append(r)
+                r -= 1
+        ans.append(l)
+        return ans
+
 
 if __name__ == '__main__':
     soul = Solution()
     soul.countNumbersWithUniqueDigits(7)
+
+    a = "abc"
+    help(a)
+    for s in a:
+        print(s)
