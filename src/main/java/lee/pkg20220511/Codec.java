@@ -8,15 +8,14 @@ public class Codec {
     // Encodes a tree to a single string.
     public String serialize(TreeNode root) {
         if (root == null) return "#";
-        return root.val +
-                "," + serialize(root.left) +
-                "," + serialize(root.right);
+        return new StringBuilder().append(root.val).append(",")
+                .append(serialize(root.left)).append(",").
+                append(serialize(root.right)).toString();
     }
 
     // Decodes your encoded data to tree.
     public TreeNode deserialize(String data) {
-        String[] arr = data.split(",");
-        return deserialize(new LinkedList<>(Arrays.asList(arr)));
+        return deserialize(new LinkedList<>(Arrays.asList(data.split(","))));
     }
 
     public TreeNode deserialize(List<String> list) {
@@ -24,10 +23,10 @@ public class Codec {
             list.remove(0);
             return null;
         }
-        TreeNode node = new TreeNode(Integer.parseInt(list.get(0)));
+        TreeNode n = new TreeNode(Integer.parseInt(list.get(0)));
         list.remove(0);
-        node.left = deserialize(list);
-        node.right = deserialize(list);
-        return node;
+        n.left = deserialize(list);
+        n.right = deserialize(list);
+        return n;
     }
 }
