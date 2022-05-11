@@ -3,6 +3,13 @@ from typing import List
 import random
 
 
+class TreeNode:
+    def __init__(self, x):
+        self.val = x
+        self.left = None
+        self.right = None
+
+
 class Solution(object):
     # https://leetcode-cn.com/problems/count-numbers-with-unique-digits/
     def countNumbersWithUniqueDigits(self, n):
@@ -130,6 +137,29 @@ class RandomizedSet:
                 r -= 1
         ans.append(l)
         return ans
+
+    def serialize(self, root: TreeNode) -> str:
+        """Encodes a tree to a single string.
+        """
+        if root is None:
+            return "#"
+        return str(root.val) + "," + self.serialize(root.left) + "," + self.serialize(root.right)
+
+    def deserialize(self, data: str) -> TreeNode:
+        """Decodes your encoded data to tree.
+        """
+        return self.deserialize1(data.split(","))
+
+    def deserialize1(self, li: List) -> TreeNode:
+        if li[0] is "#":
+            li.remove(li[0])
+            return None
+        n = TreeNode()
+        n.val = li[0]
+        li.remove(li[0])
+        n.left = self.deserialize1(li)
+        n.right = self.deserialize1(li)
+        return n
 
 
 if __name__ == '__main__':
