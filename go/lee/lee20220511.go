@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 )
@@ -48,6 +49,7 @@ func (this *Codec) deserialize(data string) *TreeNode {
 		if val < left || val > right {
 			return nil
 		}
+		// 利用条件二叉搜索树
 		vals = vals[1:]
 		node := &TreeNode{val, nil, nil}
 		node.Left = dfs(left, val)
@@ -55,4 +57,10 @@ func (this *Codec) deserialize(data string) *TreeNode {
 		return node
 	}
 	return dfs(-1, 10007)
+}
+
+func main() {
+	var ans []string
+	fmt.Println(len(ans))
+	fmt.Println(cap(ans))
 }
