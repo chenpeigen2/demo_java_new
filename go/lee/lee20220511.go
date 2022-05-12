@@ -59,8 +59,48 @@ func (this *Codec) deserialize(data string) *TreeNode {
 	return dfs(-1, 10007)
 }
 
+//https://leetcode.cn/problems/delete-columns-to-make-sorted/
+func minDeletionSize(strs []string) int {
+	n := len(strs)
+	m := len(strs[0])
+	ans := 0
+	for i := 0; i < m; i++ {
+		for j := 1; j < n; j++ {
+			if strs[j][i] < strs[j-1][i] {
+				ans += 1
+				break
+			}
+		}
+	}
+	return ans
+}
+
+type MyType struct {
+	field string
+}
+
 func main() {
 	var ans []string
 	fmt.Println(len(ans))
 	fmt.Println(cap(ans))
+
+	fmt.Println("========")
+	ret := []int8{1, 2, 3, 4}
+	for r := range ret {
+		fmt.Println(r)
+	}
+
+	var array [10]MyType
+
+	for i, _ := range array {
+		if i == 1 {
+			array[i].field = "catched"
+		} else {
+			array[i].field = "foo"
+		}
+	}
+
+	for _, e := range array {
+		fmt.Println(e.field)
+	}
 }
