@@ -1,5 +1,7 @@
 package lee.adds;
 
+import org.openjdk.nashorn.api.tree.Tree;
+
 import java.lang.annotation.Native;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -169,6 +171,33 @@ public class Solution {
         if (l == null) return r;
         if (r == null) return l;
         return root;
+    }
+
+    //    https://leetcode.cn/problems/shu-de-zi-jie-gou-lcof/
+    boolean res = false;
+
+    public boolean isSubStructure(TreeNode A, TreeNode B) {
+        if (A == B) return true;
+        if (A == null || B == null) return false;
+        dfs(A, B); // dfs 的时候 A B已经不是null
+        return res;
+    }
+
+    public void dfs(TreeNode a, TreeNode b) {
+        if (res) return;
+        if (a == null) return;
+        if (check(a, b)) res = true;
+        dfs(a.left, b);
+        dfs(a.right, b);
+    }
+
+    public boolean check(TreeNode a, TreeNode b) {
+        if (b == null) return true;
+        if (a == null) return false;
+        if (a.val != b.val) return false;
+        boolean b1 = check(a.left, b.left);
+        boolean b2 = check(a.right, b.right);
+        return b1 & b2;
     }
 
     public static void main(String[] args) {
