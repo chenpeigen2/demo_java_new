@@ -103,4 +103,8 @@ func main() {
 	for _, e := range array {
 		fmt.Println(e.field)
 	}
+
+	str := "abc"
+
+	fmt.Println(str[0])
 }
