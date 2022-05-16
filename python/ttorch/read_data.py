@@ -24,5 +24,7 @@ class MyData(Dataset):
 
 
 ants_dataset = MyData("../dataset/train", "ants")
-img1, label = ants_dataset[1]
+bees_dataset = MyData("../dataset/train", "bees")
+train_dataset = ants_dataset + bees_dataset
+img1, label = train_dataset[128]
 img1.show()
