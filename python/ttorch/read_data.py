@@ -6,10 +6,23 @@ import os
 
 
 class MyData(Dataset):
-    pass
+    def __init__(self, root_dir, label_dir):
+        self.root_dir = root_dir
+        self.label_dir = label_dir
+        self.path = os.path.join(root_dir, label_dir)
+        self.img_path = os.listdir(self.path)
+
+    def __getitem__(self, item):
+        img_name = self.img_path[item]
+        img_item_path = os.path.join(self.root_dir, self.label_dir, img_name)
+        img = Image.open(img_item_path)
+        label = self.label_dir
+        return img, label
+
+    def __len__(self):
+        return len(self.img_path)
 
 
-if __name__ == '__main__':
-    img = Image.open("../dataset/train/ants/5650366_e22b7e1065.jpg")
-    img.show()
-    print()
+ants_dataset = MyData("../dataset/train", "ants")
+img1, label = ants_dataset[1]
+img1.show()
