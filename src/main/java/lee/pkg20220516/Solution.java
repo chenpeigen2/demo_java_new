@@ -43,6 +43,13 @@ public class Solution {
     boolean flag = false;
 
 
+    /**
+     * bad attemp , use return-value error
+     *
+     * @param root
+     * @param p
+     * @return
+     */
     public TreeNode inorderSuccessor2(TreeNode root, TreeNode p) {
         if (root == null) return null;
         TreeNode left = inorderSuccessor2(root.left, p);
@@ -53,8 +60,11 @@ public class Solution {
 
         if (root.val == p.val) {
             flag = true;
+            return inorderSuccessor2(root.right, p);
+        } else {
+            inorderSuccessor2(root.right, p);
         }
-        return inorderSuccessor2(root.right, p);
+        return null;
     }
 
     public static void main(String[] args) {
