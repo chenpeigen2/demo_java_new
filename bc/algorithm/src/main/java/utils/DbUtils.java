@@ -188,7 +188,7 @@ public class DbUtils {
         var url = getBaseUrlBuilder()
                 .addPathSegment(db_name)
                 .build();
-        var r = new Request.Builder().url(db_name).headers(header)
+        var r = new Request.Builder().url(url).headers(header)
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
