@@ -6,22 +6,22 @@ import java.util.List;
 
 @Data
 public class AllDocs {
-    private int total_rows;
-    private int offset;
-    private List<Container> rows;
+    public int total_rows;
+    public int offset;
+    public List<Container> rows;
 
 
     @Data
     public static
     class Container {
-        String id;
-        String key;
-        REV value;
+        public String id;
+        public String key;
+        public REV value;
 
         @Data
         static
         class REV {
-            String rev;
+            public String rev;
         }
     }
 }
