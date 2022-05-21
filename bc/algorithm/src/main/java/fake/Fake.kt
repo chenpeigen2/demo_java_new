@@ -87,5 +87,5 @@ object Fake {
 
 fun main() {
     val faken = Fake.basicFake(26, 0.8f, false)
-    println(faken)
+    println(faken[0])
 }
