@@ -41,12 +41,13 @@ object Fake {
         d.data.country = "China"
         d.data.countryid = 0
 
+        // fake for common
         for (i in trusted downTo 1) {
             l.add(fakeData(d))
         }
         println(l.size)
 
-
+        // fake for faken
         if (conspired) {
             d = Doc()
             d._id = uuid
