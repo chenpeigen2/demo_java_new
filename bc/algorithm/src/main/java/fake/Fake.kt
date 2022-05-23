@@ -7,9 +7,9 @@ object Fake {
 
     @JvmStatic
     fun fakeData(doc: Doc): String {
+//        "_id": "${doc._id}",
         return """
     {
-      "_id": "${doc._id}",
       "code": 0,
       "message": "success",
       "data": {
@@ -41,9 +41,10 @@ object Fake {
         d.data.country = "China"
         d.data.countryid = 0
 
-        for (i in trusted downTo 0) {
+        for (i in trusted downTo 1) {
             l.add(fakeData(d))
         }
+        println(l.size)
 
 
         if (conspired) {
@@ -56,12 +57,12 @@ object Fake {
             d.data.logo = ""
             d.data.country = "China"
             d.data.countryid = 0
-            for (i in fake downTo 0) {
+            for (i in fake downTo 1) {
                 l.add(fakeData(d))
             }
         } else {
 
-            for (i in fake downTo 0) {
+            for (i in fake downTo 1) {
 
                 val r = Random()
                 var v = r.nextInt(fake + 10)
