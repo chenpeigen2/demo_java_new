@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * every couch db instance should have its own dbutils ,
  *  just for design ,do not change .
- *  if you are tring to change to static ,make sure Thread-safe, use ThreadLocal instead [not recommend !!!]
+ *  if you are trying to change to static ,make sure Thread-safe, use ThreadLocal instead [not recommend !!!]
  */
 public class DbUtils {
 
