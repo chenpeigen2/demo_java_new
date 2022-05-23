@@ -29,7 +29,7 @@ public class JsonUtils {
     @SneakyThrows
     public static List<Host> readProps() {
         if (hosts == null) {
-            hosts = gson.fromJson(new FileReader(Objects.requireNonNull(JsonUtils.class.getClassLoader().getResource("sids.json")).getFile()), new TypeToken<List<Host>>() {
+            hosts = gson.fromJson(new FileReader("/Volumes/T7/demo_java/bc/algorithm/src/main/resources/sids.json"), new TypeToken<List<Host>>() {
             }.getType());
         }
         return hosts;
