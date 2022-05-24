@@ -305,9 +305,7 @@ public class DbUtils {
     public Response createIndex(String db_name, String info) {
         if (!authed) auth();
         var header = Headers.of(m);
-        var body = RequestBody.create("""
-                {"index": {"fields": ["servings"]}, "name": "servings-index", "type": "json"}
-                """, MediaType.get("application/json"));
+        var body = RequestBody.create(info, MediaType.get("application/json"));
         var url = getBaseUrlBuilder()
                 .addPathSegment(db_name)
                 .addPathSegment("_index")

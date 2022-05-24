@@ -49,6 +49,7 @@ public class FakeDbUtils {
         });
     }
 
+    @SneakyThrows
     public void generateFakeData() {
         var l = JsonUtils.readProps();
         var ret = Fake.basicFake(l.size(), 0.8f, false);
@@ -58,12 +59,50 @@ public class FakeDbUtils {
         for (int i = 0; i < ret.size(); i++) {
             createFakeDb(l.get(i));
             addFakeData(ret.get(i));
+            System.out.println("====");
+            createIndex();
+            System.out.println("====");
+
+            var res = dbUtils.filterDocs("fake", """
+                    {
+                        "selector": {
+                            "code": {"$gt": -1}
+                        },
+                        "execution_stats": true
+                    }
+                    """);
+
+            System.out.println("+++++");
+            System.out.println(res.body().string());
+            System.out.println("++++++");
+            res.close();
+
         }
+    }
+
+    /**
+     * create index for country-idx for search the country-id
+     */
+    @SneakyThrows
+    public void createIndex(){
+        String info = """
+                {
+                    "index": {
+                        "fields": ["code"]
+                    },
+                    "name" : "code-index",
+                    "type" : "json"
+                }
+                """;
+        var res = dbUtils.createIndex("fake",info);
+        System.out.println(res.body().string());
+        res.close();
     }
 
     public static void main(String[] args) throws IOException {
         var app = new FakeDbUtils();
         app.generateFakeData();
+//        app.createIndex();
 //        app.deleteFakeDb();
     }
 }
