@@ -62,11 +62,13 @@ public class FakeDbUtils {
             System.out.println("====");
             createIndex();
             System.out.println("====");
+            fakeComplexQuery();
+            System.out.println("=======");
 
             var res = dbUtils.filterDocs("fake", """
                     {
                         "selector": {
-                            "code": {"$gt": -1}
+                            "code": {"$gt": 2}
                         },
                         "execution_stats": true
                     }
@@ -80,21 +82,36 @@ public class FakeDbUtils {
         }
     }
 
+    @SneakyThrows
+    public void fakeComplexQuery() {
+        var query = """
+                {
+                "selector": {
+                        "data.countryid": {"$gt": -1}
+                    },
+                    "execution_stats": true
+                }
+                """;
+        var res = dbUtils.filterDocs("fake", query);
+        System.out.println(res.body().string());
+        res.close();
+    }
+
     /**
      * create index for country-idx for search the country-id
      */
     @SneakyThrows
-    public void createIndex(){
+    public void createIndex() {
         String info = """
                 {
                     "index": {
-                        "fields": ["code"]
+                        "fields": ["data.countryid"]
                     },
-                    "name" : "code-index",
+                    "name" : "data.countryid-index",
                     "type" : "json"
                 }
                 """;
-        var res = dbUtils.createIndex("fake",info);
+        var res = dbUtils.createIndex("fake", info);
         System.out.println(res.body().string());
         res.close();
     }
