@@ -48,7 +48,7 @@ public final class JsonUtils {
         var hosts = readProps();
         List<String> ans = new ArrayList<>();
         for (var h : hosts) {
-            ans.add(h.getSid());
+            ans.add(h.sid());
         }
         return ans;
     }
@@ -59,8 +59,8 @@ public final class JsonUtils {
     public static String getHost(String sid) {
         var hosts = readProps();
         for (var h : hosts) {
-            if (sid.equals(h.getSid())) {
-                return h.getHost();
+            if (sid.equals(h.sid())) {
+                return h.host();
             }
         }
         return DEFAULT_HOST;
@@ -69,8 +69,8 @@ public final class JsonUtils {
     public static int getPort(String sid) {
         var hosts = readProps();
         for (var h : hosts) {
-            if (sid.equals(h.getSid())) {
-                return h.getPort();
+            if (sid.equals(h.sid())) {
+                return h.port();
             }
         }
         return DEFAULT_PORT;

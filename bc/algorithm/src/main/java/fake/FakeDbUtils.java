@@ -16,8 +16,8 @@ public class FakeDbUtils {
      */
     public void createFakeDb(Host host) {
         dbUtils = new DbUtils();
-        dbUtils.setHOST(host.getHost());
-        dbUtils.setPORT(host.getPort());
+        dbUtils.setHOST(host.host());
+        dbUtils.setPORT(host.port());
         System.out.println(host);
         var res = dbUtils.createDb("fake");
         res.close();
@@ -37,8 +37,8 @@ public class FakeDbUtils {
         var l = JsonUtils.readProps();
         l.forEach(host -> {
             dbUtils = new DbUtils();
-            dbUtils.setHOST(host.getHost());
-            dbUtils.setPORT(host.getPort());
+            dbUtils.setHOST(host.host());
+            dbUtils.setPORT(host.port());
             var res = dbUtils.deleteDb("fake");
             try {
                 System.out.println(res.body().string());
