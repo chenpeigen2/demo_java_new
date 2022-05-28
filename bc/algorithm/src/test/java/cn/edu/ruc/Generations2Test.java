@@ -2,6 +2,7 @@ package cn.edu.ruc;
 
 import org.junit.jupiter.api.Test;
 import utils.Generations2;
+import utils.JsonUtils;
 
 public class Generations2Test {
 
@@ -15,5 +16,7 @@ public class Generations2Test {
     public void testForBuildOptimize() {
         var ans = Generations2.optimize(0.95f, 26, 20);
         System.out.println(ans);
+        var an = JsonUtils.getGson().toJson(ans);
+        System.out.println(an);
     }
 }

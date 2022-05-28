@@ -18,7 +18,7 @@ import java.util.Objects;
  */
 public class CouchDbExtension {
 
-    private static final Gson gson = JsonUtils.gson;
+    private static final Gson gson = JsonUtils.getGson();
 
     private final DbUtils dbUtils;
 

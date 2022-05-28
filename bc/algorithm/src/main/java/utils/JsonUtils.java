@@ -1,7 +1,9 @@
 package utils;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+import lombok.Getter;
 import lombok.SneakyThrows;
 import config.model.Host;
 
@@ -17,13 +19,18 @@ public final class JsonUtils {
 
     }
 
-    public final static Gson gson;
-    public final static Type mType;
+    @Getter
+    private final static Gson gson;
 
-    public static volatile List<Host> hosts;
+    @Getter
+    private final static Type mType;
+
+    private static volatile List<Host> hosts;
 
     static {
-        gson = new Gson();
+        gson = new GsonBuilder()
+                .setPrettyPrinting()
+                .create();
         mType = new TypeToken<Map<String, String>>() {
         }.getType();
     }
