@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-public class QuickQueue {
+public final class QuickQueue {
     private static class Node {
         int cnt;
         Set<String> set = new HashSet<>();

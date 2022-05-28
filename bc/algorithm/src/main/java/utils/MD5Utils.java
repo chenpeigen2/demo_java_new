@@ -2,7 +2,11 @@ package utils;
 
 import org.apache.commons.codec.digest.DigestUtils;
 
-public class MD5Utils {
+public final class MD5Utils {
+
+    private MD5Utils() {
+
+    }
 
     // 不带秘钥加密
     public static String md5(String text) {

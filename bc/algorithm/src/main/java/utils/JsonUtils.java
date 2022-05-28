@@ -11,7 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class JsonUtils {
+public final class JsonUtils {
+
+    private JsonUtils() {
+
+    }
 
     public final static Gson gson;
     public final static Type mType;
