@@ -1,4 +1,4 @@
-package utils.models;
+package config.model;
 
 import lombok.Data;
 

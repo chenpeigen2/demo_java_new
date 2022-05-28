@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import query.Query;
 import utils.*;
-import utils.models.Pair;
+import config.model.Pair;
 
 import java.util.*;
 

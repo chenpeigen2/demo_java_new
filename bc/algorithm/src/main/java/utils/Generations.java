@@ -1,7 +1,7 @@
 package utils;
 
 import lombok.Data;
-import utils.models.Pair;
+import config.model.Pair;
 
 @Data
 public class Generations {

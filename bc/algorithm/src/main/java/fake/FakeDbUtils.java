@@ -3,7 +3,7 @@ package fake;
 import lombok.SneakyThrows;
 import utils.DbUtils;
 import utils.JsonUtils;
-import utils.models.Host;
+import config.model.Host;
 
 import java.io.IOException;
 
