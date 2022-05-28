@@ -31,7 +31,7 @@ public class Exec implements Reachable {
     public Response partition(String condition) {
         query = new Query(config);
 //        pair = new Generations().optimize(config.getThreshold());
-        pair = Generations2.optimize(config.threshold(), 26, 20);
+        pair = Generations2.optimize(config.getThreshold(), 26, 20);
         var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.m());
         var queries = query.query(condition, Arrays.stream(cut_ids).toList());
         return analyze(queries);

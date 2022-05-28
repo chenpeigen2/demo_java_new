@@ -1,6 +1,5 @@
 package service;
 
-import config.Config;
 import lombok.Getter;
 import lombok.Setter;
 

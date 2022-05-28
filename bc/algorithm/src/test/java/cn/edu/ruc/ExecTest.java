@@ -15,7 +15,7 @@ public class ExecTest {
         var ans = app.sids().toArray(String[]::new);
         System.out.println();
 //        var p = new Generations().optimize(co.threshold());
-        var p = Generations2.optimize(co.threshold(), 26, 20);
+        var p = Generations2.optimize(co.getThreshold(), 26, 20);
         System.out.println(p);
         String[] cut_ids = ShuffleUtils.randomChoose(ans, p.m());
         for (String an : cut_ids) {
