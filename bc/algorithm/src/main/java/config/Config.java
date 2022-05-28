@@ -1,35 +1,13 @@
 package config;
 
-import lombok.Data;
-
 /**
  * the system configs
+ * <p>
+ * /**
+ * * @param threshold     value 0 < x <= 1
+ * * @param time_interval time interval
  */
-@Data
-public class Config {
 
-    /**
-     * the value threshold that value 0 < x <= 1
-     */
-    private float threshold;
+public record Config(float threshold, int time_interval) {
 
-    /**
-     * a time interval
-     */
-    private long time_interval;
-
-    public void config() {
-        int default_threshold = -1;
-        int default_time_interval = -1;
-        config(default_threshold, default_time_interval);
-    }
-
-    /**
-     * @param threshold     value 0 < x <= 1
-     * @param time_interval time interval
-     */
-    public void config(int threshold, int time_interval) {
-        this.threshold = threshold;
-        this.time_interval = time_interval;
-    }
 }

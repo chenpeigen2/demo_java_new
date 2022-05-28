@@ -3,17 +3,7 @@ package main;
 import config.Config;
 
 public class App {
-    private final static Config config;
-
-    static {
-        config = new Config();
-        initConfig();
-    }
-
-    private static void initConfig() {
-        config.setThreshold(0.8f);
-        config.setTime_interval(1000);
-    }
+    private final static Config config = new Config(0.8f, 1000);
 
     public static void main(String[] args) {
         MultiQuery multiRetry = new MultiQuery();
