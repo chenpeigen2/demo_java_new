@@ -16,6 +16,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
+ * query layer call the service
+ *
  * @param config the config
  */
 public record Query(@NonNull Config config) implements Serviceable, Queryable {
@@ -45,6 +47,13 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
         return query;
     }
 
+    /**
+     * query sync with single-thread
+     *
+     * @param query     execute result data holder
+     * @param condition query condition
+     * @param sids      the service-ids
+     */
     private void executeSync(List<Node> query, String condition, List<String> sids) {
         for (String sid : sids) {
             Node n = createService(sid).query(condition);
@@ -53,6 +62,13 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
         }
     }
 
+    /**
+     * query async with multi-thread
+     *
+     * @param query     execute result data holder
+     * @param condition query condition
+     * @param sids      the service-ids
+     */
     @SneakyThrows
     private void executeAsync(List<Node> query, String condition, List<String> sids) {
         ExecutorService pool = Executors.newFixedThreadPool(DEFAULT_LEN);
@@ -96,6 +112,12 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
         return s.getSid().equals(sid);
     }
 
+    /**
+     * create the given service according to the service id
+     *
+     * @param sid service id
+     * @return the service
+     */
     @Override
     public Service createService(String sid) {
         return ServiceHelper.createService(sid, ServiceType.TYPE_COUCHDB);
