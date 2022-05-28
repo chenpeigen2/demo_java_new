@@ -32,7 +32,7 @@ public class Exec implements Reachable {
         query = new Query(config);
 //        pair = new Generations().optimize(config.getThreshold());
         pair = Generations2.optimize(config.getThreshold(), 26, 20);
-        var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.getM());
+        var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.m());
         var queries = query.query(condition, Arrays.stream(cut_ids).toList());
         return analyze(queries);
     }
@@ -62,7 +62,7 @@ public class Exec implements Reachable {
             return Response.ErrorCode();
         }
 
-        if (percent < pair.getΛ()) {
+        if (percent < pair.λ()) {
             return Response.WeakErrorCode();
         }
 

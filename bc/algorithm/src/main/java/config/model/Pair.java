@@ -1,13 +1,9 @@
 package config.model;
 
-import lombok.Data;
-
 /**
- * holder the
+ * * private int m; // 本次查询查询节点数量
+ * * private float λ; // 本次查询partition percentage >= thresh-hold (fixed value)
+ * * private double θ; // 可信度
  */
-@Data
-public class Pair {
-    private int m;
-    private float λ;
-    private double θ;
+public record Pair(int m, float λ, double θ) {
 }

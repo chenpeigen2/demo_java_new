@@ -17,7 +17,7 @@ public class ExecTest {
         System.out.println();
         var p = new Generations().optimize(co.getThreshold());
         System.out.println(p);
-        String[] cut_ids = ShuffleUtils.randomChoose(ans, p.getM());
+        String[] cut_ids = ShuffleUtils.randomChoose(ans, p.m());
         for (String an : cut_ids) {
             System.out.println(an);
         }

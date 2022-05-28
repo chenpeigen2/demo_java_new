@@ -96,7 +96,7 @@ public final class Generations {
 
     public Pair optimize(float threshHolder) {
         double holder = Double.MAX_VALUE;
-        Pair p = new Pair();
+        Pair p = null;
         for (int m = 1; m <= M; m++) {
             for (float λ = 1f; λ > 0.5f; λ -= 0.05) {
                 try {
@@ -105,9 +105,7 @@ public final class Generations {
                     if (top >= threshHolder * base) {
                         double v = min(m, λ);
                         if (v <= holder) {
-                            p.setΛ(λ);
-                            p.setM(m);
-                            p.setΘ((double) top / (double) base);
+                            p = new Pair(m, λ, (double) top / (double) base);
                         }
                     }
                 } catch (IllegalArgumentException ignored) {

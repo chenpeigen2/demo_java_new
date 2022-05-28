@@ -2,8 +2,13 @@ package utils;
 
 import config.model.Pair;
 
+/**
+ * private static final int M; // 区块链节点数量
+ * private static final int H; // 区块链中诚实节点数据 >= 2/3 * M
+ * private int m; // 本次查询查询节点数量
+ * private float λ; // 本次查询partition percentage >= thresh-hold (fixed value)
+ */
 public final class Generations2 {
-
     /**
      * @return the PBA
      */
@@ -16,7 +21,7 @@ public final class Generations2 {
      */
     public static Pair optimize(float threshHolder, int M, int H) {
         double holder = Double.MAX_VALUE;
-        Pair p = new Pair();
+        Pair p = null;
         for (int m = 1; m <= M; m++) {
             for (float λ = 1f; λ > 0.5f; λ -= 0.05) {
                 try {
@@ -25,9 +30,7 @@ public final class Generations2 {
                     if (top >= threshHolder * base) {
                         double v = min(m, λ, M, H);
                         if (v <= holder) {
-                            p.setΛ(λ);
-                            p.setM(m);
-                            p.setΘ((double) top / (double) base);
+                            p = new Pair(m, λ, (double) top / (double) base);
                         }
                     }
                 } catch (IllegalArgumentException ignored) {
