@@ -53,12 +53,4 @@ public class Response extends ConcurrentHashMap<String, Object> {
         response.put("data", data);
         return response;
     }
-
-    public static void main(String[] args) {
-        Map<String, String> m = new HashMap<>();
-        m.put("a", "b");
-        m.put("b", "c");
-        var str = SuccessCode(m);
-        System.out.println(new Gson().toJson(str));
-    }
 }

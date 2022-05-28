@@ -14,6 +14,8 @@ public class CouchService extends AbsService {
     }
 
     /**
+     * for simple query only
+     *
      * @param condition query-condition
      * @return the query answer
      */
@@ -24,6 +26,6 @@ public class CouchService extends AbsService {
 
     @Override
     public Node query(String condition, String db_name) {
-        return null;
+        return dbExtension.query(condition, db_name);
     }
 }

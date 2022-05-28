@@ -149,8 +149,25 @@ public class CouchDbExtension {
                     throw new RuntimeException(e);
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        }
+        return node;
+    }
+
+    public Node query(String condition, String db_name) {
+        Node node = null;
+        try (var res = dbUtils.filterDocs(db_name, condition)) {
+            if (res.body() != null) {
+                System.out.println(res);
+                try {
+                    var body = res.body().string();
+                    Doc doc = gson.fromJson(body, Doc.class);
+                    Doc.Data data = doc.getData();
+                    node = new Node(condition, data.toString());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    throw new RuntimeException(e);
+                }
+            }
         }
         return node;
     }
@@ -158,14 +175,4 @@ public class CouchDbExtension {
 
     /* -----------------------------------API End----------------------------------------*/
 
-    public static void main(String[] args) {
-        {
-            CouchDbExtension couchDbExtension = new CouchDbExtension();
-            couchDbExtension.dbUtils.setHOST("101.201.81.221");
-            couchDbExtension.dbUtils.setPORT(5988);
-            couchDbExtension.createDb();
-            couchDbExtension.addDocs();
-        }
-
-    }
 }

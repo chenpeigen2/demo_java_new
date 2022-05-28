@@ -64,9 +64,4 @@ public class JsonUtils {
         }
         return DEFAULT_PORT;
     }
-
-    public static void main(String[] args) {
-        var l = readProps();
-        System.out.println(l);
-    }
 }

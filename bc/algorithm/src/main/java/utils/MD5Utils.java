@@ -3,6 +3,7 @@ package utils;
 import org.apache.commons.codec.digest.DigestUtils;
 
 public class MD5Utils {
+
     // 不带秘钥加密
     public static String md5(String text) {
         // 加密后的字符串
@@ -13,10 +14,6 @@ public class MD5Utils {
 
     /**
      * MD5验证方法
-     *
-     * @param text明文
-     * @param key密钥
-     * @param md5密文
      */
     // 根据传入的密钥进行验证
     public static boolean verify(String text, String md5) {
@@ -26,14 +23,5 @@ public class MD5Utils {
             return true;
         }
         return false;
-    }
-
-    // 测试
-    public static void main(String[] args) {
-        // String str =
-        // "181115.041650.10.88.168.148.2665.2419425653_1";181115.040908.10.88.181.118.3013.1655327821_1
-        String str = "181115.040908.10.88.181.118.3013.1655327821_1";
-        System.out.println("加密的字符串：" + str + "\t长度：" + str.length());
-        MD5Utils.md5(str);
     }
 }

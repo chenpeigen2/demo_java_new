@@ -12,10 +12,10 @@ import java.util.Map;
 
 /**
  * every couch db instance should have its own dbutils ,
- *  just for design ,do not change .
- *  if you are trying to change to static ,make sure Thread-safe, use ThreadLocal instead [not recommend !!!]
+ * just for design ,do not change .
+ * if you are trying to change to static ,make sure Thread-safe, use ThreadLocal instead [not recommend !!!]
  */
-public class DbUtils {
+public final class DbUtils {
 
     public DbUtils() {
 
@@ -314,17 +314,5 @@ public class DbUtils {
                 .method("POST", body)
                 .build();
         return client.newCall(r).execute();
-    }
-
-    public static void main(String[] args) {
-//        var app = new DbUtils();
-//        var res = app.allDocs("helloworld");
-//        try {
-//            if (res.body() != null) {
-//                System.out.println(res.body().string());
-//            }
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
     }
 }
