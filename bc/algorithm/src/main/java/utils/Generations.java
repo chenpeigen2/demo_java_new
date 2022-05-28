@@ -116,14 +116,4 @@ public class Generations {
         }
         return p;
     }
-
-    /******************** end of through thresh hold to get best m or λ **********************/
-    public static void main(String[] args) {
-        var app = new Generations(8, 0.767f);
-
-        var ans = app.optimize(0.85f);
-        System.out.println(ans);
-//        var ans = app.infPBA();
-//        System.out.println(ans); // 可信度
-    }
 }
