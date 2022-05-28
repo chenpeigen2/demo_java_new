@@ -30,7 +30,8 @@ public class Exec implements Reachable {
      */
     public Response partition(String condition) {
         query = new Query(config);
-        pair = new Generations().optimize(config.getThreshold());
+//        pair = new Generations().optimize(config.getThreshold());
+        pair = Generations2.optimize(config.getThreshold(), 26, 20);
         var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.getM());
         var queries = query.query(condition, Arrays.stream(cut_ids).toList());
         return analyze(queries);
@@ -66,10 +67,10 @@ public class Exec implements Reachable {
         }
 
         System.out.println(pair);
-        var gen = new Generations(len, percent);
+//        var gen = new Generations(len, percent);
         Map<String, String> m = new HashMap<>();
         m.put(en, DATA); //  but why
-        m.put("θ", String.valueOf(gen.infPBA()));
+        m.put("θ", String.valueOf(Generations2.infPBA(len, percent, 26, 20)));
         return Response.SuccessCode(m);
     }
 

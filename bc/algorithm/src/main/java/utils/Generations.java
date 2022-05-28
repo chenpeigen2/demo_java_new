@@ -4,6 +4,7 @@ import lombok.Data;
 import config.model.Pair;
 
 @Data
+@Deprecated
 public final class Generations {
     private static final int M; // 区块链节点数量
     private static final int H; // 区块链中诚实节点数据 >= 2/3 * M
