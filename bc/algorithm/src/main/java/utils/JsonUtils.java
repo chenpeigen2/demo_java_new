@@ -16,7 +16,7 @@ public class JsonUtils {
     public final static Gson gson;
     public final static Type mType;
 
-    public static List<Host> hosts;
+    public static volatile List<Host> hosts;
 
     static {
         gson = new Gson();
@@ -25,7 +25,7 @@ public class JsonUtils {
     }
 
     @SneakyThrows
-    public static List<Host> readProps() {
+    public synchronized static List<Host> readProps() {
         if (hosts == null) {
             hosts = gson.fromJson(new FileReader("/home/mi/demo_java/bc/algorithm/src/main/resources/sids.json"), new TypeToken<List<Host>>() {
             }.getType());
@@ -42,13 +42,12 @@ public class JsonUtils {
         return ans;
     }
 
-    private static String DEFAULT_HOST = "127.0.0.1";
-    private static int DEFAULT_PORT = 5984;
+    private static final String DEFAULT_HOST = "127.0.0.1";
+    private static final int DEFAULT_PORT = 5984;
 
     public static String getHost(String sid) {
         var hosts = readProps();
-        for (var h : hosts
-        ) {
+        for (var h : hosts) {
             if (sid.equals(h.getSid())) {
                 return h.getHost();
             }
@@ -58,8 +57,7 @@ public class JsonUtils {
 
     public static int getPort(String sid) {
         var hosts = readProps();
-        for (var h : hosts
-        ) {
+        for (var h : hosts) {
             if (sid.equals(h.getSid())) {
                 return h.getPort();
             }

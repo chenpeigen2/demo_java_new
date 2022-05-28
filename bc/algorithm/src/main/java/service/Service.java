@@ -10,10 +10,21 @@ import java.util.Properties;
 public interface Service {
 
     /**
+     * for mysql
+     *
      * @param condition query-condition
      * @return the node-value
      */
     Node query(String condition);
+
+    /**
+     * for couchdb
+     *
+     * @param condition query-condition
+     * @param db_name   database name
+     * @return the node-value
+     */
+    Node query(String condition, String db_name);
 
     /**
      * add some tricks

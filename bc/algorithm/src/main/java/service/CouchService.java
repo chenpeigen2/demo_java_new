@@ -10,8 +10,7 @@ public class CouchService extends AbsService {
 
     public CouchService(String sid) {
         super(sid);
-        CouchDbServiceHolder holder = new CouchDbServiceHolder();
-        dbExtension = new CouchDbExtension(holder.host(getSid()), holder.port(sid));
+        dbExtension = new CouchDbExtension(CouchDbServiceHolder.host(getSid()), CouchDbServiceHolder.port(sid));
     }
 
     /**
@@ -21,5 +20,10 @@ public class CouchService extends AbsService {
     @Override
     public Node query(String condition) {
         return dbExtension.query(condition);
+    }
+
+    @Override
+    public Node query(String condition, String db_name) {
+        return null;
     }
 }
