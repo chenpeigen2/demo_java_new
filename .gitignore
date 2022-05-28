@@ -3,3 +3,6 @@
 /target/
 /asm/core/target/
 /bc/algorithm/target/
+*.imi
+*.iml
+*.xml
