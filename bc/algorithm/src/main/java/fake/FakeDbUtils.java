@@ -1,11 +1,12 @@
 package fake;
 
+import config.model.Host;
 import lombok.SneakyThrows;
 import utils.DbUtils;
 import utils.JsonUtils;
-import config.model.Host;
 
 import java.io.IOException;
+import java.util.List;
 
 public class FakeDbUtils {
 
@@ -16,8 +17,8 @@ public class FakeDbUtils {
      */
     public void createFakeDb(Host host) {
         dbUtils = new DbUtils();
-        dbUtils.setHOST(host.host());
-        dbUtils.setPORT(host.port());
+        dbUtils.setHOST(host.getHost());
+        dbUtils.setPORT(host.getPort());
         System.out.println(host);
         var res = dbUtils.createDb("fake");
         res.close();
@@ -34,11 +35,12 @@ public class FakeDbUtils {
      * delete the fake database named fake
      */
     public void deleteFakeDb() {
-        var l = JsonUtils.readProps();
+//        Host
+        List<Host> l = JsonUtils.readProps();
         l.forEach(host -> {
             dbUtils = new DbUtils();
-            dbUtils.setHOST(host.host());
-            dbUtils.setPORT(host.port());
+            dbUtils.setHOST(host.getHost());
+            dbUtils.setPORT(host.getPort());
             var res = dbUtils.deleteDb("fake");
             try {
                 System.out.println(res.body().string());

@@ -3,9 +3,9 @@ package utils;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+import config.model.Host;
 import lombok.Getter;
 import lombok.SneakyThrows;
-import config.model.Host;
 
 import java.io.FileReader;
 import java.lang.reflect.Type;
@@ -48,7 +48,7 @@ public final class JsonUtils {
         var hosts = readProps();
         List<String> ans = new ArrayList<>();
         for (var h : hosts) {
-            ans.add(h.sid());
+            ans.add(h.getSid());
         }
         return ans;
     }
@@ -59,8 +59,8 @@ public final class JsonUtils {
     public static String getHost(String sid) {
         var hosts = readProps();
         for (var h : hosts) {
-            if (sid.equals(h.sid())) {
-                return h.host();
+            if (sid.equals(h.getSid())) {
+                return h.getHost();
             }
         }
         return DEFAULT_HOST;
@@ -69,8 +69,8 @@ public final class JsonUtils {
     public static int getPort(String sid) {
         var hosts = readProps();
         for (var h : hosts) {
-            if (sid.equals(h.sid())) {
-                return h.port();
+            if (sid.equals(h.getSid())) {
+                return h.getPort();
             }
         }
         return DEFAULT_PORT;
