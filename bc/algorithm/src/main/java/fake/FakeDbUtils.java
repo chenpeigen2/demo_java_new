@@ -6,50 +6,68 @@ import utils.DbUtils;
 import utils.JsonUtils;
 
 import java.io.IOException;
-import java.util.List;
+import java.util.HashMap;
+import java.util.logging.Logger;
+
+import static utils.DbUtils.checkDbUtils;
 
 public class FakeDbUtils {
+
+
+    private static final Logger logger = Logger.getLogger("FakeDbUtils");
 
     private DbUtils dbUtils;
 
     /**
-     * create the fake database called fake
+     * create database named fake
      */
     public void createFakeDb(Host host) {
-        dbUtils = new DbUtils();
+        dbUtils = checkDbUtils(host);
         dbUtils.setHOST(host.getHost());
         dbUtils.setPORT(host.getPort());
-        System.out.println(host);
         var res = dbUtils.createDb("fake");
+        try {
+            assert res.body() != null;
+            logger.info("host at : " + host);
+            logger.info(res.body().string());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        res.close();
+    }
+
+    public void createFakeDb() {
+        JsonUtils.readProps().forEach(this::createFakeDb);
+    }
+
+    public void deleteFakeDb() {
+        JsonUtils.readProps().forEach(this::deleteFakeDb);
+    }
+
+    /**
+     * delete the fake database named fake
+     */
+    public void deleteFakeDb(Host host) {
+        dbUtils = checkDbUtils(host);
+        var res = dbUtils.deleteDb("fake");
+        try {
+            assert res.body() != null;
+            logger.info("host at : " + host);
+            logger.info(res.body().string());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         res.close();
     }
 
     @SneakyThrows
     public void addFakeData(String data) {
         var res = dbUtils.addDoc("fake", data);
+        assert res.body() != null;
         System.out.println(res.body().string());
         res.close();
     }
 
-    /**
-     * delete the fake database named fake
-     */
-    public void deleteFakeDb() {
-//        Host
-        List<Host> l = JsonUtils.readProps();
-        l.forEach(host -> {
-            dbUtils = new DbUtils();
-            dbUtils.setHOST(host.getHost());
-            dbUtils.setPORT(host.getPort());
-            var res = dbUtils.deleteDb("fake");
-            try {
-                System.out.println(res.body().string());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            res.close();
-        });
-    }
 
     @SneakyThrows
     public void generateFakeData() {
@@ -119,8 +137,24 @@ public class FakeDbUtils {
     }
 
     public static void main(String[] args) throws IOException {
-        var app = new FakeDbUtils();
-        app.generateFakeData();
+//        var app = new FakeDbUtils();
+//
+//        app.createFakeDb();
+
+        HashMap<String, Integer> prices = new HashMap<>();
+
+        // 往HashMap中添加映射关系
+        prices.put("Shoes", 180);
+        prices.put("Bag", 300);
+        prices.put("Pant", 150);
+
+        System.out.println(prices);
+
+        System.out.println(prices.computeIfAbsent("Bag1", x -> 310));
+
+        System.out.println(prices);
+
+//        app.generateFakeData();
 //        app.createIndex();
 //        app.deleteFakeDb();
     }

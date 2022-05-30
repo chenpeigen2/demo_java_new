@@ -1,0 +1,17 @@
+package cn.edu.ruc;
+
+import fake.FakeDbUtils;
+import org.junit.jupiter.api.Test;
+
+public class FakeDbUtilsTest {
+
+    @Test
+    public void testForCreate() {
+        new FakeDbUtils().createFakeDb();
+    }
+
+    @Test
+    public void testForDelete() {
+        new FakeDbUtils().deleteFakeDb();
+    }
+}

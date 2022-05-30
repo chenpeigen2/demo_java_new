@@ -38,7 +38,7 @@ public final class JsonUtils {
     @SneakyThrows
     public synchronized static List<Host> readProps() {
         if (hosts == null) {
-            hosts = gson.fromJson(new FileReader("/home/mi/demo_java/bc/algorithm/src/main/resources/sids.json"), new TypeToken<List<Host>>() {
+            hosts = gson.fromJson(new FileReader("/home/mi/demo_java/bc/algorithm/src/main/resources/localsid.json"), new TypeToken<List<Host>>() {
             }.getType());
         }
         return hosts;

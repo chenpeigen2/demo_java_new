@@ -1,5 +1,6 @@
 package utils;
 
+import config.model.Host;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
@@ -9,6 +10,7 @@ import okhttp3.*;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * every couch db instance should have its own dbutils ,
@@ -16,6 +18,16 @@ import java.util.Map;
  * if you are trying to change to static ,make sure Thread-safe, use ThreadLocal instead [not recommend !!!]
  */
 public final class DbUtils {
+    private static final ConcurrentHashMap<String, DbUtils> m1 = new ConcurrentHashMap<>();
+
+    public static DbUtils checkDbUtils(Host h) {
+        return m1.computeIfAbsent(h.getSid(), sid -> {
+            DbUtils u = new DbUtils();
+            u.setHOST(h.getHost());
+            u.setPORT(h.getPort());
+            return u;
+        });
+    }
 
     public DbUtils() {
 

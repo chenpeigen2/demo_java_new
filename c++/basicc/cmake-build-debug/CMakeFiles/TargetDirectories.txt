@@ -1,0 +1,3 @@
+/home/mi/demo_java/c++/basicc/cmake-build-debug/CMakeFiles/basicc.dir
+/home/mi/demo_java/c++/basicc/cmake-build-debug/CMakeFiles/edit_cache.dir
+/home/mi/demo_java/c++/basicc/cmake-build-debug/CMakeFiles/rebuild_cache.dir
