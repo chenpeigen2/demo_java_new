@@ -17,7 +17,7 @@ public class App {
                 """;
 
         MultiQuery multiRetry = new MultiQuery();
-        multiRetry.query(config, query);
+        multiRetry.queryWithTry(config, query);
     }
 
 }

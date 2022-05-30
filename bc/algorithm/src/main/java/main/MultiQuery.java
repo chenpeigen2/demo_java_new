@@ -19,7 +19,7 @@ public class MultiQuery {
         for (int i = 0; i < RetryCnt; i++) {
             Response res = query(config, condition);
             if (Response.SUCCESS_CODE == (Integer) res.get("code")) {
-                System.out.println("=========" + i + "=========");
+                logger.info("=========" + i + "=========");
                 System.out.println(res);
                 break;
             }
