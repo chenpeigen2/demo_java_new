@@ -22,7 +22,7 @@ public class Exec implements Reachable {
     private final Config config;
 
     @Getter
-    private Query query;
+    private final Query query;
 
     private Pair pair;
 
