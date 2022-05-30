@@ -1,6 +1,7 @@
 package service.extension.couchdb;
 
 import com.google.gson.Gson;
+import config.model.Host;
 import entity.Node;
 import org.apache.commons.io.FileUtils;
 import service.extension.couchdb.models.AllDocs;
@@ -22,14 +23,15 @@ public class CouchDbExtension {
 
     private final DbUtils dbUtils;
 
-    public CouchDbExtension() {
-        dbUtils = new DbUtils();
-    }
-
+    @Deprecated
     public CouchDbExtension(String host, int PORT) {
         dbUtils = new DbUtils();
         dbUtils.setHOST(host);
         dbUtils.setPORT(PORT);
+    }
+
+    public CouchDbExtension(Host h) {
+        dbUtils = DbUtils.checkDbUtils(h);
     }
 
     /**

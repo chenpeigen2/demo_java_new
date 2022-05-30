@@ -1,5 +1,6 @@
 package service.extension.couchdb;
 
+import config.model.Host;
 import utils.JsonUtils;
 
 /**
@@ -12,5 +13,9 @@ public final class CouchDbServiceHolder {
 
     public static int port(String sid) {
         return JsonUtils.getPort(sid);
+    }
+
+    public static Host getHost(String sid) {
+        return JsonUtils.host(sid);
     }
 }

@@ -1,6 +1,7 @@
 package exec;
 
 import common.Reachable;
+import common.Removable;
 import config.Config;
 import entity.Node;
 import lombok.Getter;
@@ -25,7 +26,9 @@ public class Exec implements Reachable {
         this.config = config;
     }
 
+    @Removable
     public Exec() {
+        this.config = new Config(0.75f, 1000, 10, 8);
     }
 
     /**
@@ -40,7 +43,10 @@ public class Exec implements Reachable {
         return analyze(queries);
     }
 
+
+    @Removable
     public Response partition(List<Node> nodes) {
+        pair = Generations2.optimize(config.getThreshold(), 26, 20);
         return analyze(nodes);
     }
 
@@ -77,7 +83,7 @@ public class Exec implements Reachable {
 //        var gen = new Generations(len, percent);
         Map<String, String> m = new HashMap<>();
         m.put(en, DATA); //  but why
-        m.put("θ", String.valueOf(Generations2.infPBA(len, percent, 26, 20)));
+        m.put("θ", String.valueOf(Generations2.infPBA(len, percent, config.getM(), config.getH())));
         return Response.SuccessCode(m);
     }
 

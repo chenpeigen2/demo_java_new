@@ -75,4 +75,14 @@ public final class JsonUtils {
         }
         return DEFAULT_PORT;
     }
+
+    public static Host host(String sid) {
+        var hosts = readProps();
+        for (var h : hosts) {
+            if (sid.equals(h.getSid())) {
+                return h;
+            }
+        }
+        return null;
+    }
 }

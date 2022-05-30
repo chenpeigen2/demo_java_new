@@ -3,6 +3,7 @@ package fake;
 import config.model.Host;
 import entity.Node;
 import exec.Exec;
+import service.extension.couchdb.models.FilterDocs;
 import utils.DbUtils;
 import utils.JsonUtils;
 
@@ -137,9 +138,11 @@ public final class FakeDbUtils {
                     assert res.body() != null;
                     logger.info("HOST :" + host);
                     var body = res.body().string();
-//                    Map<String, String> m =  JsonUtils.getGson().fromJson(body,JsonUtils.getMType());
                     logger.info(body);
-                    list.add(new Node(query, body));
+                    var data = JsonUtils.getGson().fromJson(body, FilterDocs.class).getDocs().get(0).toString();
+                    System.out.println("=====================");
+                    System.out.println(data);
+                    list.add(new Node(query, JsonUtils.getGson().fromJson(body, FilterDocs.class).getDocs().get(0).getData().toString()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
