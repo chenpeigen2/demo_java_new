@@ -14,7 +14,7 @@ import java.util.*;
 public class Exec implements Reachable {
     @Getter
     @NonNull
-    private final Config config;
+    private Config config;
 
     @Getter
     private Query query;
@@ -23,6 +23,9 @@ public class Exec implements Reachable {
 
     public Exec(@NonNull Config config) {
         this.config = config;
+    }
+
+    public Exec() {
     }
 
     /**
@@ -35,6 +38,10 @@ public class Exec implements Reachable {
         var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.m());
         var queries = query.query(condition, Arrays.stream(cut_ids).toList());
         return analyze(queries);
+    }
+
+    public Response partition(List<Node> nodes) {
+        return analyze(nodes);
     }
 
     /**

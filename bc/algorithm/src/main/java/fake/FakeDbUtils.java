@@ -1,13 +1,15 @@
 package fake;
 
 import config.model.Host;
-import lombok.SneakyThrows;
+import entity.Node;
+import exec.Exec;
 import utils.DbUtils;
 import utils.JsonUtils;
 
 import java.io.IOException;
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.logging.Logger;
 
@@ -112,7 +114,7 @@ public final class FakeDbUtils {
         });
     }
 
-    public void fakeComplexQuery() {
+    public List<Node> fakeComplexQuery() {
 
         var query = """
                 {
@@ -123,6 +125,8 @@ public final class FakeDbUtils {
                 }
                 """;
 
+        List<Node> list = new ArrayList<>();
+
         JsonUtils.readProps().forEach(new Consumer<Host>() {
             @Override
             public void accept(Host host) {
@@ -132,13 +136,18 @@ public final class FakeDbUtils {
                 try {
                     assert res.body() != null;
                     logger.info("HOST :" + host);
-                    logger.info(res.body().string());
+                    var body = res.body().string();
+//                    Map<String, String> m =  JsonUtils.getGson().fromJson(body,JsonUtils.getMType());
+                    logger.info(body);
+                    list.add(new Node(query, body));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
                 res.close();
             }
         });
+
+        return list;
     }
 
     public static void main(String[] args) throws IOException {
@@ -149,7 +158,16 @@ public final class FakeDbUtils {
 
 //        app.createFakeIndex();
 
-        app.fakeComplexQuery();
+        var l = app.fakeComplexQuery();
+
+        var ex = new Exec();
+        var ans = ex.partition(l);
+
+
+        System.out.println(l);
+
+
+        System.out.println(ans);
 
 //
 //
