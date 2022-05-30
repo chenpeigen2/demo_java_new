@@ -14,4 +14,9 @@ public class FakeDbUtilsTest {
     public void testForDelete() {
         new FakeDbUtils().deleteFakeDb();
     }
+
+    @Test
+    public void testForAddFakeData() {
+        new FakeDbUtils().addFakeData();
+    }
 }
