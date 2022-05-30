@@ -11,11 +11,15 @@ import utils.*;
 import config.model.Pair;
 
 import java.util.*;
+import java.util.logging.Logger;
 
 public class Exec implements Reachable {
+
+    private static final Logger logger = Logger.getLogger("Exec");
+
     @Getter
     @NonNull
-    private Config config;
+    private final Config config;
 
     @Getter
     private Query query;
@@ -36,7 +40,6 @@ public class Exec implements Reachable {
      */
     public Response partition(String condition) {
         query = new Query(config);
-//        pair = new Generations().optimize(config.getThreshold());
         pair = Generations2.optimize(config.getThreshold(), 26, 20);
         var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.m());
         var queries = query.query(condition, Arrays.stream(cut_ids).toList());
@@ -46,7 +49,7 @@ public class Exec implements Reachable {
 
     @Removable
     public Response partition(List<Node> nodes) {
-        pair = Generations2.optimize(config.getThreshold(), 26, 20);
+        pair = Generations2.optimize(config.getThreshold(), config.getM(), config.getH());
         return analyze(nodes);
     }
 
@@ -79,11 +82,13 @@ public class Exec implements Reachable {
             return Response.WeakErrorCode();
         }
 
-        System.out.println(pair);
-//        var gen = new Generations(len, percent);
+        logger.info(pair.toString());
+
         Map<String, String> m = new HashMap<>();
         m.put(en, DATA); //  but why
+
         m.put("θ", String.valueOf(Generations2.infPBA(len, percent, config.getM(), config.getH())));
+
         return Response.SuccessCode(m);
     }
 

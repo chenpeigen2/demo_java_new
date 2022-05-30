@@ -2,6 +2,8 @@ package utils;
 
 import config.model.Pair;
 
+import java.util.logging.Logger;
+
 /**
  * private static final int M; // 区块链节点数量
  * private static final int H; // 区块链中诚实节点数据 >= 2/3 * M
@@ -9,10 +11,14 @@ import config.model.Pair;
  * private float λ; // 本次查询partition percentage >= thresh-hold (fixed value)
  */
 public final class Generations2 {
+
+    private static final Logger logger = Logger.getLogger("Generations2");
+
     /**
      * @return the PBA
      */
     public static double infPBA(int m, float λ, int M, int H) {
+        logger.info("m: " + m + ",λ:" + λ + ",M:" + M + ",H:" + H);
         return (double) getTop(m, λ, M, H) / (double) getBase(m, λ, M, H);
     }
 
