@@ -3,12 +3,21 @@ package main;
 import config.Config;
 
 public class App {
-    private final static Config config = new Config(0.8f, 1000, 10, 8);
+    private final static Config config = new Config(0.65f, 1000, 10, 8);
 
     public static void main(String[] args) {
+        // the condition we are using , and now is couchdb
+        var query = """
+                {
+                "selector": {
+                        "data.countryid": {"$gt": -1}
+                    },
+                    "execution_stats": true
+                }
+                """;
+
         MultiQuery multiRetry = new MultiQuery();
-        String condition = "a"; // the condition we are using , and now is couchdb
-        multiRetry.queryWithTry(config, condition);
+        multiRetry.query(config, query);
     }
 
 }

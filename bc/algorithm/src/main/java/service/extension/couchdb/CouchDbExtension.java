@@ -6,6 +6,7 @@ import entity.Node;
 import org.apache.commons.io.FileUtils;
 import service.extension.couchdb.models.AllDocs;
 import service.extension.couchdb.models.Doc;
+import service.extension.couchdb.models.FilterDocs;
 import utils.DbUtils;
 import utils.JsonUtils;
 
@@ -78,7 +79,7 @@ public class CouchDbExtension {
         }
 
         if (data != null) {
-            try (var res = dbUtils.addBulkDoc("cars", data)) {
+            try (var res = dbUtils.addBulkDoc("fake", data)) {
                 if (res.body() != null) {
                     try {
                         System.out.println(res.body().string());
@@ -99,7 +100,7 @@ public class CouchDbExtension {
     }
 
     public void findSpecDoc(String docId) {
-        try (var res = dbUtils.findSpecDoc("cars", docId)) {
+        try (var res = dbUtils.findSpecDoc("fake", docId)) {
             if (res.body() != null) {
                 try {
                     System.out.println(res.body().string());
@@ -117,7 +118,7 @@ public class CouchDbExtension {
      */
     public String[] ids() {
         String[] keys = null;
-        try (var res = dbUtils.allDocs("cars")) {
+        try (var res = dbUtils.allDocs("fake")) {
             if (res.body() != null) {
                 try {
                     var body = res.body().string();
@@ -138,14 +139,14 @@ public class CouchDbExtension {
 
     public Node query(String condition) {
         Node node = null;
-        try (var res = dbUtils.findSpecDoc("cars", condition)) {
+        try (var res = dbUtils.filterDocs("fake", condition)) {
             if (res.body() != null) {
                 System.out.println(res);
                 try {
                     var body = res.body().string();
                     Doc doc = gson.fromJson(body, Doc.class);
                     Doc.Data data = doc.getData();
-                    node = new Node(condition, data.toString());
+                    node = new Node(condition, JsonUtils.getGson().fromJson(body, FilterDocs.class).getDocs().get(0).getData().toString());
                 } catch (IOException e) {
                     e.printStackTrace();
                     throw new RuntimeException(e);

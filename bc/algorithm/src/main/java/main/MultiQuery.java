@@ -4,7 +4,11 @@ import config.Config;
 import exec.Exec;
 import utils.Response;
 
+import java.util.logging.Logger;
+
 public class MultiQuery {
+
+    private static final Logger logger = Logger.getLogger("MultiQuery");
     static int RetryCnt;
 
     static {

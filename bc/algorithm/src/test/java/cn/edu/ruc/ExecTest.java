@@ -10,7 +10,7 @@ public class ExecTest {
 
     @Test
     public void testForExec() {
-        Config co = new Config(0.89f, 1000);
+        Config co = new Config(0.89f, 1000, 26, 20);
         var app = new Exec(co);
         var ans = app.sids().toArray(String[]::new);
         System.out.println();

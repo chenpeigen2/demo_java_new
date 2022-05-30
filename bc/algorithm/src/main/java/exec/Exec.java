@@ -40,16 +40,16 @@ public class Exec implements Reachable {
      */
     public Response partition(String condition) {
         query = new Query(config);
-        pair = Generations2.optimize(config.getThreshold(), 26, 20);
-        var cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.m());
-        var queries = query.query(condition, Arrays.stream(cut_ids).toList());
+        pair = Generations2.optimize(config.getThreshold(), config.getM(), config.getH());
+        String[] cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.m());
+        List<Node> queries = query.query(condition, Arrays.stream(cut_ids).toList());
         return analyze(queries);
     }
 
 
     @Removable
     public Response partition(List<Node> nodes) {
-        pair = Generations2.optimize(config.getThreshold(), config.getM(), config.getH());
+        pair = Generations2.optimize(config.getThreshold(), 26, 20);
         return analyze(nodes);
     }
 
