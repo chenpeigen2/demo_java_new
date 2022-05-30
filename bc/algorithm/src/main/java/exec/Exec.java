@@ -28,18 +28,19 @@ public class Exec implements Reachable {
 
     public Exec(@NonNull Config config) {
         this.config = config;
+        query = new Query(config);
     }
 
     @Removable
     public Exec() {
         this.config = new Config(0.75f, 1000, 10, 8);
+        query = new Query(config);
     }
 
     /**
      * the core method
      */
     public Response partition(String condition) {
-        query = new Query(config);
         pair = Generations2.optimize(config.getThreshold(), config.getM(), config.getH());
         String[] cut_ids = ShuffleUtils.randomChoose(sids().toArray(String[]::new), pair.m());
         List<Node> queries = query.query(condition, Arrays.stream(cut_ids).toList());

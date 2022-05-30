@@ -15,15 +15,15 @@ public class MultiQuery {
         RetryCnt = 5;
     }
 
-    public void queryWithTry(Config config, String condition) {
+    public Response queryWithTry(Config config, String condition) {
         for (int i = 0; i < RetryCnt; i++) {
             Response res = query(config, condition);
             if (Response.SUCCESS_CODE == (Integer) res.get("code")) {
                 logger.info("=========" + i + "=========");
-                System.out.println(res);
-                break;
+                return res;
             }
         }
+        return null;
     }
 
     public Response query(Config config, String condition) {

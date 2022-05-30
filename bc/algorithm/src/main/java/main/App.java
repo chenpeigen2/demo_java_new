@@ -17,7 +17,11 @@ public class App {
                 """;
 
         MultiQuery multiRetry = new MultiQuery();
-        multiRetry.queryWithTry(config, query);
+        var ans = multiRetry.queryWithTry(config, query);
+        if (ans != null) {
+            System.out.println("============ result ============");
+            System.out.println(ans);
+        }
     }
 
 }

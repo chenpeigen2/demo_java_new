@@ -26,6 +26,7 @@ public final class Generations2 {
      * @return the pair holder
      */
     public static Pair optimize(float threshHolder, int M, int H) {
+        logger.info("threshHolder: " + threshHolder + ",M:" + M + ",H:" + H);
         double holder = Double.MAX_VALUE;
         Pair p = null;
         for (int m = 1; m <= M; m++) {

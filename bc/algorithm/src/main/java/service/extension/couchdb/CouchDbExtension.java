@@ -13,12 +13,15 @@ import utils.JsonUtils;
 import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
+import java.util.logging.Logger;
 
 /**
  * extension for couch db , for add a default
  * if you are watch this ,it's better for u to make a file like this
  */
 public class CouchDbExtension {
+
+    private static final Logger logger = Logger.getLogger("CouchDbExtension");
 
     private static final Gson gson = JsonUtils.getGson();
 
@@ -141,11 +144,9 @@ public class CouchDbExtension {
         Node node = null;
         try (var res = dbUtils.filterDocs("fake", condition)) {
             if (res.body() != null) {
-                System.out.println(res);
+                logger.info(res.toString());
                 try {
-                    var body = res.body().string();
-                    Doc doc = gson.fromJson(body, Doc.class);
-                    Doc.Data data = doc.getData();
+                    String body = res.body().string();
                     node = new Node(condition, JsonUtils.getGson().fromJson(body, FilterDocs.class).getDocs().get(0).getData().toString());
                 } catch (IOException e) {
                     e.printStackTrace();

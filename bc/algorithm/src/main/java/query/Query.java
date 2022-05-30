@@ -14,6 +14,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.logging.Logger;
 
 /**
  * query layer call the service
@@ -21,6 +22,8 @@ import java.util.concurrent.Executors;
  * @param config the config
  */
 public record Query(@NonNull Config config) implements Serviceable, Queryable {
+    private static final Logger logger = Logger.getLogger("Query");
+
     /**
      * the service
      */
@@ -76,8 +79,8 @@ public record Query(@NonNull Config config) implements Serviceable, Queryable {
         sids.forEach(sid -> pool.submit(() -> {
             loadService(sid);
             Node node = service.get().query(condition);
-            System.out.println(node);
             if (node != null) {
+                logger.info(node.toString());
                 query.add(node);
             }
             latch.countDown();
