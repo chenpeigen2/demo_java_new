@@ -3,9 +3,7 @@ package service.extension.couchdb.models;
 import lombok.Data;
 
 @Data
-public class Doc {
-    public String _id;
-    public String _rev;
+public class Doc extends AbsDoc{
 
     // custom specific
     public int code;
