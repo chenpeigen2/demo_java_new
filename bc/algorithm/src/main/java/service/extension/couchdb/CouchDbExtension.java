@@ -18,6 +18,8 @@ import java.util.logging.Logger;
 /**
  * extension for couch db , for add a default
  * if you are watch this ,it's better for u to make a file like this
+ * <p>
+ * for further optimize !
  */
 public class CouchDbExtension {
 
@@ -26,6 +28,11 @@ public class CouchDbExtension {
     private static final Gson gson = JsonUtils.getGson();
 
     private final DbUtils dbUtils;
+
+    /**
+     * only for test
+     */
+    private static final String db_name = "fake";
 
     @Deprecated
     public CouchDbExtension(String host, int PORT) {
@@ -44,7 +51,7 @@ public class CouchDbExtension {
      * }
      */
     public void createDb() {
-        try (var res = dbUtils.createDb("cars")) {
+        try (var res = dbUtils.createDb(db_name)) {
             if (res.body() != null) {
                 try {
                     System.out.println(res.body().string());
@@ -103,7 +110,7 @@ public class CouchDbExtension {
     }
 
     public void findSpecDoc(String docId) {
-        try (var res = dbUtils.findSpecDoc("fake", docId)) {
+        try (var res = dbUtils.findSpecDoc(db_name, docId)) {
             if (res.body() != null) {
                 try {
                     System.out.println(res.body().string());
@@ -121,7 +128,7 @@ public class CouchDbExtension {
      */
     public String[] ids() {
         String[] keys = null;
-        try (var res = dbUtils.allDocs("fake")) {
+        try (var res = dbUtils.allDocs(db_name)) {
             if (res.body() != null) {
                 try {
                     var body = res.body().string();
@@ -142,7 +149,7 @@ public class CouchDbExtension {
 
     public Node query(String condition) {
         Node node = null;
-        try (var res = dbUtils.filterDocs("fake", condition)) {
+        try (var res = dbUtils.filterDocs(db_name, condition)) {
             if (res.body() != null) {
                 logger.info(res.toString());
                 try {
