@@ -1,5 +1,6 @@
 package utils;
 
+import common.Removable;
 import config.model.Host;
 import lombok.Getter;
 import lombok.Setter;
@@ -32,12 +33,13 @@ public final class DbUtils {
     /**
      * may return null
      */
+    @Removable
     public static DbUtils checkDbUtils(String sid) {
         return m1.get(sid);
     }
 
+    @Deprecated
     public DbUtils() {
-
     }
 
     public String Cookie;
@@ -286,7 +288,6 @@ public final class DbUtils {
         var r = new Request.Builder().url(url).headers(header)
                 .get()
                 .build();
-        System.out.println(r);
         return client.newCall(r).execute();
     }
 
