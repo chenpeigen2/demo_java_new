@@ -8,10 +8,8 @@ import lombok.Getter;
 import lombok.SneakyThrows;
 
 import java.io.FileReader;
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public final class JsonUtils {
 
@@ -22,17 +20,12 @@ public final class JsonUtils {
     @Getter
     private final static Gson gson;
 
-    @Getter
-    private final static Type mType;
-
     private static volatile List<Host> hosts;
 
     static {
         gson = new GsonBuilder()
                 .setPrettyPrinting()
                 .create();
-        mType = new TypeToken<Map<String, String>>() {
-        }.getType();
     }
 
     @SneakyThrows
@@ -56,6 +49,7 @@ public final class JsonUtils {
     private static final String DEFAULT_HOST = "127.0.0.1";
     private static final int DEFAULT_PORT = 5984;
 
+    @Deprecated
     public static String getHost(String sid) {
         var hosts = readProps();
         for (var h : hosts) {
@@ -66,6 +60,7 @@ public final class JsonUtils {
         return DEFAULT_HOST;
     }
 
+    @Deprecated
     public static int getPort(String sid) {
         var hosts = readProps();
         for (var h : hosts) {
