@@ -2,7 +2,11 @@ package utils;
 
 import org.apache.commons.codec.digest.DigestUtils;
 
+import java.util.logging.Logger;
+
 public final class MD5Utils {
+
+    private static final Logger logger = Logger.getLogger("MD5Utils");
 
     private MD5Utils() {
 
@@ -12,7 +16,7 @@ public final class MD5Utils {
     public static String md5(String text) {
         // 加密后的字符串
         String md5str = DigestUtils.md5Hex(text);
-        System.out.println("MD52加密后的字符串为:" + md5str + "\t长度：" + md5str.length());
+        logger.info("MD52加密后的字符串为:" + md5str + "\t长度：" + md5str.length());
         return md5str;
     }
 
@@ -23,7 +27,7 @@ public final class MD5Utils {
     public static boolean verify(String text, String md5) {
         String md5str = md5(text);
         if (md5str.equalsIgnoreCase(md5)) {
-            System.out.println("MD5验证通过");
+            logger.info("MD5验证通过");
             return true;
         }
         return false;

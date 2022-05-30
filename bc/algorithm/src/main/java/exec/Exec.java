@@ -73,7 +73,7 @@ public class Exec implements Reachable {
 
         float percent = (float) MAX_CNT / len;
 
-        System.out.println("MAX_CNT = " + MAX_CNT + ", len = " + len + " , percent = " + percent);
+        logger.info("MAX_CNT = " + MAX_CNT + ", len = " + len + " , percent = " + percent);
 
         if (percent < 0.5f) {
             return Response.ErrorCode();
