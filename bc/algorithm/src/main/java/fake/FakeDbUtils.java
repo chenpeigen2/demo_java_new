@@ -11,18 +11,17 @@ import java.util.logging.Logger;
 
 import static utils.DbUtils.checkDbUtils;
 
-public class FakeDbUtils {
+public final class FakeDbUtils {
 
 
     private static final Logger logger = Logger.getLogger("FakeDbUtils");
 
-    private DbUtils dbUtils;
 
     /**
      * create database named fake
      */
     public void createFakeDb(Host host) {
-        dbUtils = checkDbUtils(host);
+        DbUtils dbUtils = checkDbUtils(host);
         dbUtils.setHOST(host.getHost());
         dbUtils.setPORT(host.getPort());
         var res = dbUtils.createDb("fake");
@@ -48,7 +47,7 @@ public class FakeDbUtils {
      * delete the fake database named fake
      */
     public void deleteFakeDb(Host host) {
-        dbUtils = checkDbUtils(host);
+        DbUtils dbUtils = checkDbUtils(host);
         var res = dbUtils.deleteDb("fake");
         try {
             assert res.body() != null;
@@ -60,47 +59,56 @@ public class FakeDbUtils {
         res.close();
     }
 
-    @SneakyThrows
-    public void addFakeData(String data) {
+//    public void addFakeDoc() {
+//        JsonUtils.readProps().forEach(this::addFakeDoc);
+//    }
+
+    public void addFakeData(Host host, String data) {
+        DbUtils dbUtils = checkDbUtils(host);
         var res = dbUtils.addDoc("fake", data);
-        assert res.body() != null;
-        System.out.println(res.body().string());
+        try {
+            assert res.body() != null;
+            logger.info("host at : " + host);
+            logger.info(res.body().string());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         res.close();
     }
-
-
-    @SneakyThrows
-    public void generateFakeData() {
-        var l = JsonUtils.readProps();
-        var ret = Fake.basicFake(l.size(), 0.8f, false);
-        System.out.println(ret);
-        System.out.println(l.size());
-        System.out.println(ret.size());
-        for (int i = 0; i < ret.size(); i++) {
-            createFakeDb(l.get(i));
-            addFakeData(ret.get(i));
-            System.out.println("====");
-            createIndex();
-            System.out.println("====");
-            fakeComplexQuery();
-            System.out.println("=======");
-
-            var res = dbUtils.filterDocs("fake", """
-                    {
-                        "selector": {
-                            "code": {"$gt": 2}
-                        },
-                        "execution_stats": true
-                    }
-                    """);
-
-            System.out.println("+++++");
-            System.out.println(res.body().string());
-            System.out.println("++++++");
-            res.close();
-
-        }
-    }
+//
+//
+//    @SneakyThrows
+//    public void generateFakeData() {
+//        var l = JsonUtils.readProps();
+//        var ret = Fake.basicFake(l.size(), 0.8f, false);
+//        System.out.println(ret);
+//        System.out.println(l.size());
+//        System.out.println(ret.size());
+//        for (int i = 0; i < ret.size(); i++) {
+//            createFakeDb(l.get(i));
+//            addFakeData(ret.get(i));
+//            System.out.println("====");
+//            createIndex();
+//            System.out.println("====");
+//            fakeComplexQuery();
+//            System.out.println("=======");
+//
+//            var res = dbUtils.filterDocs("fake", """
+//                    {
+//                        "selector": {
+//                            "code": {"$gt": 2}
+//                        },
+//                        "execution_stats": true
+//                    }
+//                    """);
+//
+//            System.out.println("+++++");
+//            System.out.println(res.body().string());
+//            System.out.println("++++++");
+//            res.close();
+//
+//        }
+//    }
 
     @SneakyThrows
     public void fakeComplexQuery() {

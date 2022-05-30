@@ -29,6 +29,13 @@ public final class DbUtils {
         });
     }
 
+    /**
+     * may return null
+     */
+    public static DbUtils checkDbUtils(String sid) {
+        return m1.get(sid);
+    }
+
     public DbUtils() {
 
     }
