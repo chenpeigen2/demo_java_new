@@ -31,7 +31,7 @@ public class HelloWorldProcess extends AbstractProcessor {
     @Override
     public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
 
-        System.out.println("======================================================================");
+        System.out.println("=============================mother fucking=========================================");
 
         for (TypeElement element : annotations) {
             if (element.getQualifiedName().toString().equals(JPHelloWorld.class.getCanonicalName())) {
