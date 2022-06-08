@@ -1,0 +1,276 @@
+<root type='CompilationUnit'>
+    <packageDeclaration type='PackageDeclaration'>
+        <name type='Name' identifier='pkg20220606'>
+            <qualifier type='Name' identifier='lee'></qualifier>
+        </name>
+    </packageDeclaration>
+    <imports>
+        <import type='ImportDeclaration' isAsterisk='false' isStatic='false'>
+            <name type='Name' identifier='Map'>
+                <qualifier type='Name' identifier='util'>
+                    <qualifier type='Name' identifier='java'></qualifier>
+                </qualifier>
+            </name>
+        </import>
+        <import type='ImportDeclaration' isAsterisk='false' isStatic='false'>
+            <name type='Name' identifier='TreeMap'>
+                <qualifier type='Name' identifier='util'>
+                    <qualifier type='Name' identifier='java'></qualifier>
+                </qualifier>
+            </name>
+        </import>
+        <import type='ImportDeclaration' isAsterisk='false' isStatic='false'>
+            <name type='Name' identifier='BiFunction'>
+                <qualifier type='Name' identifier='function'>
+                    <qualifier type='Name' identifier='util'>
+                        <qualifier type='Name' identifier='java'></qualifier>
+                    </qualifier>
+                </qualifier>
+            </name>
+        </import>
+    </imports>
+    <types>
+        <type type='ClassOrInterfaceDeclaration' isInterface='false'>
+            <name type='SimpleName' identifier='MyCalendarThree'></name>
+            <members>
+                <member type='FieldDeclaration'>
+                    <comment type='LineComment' content='    https://leetcode.cn/problems/my-calendar-iii/'></comment>
+                    <modifiers>
+                        <modifier type='Modifier' keyword='PRIVATE'></modifier>
+                    </modifiers>
+                    <variables>
+                        <variable type='VariableDeclarator'>
+                            <name type='SimpleName' identifier='cnt'></name>
+                            <type type='ClassOrInterfaceType'>
+                                <name type='SimpleName' identifier='TreeMap'></name>
+                                <typeArguments>
+                                    <typeArgument type='ClassOrInterfaceType'>
+                                        <name type='SimpleName' identifier='Integer'></name>
+                                    </typeArgument>
+                                    <typeArgument type='ClassOrInterfaceType'>
+                                        <name type='SimpleName' identifier='Integer'></name>
+                                    </typeArgument>
+                                </typeArguments>
+                            </type>
+                        </variable>
+                    </variables>
+                </member>
+                <member type='ConstructorDeclaration'>
+                    <body type='BlockStmt'>
+                        <statements>
+                            <statement type='ExpressionStmt'>
+                                <expression type='AssignExpr' operator='ASSIGN'>
+                                    <target type='NameExpr'>
+                                        <name type='SimpleName' identifier='cnt'></name>
+                                    </target>
+                                    <value type='ObjectCreationExpr'>
+                                        <type type='ClassOrInterfaceType'>
+                                            <name type='SimpleName' identifier='TreeMap'></name>
+                                        </type>
+                                    </value>
+                                </expression>
+                            </statement>
+                        </statements>
+                    </body>
+                    <name type='SimpleName' identifier='MyCalendarThree'></name>
+                    <modifiers>
+                        <modifier type='Modifier' keyword='PUBLIC'></modifier>
+                    </modifiers>
+                </member>
+                <member type='MethodDeclaration'>
+                    <body type='BlockStmt'>
+                        <statements>
+                            <statement type='ExpressionStmt'>
+                                <expression type='VariableDeclarationExpr'>
+                                    <variables>
+                                        <variable type='VariableDeclarator'>
+                                            <initializer type='IntegerLiteralExpr' value='0'></initializer>
+                                            <name type='SimpleName' identifier='ans'></name>
+                                            <type type='PrimitiveType' type='INT'></type>
+                                        </variable>
+                                    </variables>
+                                </expression>
+                            </statement>
+                            <statement type='ExpressionStmt'>
+                                <expression type='VariableDeclarationExpr'>
+                                    <variables>
+                                        <variable type='VariableDeclarator'>
+                                            <initializer type='IntegerLiteralExpr' value='0'></initializer>
+                                            <name type='SimpleName' identifier='maxBook'></name>
+                                            <type type='PrimitiveType' type='INT'></type>
+                                        </variable>
+                                    </variables>
+                                </expression>
+                            </statement>
+                            <statement type='ExpressionStmt'>
+                                <expression type='MethodCallExpr'>
+                                    <name type='SimpleName' identifier='put'></name>
+                                    <scope type='NameExpr'>
+                                        <name type='SimpleName' identifier='cnt'></name>
+                                    </scope>
+                                    <arguments>
+                                        <argument type='NameExpr'>
+                                            <name type='SimpleName' identifier='start'></name>
+                                        </argument>
+                                        <argument type='BinaryExpr' operator='PLUS'>
+                                            <left type='MethodCallExpr'>
+                                                <name type='SimpleName' identifier='getOrDefault'></name>
+                                                <scope type='NameExpr'>
+                                                    <name type='SimpleName' identifier='cnt'></name>
+                                                </scope>
+                                                <arguments>
+                                                    <argument type='NameExpr'>
+                                                        <name type='SimpleName' identifier='start'></name>
+                                                    </argument>
+                                                    <argument type='IntegerLiteralExpr' value='0'></argument>
+                                                </arguments>
+                                            </left>
+                                            <right type='IntegerLiteralExpr' value='1'></right>
+                                        </argument>
+                                    </arguments>
+                                </expression>
+                            </statement>
+                            <statement type='ExpressionStmt'>
+                                <expression type='MethodCallExpr'>
+                                    <name type='SimpleName' identifier='put'></name>
+                                    <scope type='NameExpr'>
+                                        <name type='SimpleName' identifier='cnt'></name>
+                                    </scope>
+                                    <arguments>
+                                        <argument type='NameExpr'>
+                                            <name type='SimpleName' identifier='end'></name>
+                                        </argument>
+                                        <argument type='BinaryExpr' operator='MINUS'>
+                                            <left type='MethodCallExpr'>
+                                                <name type='SimpleName' identifier='getOrDefault'></name>
+                                                <scope type='NameExpr'>
+                                                    <name type='SimpleName' identifier='cnt'></name>
+                                                </scope>
+                                                <arguments>
+                                                    <argument type='NameExpr'>
+                                                        <name type='SimpleName' identifier='end'></name>
+                                                    </argument>
+                                                    <argument type='IntegerLiteralExpr' value='0'></argument>
+                                                </arguments>
+                                            </left>
+                                            <right type='IntegerLiteralExpr' value='1'></right>
+                                        </argument>
+                                    </arguments>
+                                </expression>
+                            </statement>
+                            <statement type='ForEachStmt'>
+                                <body type='BlockStmt'>
+                                    <statements>
+                                        <statement type='ExpressionStmt'>
+                                            <expression type='AssignExpr' operator='PLUS'>
+                                                <target type='NameExpr'>
+                                                    <name type='SimpleName' identifier='maxBook'></name>
+                                                </target>
+                                                <value type='MethodCallExpr'>
+                                                    <name type='SimpleName' identifier='getValue'></name>
+                                                    <scope type='NameExpr'>
+                                                        <name type='SimpleName' identifier='entry'></name>
+                                                    </scope>
+                                                </value>
+                                            </expression>
+                                        </statement>
+                                        <statement type='ExpressionStmt'>
+                                            <expression type='AssignExpr' operator='ASSIGN'>
+                                                <target type='NameExpr'>
+                                                    <name type='SimpleName' identifier='ans'></name>
+                                                </target>
+                                                <value type='MethodCallExpr'>
+                                                    <name type='SimpleName' identifier='max'></name>
+                                                    <scope type='NameExpr'>
+                                                        <name type='SimpleName' identifier='Math'></name>
+                                                    </scope>
+                                                    <arguments>
+                                                        <argument type='NameExpr'>
+                                                            <name type='SimpleName' identifier='ans'></name>
+                                                        </argument>
+                                                        <argument type='NameExpr'>
+                                                            <name type='SimpleName' identifier='maxBook'></name>
+                                                        </argument>
+                                                    </arguments>
+                                                </value>
+                                            </expression>
+                                        </statement>
+                                    </statements>
+                                </body>
+                                <iterable type='MethodCallExpr'>
+                                    <name type='SimpleName' identifier='entrySet'></name>
+                                    <scope type='NameExpr'>
+                                        <name type='SimpleName' identifier='cnt'></name>
+                                    </scope>
+                                </iterable>
+                                <variable type='VariableDeclarationExpr'>
+                                    <variables>
+                                        <variable type='VariableDeclarator'>
+                                            <name type='SimpleName' identifier='entry'></name>
+                                            <type type='ClassOrInterfaceType'>
+                                                <name type='SimpleName' identifier='Entry'></name>
+                                                <scope type='ClassOrInterfaceType'>
+                                                    <name type='SimpleName' identifier='Map'></name>
+                                                </scope>
+                                                <typeArguments>
+                                                    <typeArgument type='ClassOrInterfaceType'>
+                                                        <name type='SimpleName' identifier='Integer'></name>
+                                                    </typeArgument>
+                                                    <typeArgument type='ClassOrInterfaceType'>
+                                                        <name type='SimpleName' identifier='Integer'></name>
+                                                    </typeArgument>
+                                                </typeArguments>
+                                            </type>
+                                        </variable>
+                                    </variables>
+                                </variable>
+                            </statement>
+                            <statement type='ReturnStmt'>
+                                <expression type='NameExpr'>
+                                    <name type='SimpleName' identifier='ans'></name>
+                                </expression>
+                            </statement>
+                        </statements>
+                    </body>
+                    <type type='PrimitiveType' type='INT'></type>
+                    <name type='SimpleName' identifier='book'></name>
+                    <modifiers>
+                        <modifier type='Modifier' keyword='PUBLIC'></modifier>
+                    </modifiers>
+                    <parameters>
+                        <parameter type='Parameter' isVarArgs='false'>
+                            <name type='SimpleName' identifier='start'></name>
+                            <type type='PrimitiveType' type='INT'></type>
+                        </parameter>
+                        <parameter type='Parameter' isVarArgs='false'>
+                            <name type='SimpleName' identifier='end'></name>
+                            <type type='PrimitiveType' type='INT'></type>
+                        </parameter>
+                    </parameters>
+                </member>
+                <member type='MethodDeclaration'>
+                    <body type='BlockStmt'></body>
+                    <type type='VoidType'></type>
+                    <name type='SimpleName' identifier='main'></name>
+                    <modifiers>
+                        <modifier type='Modifier' keyword='PUBLIC'></modifier>
+                        <modifier type='Modifier' keyword='STATIC'></modifier>
+                    </modifiers>
+                    <parameters>
+                        <parameter type='Parameter' isVarArgs='false'>
+                            <name type='SimpleName' identifier='args'></name>
+                            <type type='ArrayType' origin='TYPE'>
+                                <componentType type='ClassOrInterfaceType'>
+                                    <name type='SimpleName' identifier='String'></name>
+                                </componentType>
+                            </type>
+                        </parameter>
+                    </parameters>
+                </member>
+            </members>
+            <modifiers>
+                <modifier type='Modifier' keyword='PUBLIC'></modifier>
+            </modifiers>
+        </type>
+    </types>
+</root>
