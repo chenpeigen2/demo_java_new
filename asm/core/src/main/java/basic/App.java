@@ -9,9 +9,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 
 public class App {
-    public static void main(String[] args) {
-        System.out.println(1);
-    }
 
     public static void dealWithStatic(File f) throws IOException {
         ClassReader reader = new ClassReader(new FileInputStream(f));
@@ -19,5 +16,10 @@ public class App {
         reader.accept(node, 0);
 
         System.out.println();
+    }
+
+    public static void main(String[] args) throws IOException {
+       File  f =  new File("/home/chenpeigen/demo_java/target/classes/lee/pkg20220606/MyCalendarThree.class");
+       dealWithStatic(f);
     }
 }
