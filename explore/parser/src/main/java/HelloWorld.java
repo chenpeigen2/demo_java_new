@@ -16,6 +16,6 @@ public class HelloWorld {
 //        String relativePath = "test-case/javaparser-testcase/src/main/java/zmj/test/thread/MyThread.java";
 //        String absolutePath = base.getCanonicalPath() + File.separator + relativePath;
         ParseResult<CompilationUnit> result = new JavaParser().parse(Paths.get("/home/chenpeigen/demo_java/src/main/java/lee/pkg20220606/MyCalendarThree.java"));
-        result.getResult().ifPresent(XmlPrinter::print);
+        result.getResult().ifPresent(YamlPrinter::print);
     }
 }

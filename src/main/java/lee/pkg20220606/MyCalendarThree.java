@@ -1,8 +1,11 @@
 package lee.pkg20220606;
 
+
+
+import org.objectweb.asm.Type;
+
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.function.BiFunction;
 
 /**
  * 方法一：差分数组
@@ -22,6 +25,7 @@ import java.util.function.BiFunction;
  * 著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
  */
 
+@lee.pkg20220606.xxx.Hello(fuzz = "xdxxx")
 public class MyCalendarThree {
     //    https://leetcode.cn/problems/my-calendar-iii/
     private TreeMap<Integer, Integer> cnt;
@@ -45,6 +49,11 @@ public class MyCalendarThree {
     }
 
     public static void main(String[] args) {
+        System.out.println(1);
 
+       var t =  Type.getType(lee.pkg20220606.xxx.Hello.class);
+        System.out.println(t.getClassName());
     }
 }
+
+
