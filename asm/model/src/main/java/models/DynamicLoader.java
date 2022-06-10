@@ -1,16 +1,15 @@
 package models;
 
-import java.io.IOException;
-import java.net.URL;
-import java.net.URLClassLoader;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-
 import javax.tools.JavaCompiler;
 import javax.tools.JavaFileObject;
 import javax.tools.StandardJavaFileManager;
 import javax.tools.ToolProvider;
+import java.io.IOException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class DynamicLoader {
 
@@ -35,7 +34,7 @@ public class DynamicLoader {
             JavaFileObject javaFileObject = manager.makeStringSource(javaName,
                     javaSrc);
             JavaCompiler.CompilationTask task = compiler.getTask(null, manager,
-                    null, null, null, Arrays.asList(javaFileObject));
+                    null, null, null, List.of(javaFileObject));
             if (task.call()) {
                 return manager.getClassBytes();
             }
@@ -53,7 +52,7 @@ public class DynamicLoader {
      * @author Administrator
      */
     public static class MemoryClassLoader extends URLClassLoader {
-        Map<String, byte[]> classBytes = new HashMap<String, byte[]>();
+        Map<String, byte[]> classBytes = new HashMap<>();
 
         public MemoryClassLoader(Map<String, byte[]> classBytes) {
             super(new URL[0], MemoryClassLoader.class.getClassLoader());

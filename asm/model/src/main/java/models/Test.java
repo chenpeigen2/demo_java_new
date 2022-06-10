@@ -1,5 +1,6 @@
 package models;
 
+import java.io.*;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
@@ -26,9 +27,8 @@ public class Test {
                 + "		return a + b;\r\n" + "	}\r\n" + "}\r\n" + "";
         try {
             Test.testInvoke(className, javaSrc);
-        } catch (ClassNotFoundException | IllegalAccessException
-                 | InstantiationException | NoSuchMethodException
-                 | InvocationTargetException e) {
+        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException |
+                 InvocationTargetException | IOException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
@@ -37,13 +37,26 @@ public class Test {
     public static void testInvoke(String className, String source)
             throws ClassNotFoundException, IllegalAccessException,
             InstantiationException, NoSuchMethodException,
-            InvocationTargetException {
+            InvocationTargetException, IOException {
 
         final String SUFFIX = ".java";// 类名后面要跟的后缀
 
         // 对source进行编译生成class文件存放在Map中，这里用bytecode接收
         Map<String, byte[]> bytecode = DynamicLoader.compile(className + SUFFIX,
                 source);
+//
+//        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(className + SUFFIX)));
+//
+//        bw.w
+
+        FileOutputStream fos = new FileOutputStream(className + ".class");
+        try {
+            fos.write(bytecode.get("TestClass"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }finally {
+            fos.close();
+        }
 
         // 加载class文件到虚拟机中，然后通过反射执行
         @SuppressWarnings("resource")
