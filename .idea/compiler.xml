@@ -23,6 +23,7 @@
         <module name="boot_demo" />
         <module name="okhttp" />
         <module name="model" />
+        <module name="jcommander" />
         <module name="basic" />
         <module name="chrono" />
         <module name="flow" />

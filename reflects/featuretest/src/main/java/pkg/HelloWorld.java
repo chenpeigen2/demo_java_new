@@ -22,6 +22,6 @@ public class HelloWorld {
         System.out.println(m.hashCode());
         String ss = new String("zxxxxxxxxxxxx");
         var s = m.invoke(ss);
-        System.out.println(s);
+        System.out.println((int) s);
     }
 }
