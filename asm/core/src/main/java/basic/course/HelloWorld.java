@@ -77,8 +77,26 @@ public class HelloWorld extends ClassLoader {
         Class<?> exampleClass = loader.defineClass("Example", code, 0, code.length);
         // 使用动态生成的类打印HelloWorld
         Method method = exampleClass.getMethods()[0];
+
         Field f = exampleClass.getField("a");
 //        System.out.println(f.get(exampleClass));
         method.invoke(null, new Object[]{null});
+    }
+}
+
+class CC {
+    volatile static int a = 1;
+
+    static void hello(int x) {
+        a = x;
+    }
+
+    public static void main(String[] args) {
+        var cc = new CC();
+        cc.hello(123);
+        System.out.println(CC.a);
+        var c1c = new CC();
+        c1c.hello(555);
+        System.out.println(CC.a);
     }
 }
