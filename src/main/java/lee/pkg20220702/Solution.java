@@ -10,8 +10,11 @@ public class Solution {
         int remain = startFuel, loc = 0, ans = 0;
         while (loc < target) {
             if (remain == 0) {
-                if (!q.isEmpty() && ++ans >= 0) remain += q.poll();
-                else return -1;
+                if (!q.isEmpty() && ++ans >= 0) {
+                    remain = q.poll();
+                } else {
+                    return -1;
+                }
             }
             loc += remain;
             remain = 0;
