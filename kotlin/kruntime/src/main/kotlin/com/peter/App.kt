@@ -1,6 +1,8 @@
 package com.peter
 
 import kotlinx.coroutines.*
+import java.util.concurrent.atomic.AtomicLong
+import kotlin.system.measureTimeMillis
 
 //第一个协程程序
 
@@ -63,32 +65,54 @@ The coroutine is cancelled when the resulting job is cancelled.
 
  */
 
+suspend fun doSomethingUsefulOne(): Int {
+    delay(1000L) // pretend we are doing something useful here
+    return 13
+}
+
+suspend fun doSomethingUsefulTwo(): Int {
+    delay(1000L) // pretend we are doing something useful here, too
+    return 29
+}
+
 fun main() = runBlocking {
+    val start = System.currentTimeMillis()
+    println("start")
+    val c = AtomicLong()
 
-    launch {
-        delay(1000L)
-        println("World!")
-        println(
-            Thread.currentThread().id
-        )
+    val sss = hashSetOf<Long>()
 
-        runBlocking {
-            println("World!.....")
-            println(
-                Thread.currentThread().id
-            )
-        }
-    }
-
-    repeat(100_000) { // 启动大量的协程
-        launch {
-            println(Thread.currentThread().id)
-            delay(5000L)
-            println(".")
-            launch {
-                println(Thread.currentThread().id)
-                println("==")
+    val useTime = measureTimeMillis {
+        for (i in 1..1_000_000L)
+            GlobalScope.launch {
+                sss.add(Thread.currentThread().id)
+                println(sss)
+                c.addAndGet(i)
             }
+    }
+
+
+    println("end，useTime = ${useTime}，sum = ${c.get()}")
+}
+
+suspend fun failedConcurrentSum(): Int = coroutineScope {
+    val one = async<Int> {
+        try {
+            delay(Long.MAX_VALUE) // Emulates very long computation
+            42
+        } finally {
+            println("First child was cancelled")
         }
     }
+    val two = async<Int> {
+        println("Second child throws an exception")
+        throw ArithmeticException()
+    }
+    one.await() + two.await()
+}
+
+suspend fun concurrentSum(): Int = coroutineScope {
+    val one = async { doSomethingUsefulOne() }
+    val two = async { doSomethingUsefulTwo() }
+    one.await() + two.await()
 }
