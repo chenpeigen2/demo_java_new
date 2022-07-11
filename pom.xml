@@ -43,7 +43,7 @@
         <module>compile/apt</module>
         <module>auto/autovalue</module>
         <module>asm/model</module>
-        <module>explore/jcommander</module>
+<!--        <module>explore/jcommander</module>-->
     </modules>
 
     <properties>
