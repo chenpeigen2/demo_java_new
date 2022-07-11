@@ -36,6 +36,7 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="boot_demo" options="-parameters" />
+      <module name="demo_java" options="--add-modules java.base" />
     </option>
   </component>
 </project>
