@@ -23,7 +23,6 @@
         <module name="boot_demo" />
         <module name="okhttp" />
         <module name="model" />
-        <module name="jcommander" />
         <module name="basic" />
         <module name="chrono" />
         <module name="flow" />
@@ -32,11 +31,14 @@
         <module name="algorithm" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="jcommander" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="boot_demo" options="-parameters" />
-      <module name="demo_java" options="--add-modules java.base" />
+      <module name="demo_java" options="" />
     </option>
   </component>
 </project>
