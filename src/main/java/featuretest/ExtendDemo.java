@@ -3,9 +3,7 @@ package featuretest;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.TimeZone;
+import java.util.*;
 
 
 class A1 implements Comparable<A1> {
@@ -17,6 +15,22 @@ class A1 implements Comparable<A1> {
 }
 
 class B1 extends A1 {
+
+    public static <T extends Comparable<? extends T>> void sort(List<T> list) {
+        list.sort(null);
+    }
+
+    public static void main(String[] args) {
+        List<Integer> l = new ArrayList<>();
+//        l.sort(new Comparator<A1>() {
+//            @Override
+//            public int compare(A1 o1, A1 o2) {
+//                return 0;
+//            }
+//        });
+
+        sort(l);
+    }
 }
 
 class BASE {
