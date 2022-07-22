@@ -7,6 +7,18 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.TimeZone;
 
+
+class A1 implements Comparable<A1> {
+    @Override
+    public int compareTo(A1 o) {
+        return 0;
+    }
+
+}
+
+class B1 extends A1 {
+}
+
 class BASE {
     public int x = 123;
 
