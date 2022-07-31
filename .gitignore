@@ -7,3 +7,5 @@
 *.iml
 *.xml
 *.class
+/explore/ddagger2/.gradle/
+/explore/ddagger2/build/
