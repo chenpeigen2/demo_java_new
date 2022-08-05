@@ -84,19 +84,38 @@ public class HelloWorld extends ClassLoader {
     }
 }
 
+class DD {
+    static String a = "ddddddd";
+    static int b = 234;
+}
+
 class CC {
-    volatile static int a = 1;
+    public static int a = 1;
+
+    static int b = 5667788;
 
     static void hello(int x) {
         a = x;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws NoSuchFieldException, IllegalAccessException {
         var cc = new CC();
         cc.hello(123);
         System.out.println(CC.a);
         var c1c = new CC();
         c1c.hello(555);
         System.out.println(CC.a);
+        String val = (String) getStaticObjectField(DD.class, "a");
+        int val1 = (int) getStaticObjectField(CC.class, "b");
+
+        System.out.println(val);
+        System.out.println(val1);
+    }
+
+    public static Object getStaticObjectField(Class<?> clazz, String field) throws NoSuchFieldException, SecurityException,
+            IllegalArgumentException, IllegalAccessException {
+        Field declaredField = clazz.getDeclaredField(field);
+        declaredField.setAccessible(true);
+        return declaredField.get(null);
     }
 }
