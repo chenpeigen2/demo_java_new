@@ -6,6 +6,8 @@ import java.util.List;
 
 public class Solution {
     //    https://leetcode.cn/problems/exclusive-time-of-functions/
+
+    //    [] 闭区间
     public int[] exclusiveTime(int n, List<String> logs) {
         int[] ans = new int[n];
         int cur = -1;
