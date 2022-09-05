@@ -119,3 +119,40 @@ class CC {
         return declaredField.get(null);
     }
 }
+
+
+class Outer {
+
+    void hello() {
+        System.out.println(this);
+        System.out.println("xxxx");
+    }
+
+    public Inner inner = new Inner();
+
+    class Inner {
+        void zzz() {
+            System.out.println("xxxx");
+            hello();
+        }
+    }
+}
+
+class App {
+    public static void main(String[] args) {
+        Outer o = new Outer();
+
+
+        var i = o.inner;
+
+        o = null;
+
+        System.gc();
+
+        System.out.println(o);
+
+        System.out.println(i);
+
+        i.zzz();
+    }
+}
