@@ -26,6 +26,9 @@ public class Solution {
         sb.append(")");
         String serial = sb.toString();
         if (seen.containsKey(serial)) {
+            // repeat same node value hash can be diffetent, so can't add node ;
+            // it will cause duplicate
+            // repeat.add(node);
             repeat.add(seen.get(serial));
         } else {
             seen.put(serial, node);
