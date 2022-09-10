@@ -11,6 +11,7 @@ public class Solution {
             root.left = trimBST(root.left, low, high);
             root.right = trimBST(root.right, low, high);
         } else {
+            // if root.val < low the left-child should be ignored , so need return the right node
             if (root.val < low) {
                 return trimBST(root.right, low, high);
             }
