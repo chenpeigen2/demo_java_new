@@ -40,8 +40,6 @@ public class Solution {
         }
 
         for (int i = n - 1; i >= 0; i--) {
-            System.out.println();
-            // 如果不是最大值
             if (list.get(idx[i]) != list.get(i)) {
                 int c = list.get(idx[i]);
                 list.set(idx[i], list.get(i));
@@ -49,13 +47,11 @@ public class Solution {
                 break;
             }
         }
-
         for (int i = n - 1; i >= 0; i--) {
             ans = ans * 10 + list.get(i);
         }
 
         return ans;
-
     }
 
     public void swap(char[] charArray, int i, int j) {
