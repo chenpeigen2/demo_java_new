@@ -29,6 +29,7 @@ public class FlowTest {
         }
 
         public void print() {
+            System.out.println("zzzzzzzzzzzzz yyyyyyyyy uuuuuuuuuuuuuuuuuuu");
             System.out.println("FlowTest" + result);
         }
     }

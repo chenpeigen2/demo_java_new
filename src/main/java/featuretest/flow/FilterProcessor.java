@@ -30,13 +30,14 @@ public class FilterProcessor<T> implements Flow.Processor<T, T>, Flow.Subscripti
     /***      start   subscriber method   *******/
     @Override
     public void onSubscribe(Flow.Subscription subscription) {
+        System.out.println("x1");
         this.subscription = subscription;
     }
 
     @Override
-    public void onNext(T item) {
+    public void onNext(T item) { // invoke next onNext
         requestCount--;
-        if (predicate.test(item)) {
+        if (predicate.test(item)) { // here we start
             subscriber.onNext(item);
         } else {
             leftCount++;
@@ -47,12 +48,12 @@ public class FilterProcessor<T> implements Flow.Processor<T, T>, Flow.Subscripti
     }
 
     @Override
-    public void onError(Throwable throwable) {
+    public void onError(Throwable throwable) { // invoke next onError
         subscriber.onError(throwable);
     }
 
     @Override
-    public void onComplete() {
+    public void onComplete() { // invoke next onComplete
         subscriber.onComplete();
     }
 
@@ -66,7 +67,7 @@ public class FilterProcessor<T> implements Flow.Processor<T, T>, Flow.Subscripti
     public void request(long n) {
         leftCount = 0;
         requestCount = n;
-        subscription.request(n);
+        subscription.request(n);  // to invoke next subscriber onSubscribe here 2
     }
 
     /**

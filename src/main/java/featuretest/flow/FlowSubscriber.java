@@ -18,9 +18,10 @@ public class FlowSubscriber<T> implements Flow.Subscriber<T> {
 
     @Override
     public void onSubscribe(Flow.Subscription subscription) {
+        System.out.println("x3");
         requestCount = REQUEST_COUNT;
         this.subscription = subscription;
-        this.subscription.request(requestCount);
+        this.subscription.request(requestCount); // here 1
     }
 
     @Override

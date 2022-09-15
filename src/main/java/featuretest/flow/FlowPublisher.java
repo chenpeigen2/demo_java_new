@@ -35,6 +35,7 @@ public class FlowPublisher<T> implements Flow.Publisher<T>, Flow.Subscription {
         }
         //下发数据消息
         for (long i = Math.min(n, size); i > 0; i--) {
+            System.out.println(); // here 3
             spliterator.tryAdvance(subscriber::onNext);
         }
     }

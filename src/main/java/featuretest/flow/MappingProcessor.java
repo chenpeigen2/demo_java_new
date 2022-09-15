@@ -22,6 +22,7 @@ public class MappingProcessor<P, N> implements Flow.Processor<P, N> {
 
     @Override
     public void onSubscribe(Flow.Subscription subscription) {
+        System.out.println("x2");
         this.subscription = subscription;
     }
 
