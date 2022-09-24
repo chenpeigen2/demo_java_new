@@ -9,7 +9,7 @@ public class Solution {
         int[] sum = new int[n * 2 + 10];
         for (int i = 1; i <= 2 * n; i++) sum[i] += sum[i - 1] + code[(i - 1) % n];
         for (int i = 1; i <= n; i++) {
-            if (k < 0) ans[i - 1] = sum[i - 1 + n] - sum[i + n - 1 + k];
+            if (k < 0) ans[i - 1] = sum[i - 1 + n] - sum[i - 1 + n + k];
             else ans[i - 1] = sum[i + k] - sum[i];
         }
         return ans;
