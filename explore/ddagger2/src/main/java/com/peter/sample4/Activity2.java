@@ -14,11 +14,21 @@ public class Activity2 {
     @Named("computer")
     String computer;
 
+    @Inject
+    @Phone
+    String phone1;
+
+    @Inject
+    @Computer
+    String computer1;
+
     @Override
     public String toString() {
         return "Activity2{" +
                 "phone='" + phone + '\'' +
                 ", computer='" + computer + '\'' +
+                ", phone1='" + phone1 + '\'' +
+                ", computer1='" + computer1 + '\'' +
                 '}';
     }
 }

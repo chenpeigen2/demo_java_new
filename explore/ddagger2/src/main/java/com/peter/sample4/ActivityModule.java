@@ -20,4 +20,16 @@ public class ActivityModule {
     public String provideComputer() {
         return "电脑";
     }
+
+    @Provides
+    @Phone
+    public String providePhone1() {
+        return "手机1";
+    }
+
+    @Provides
+    @Computer
+    public String provideComputer1() {
+        return "电脑1";
+    }
 }
