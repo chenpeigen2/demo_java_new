@@ -1,12 +1,13 @@
 package com.peter.sample2;
 
 import com.peter.sample1.Noodle;
+import com.peter.sample3.PageScope;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 
-@Singleton
+@PageScope
 public class Tongyi extends Noodle {
 
     @Inject
