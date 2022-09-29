@@ -14,7 +14,20 @@ public class ShangjiaAModule {
     }
 
     @Provides
-    public Noodle provideNoodle() {
-        return new Noodle();
+    public Kangshifu provideKangshifu() {
+        return new Kangshifu();
     }
+
+    /**
+     * same as
+     */
+    @Provides
+    public Noodle provideNoodle(Kangshifu noodle) {
+        return noodle;
+    }
+
+//    @Provides
+//    public Noodle provideNoodle(Tongyi noodle) {
+//        return noodle;
+//    }
 }
