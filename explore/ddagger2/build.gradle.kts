@@ -12,10 +12,10 @@ repositories {
 
 dependencies {
     // https://mvnrepository.com/artifact/com.google.dagger/dagger
-    implementation("com.google.dagger:dagger:2.42")
-    annotationProcessor("com.google.dagger:dagger:2.42")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.8.2")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.8.2")
+    implementation("com.google.dagger:dagger:2.43.2")
+    annotationProcessor("com.google.dagger:dagger-compiler:2.43.2")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.9.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.9.0")
 }
 
 tasks.getByName<Test>("test") {
