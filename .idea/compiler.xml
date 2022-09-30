@@ -76,9 +76,9 @@
       <module name="core" target="17" />
       <module name="coroutine" target="17" />
       <module name="couchdb" target="17" />
-      <module name="ddagger2" target="17" />
-      <module name="ddagger2.main" target="17" />
-      <module name="ddagger2.test" target="17" />
+      <module name="ddagger2" target="19" />
+      <module name="ddagger2.main" target="19" />
+      <module name="ddagger2.test" target="19" />
       <module name="demo_java" target="17" />
       <module name="featuretest" target="17" />
       <module name="flow" target="17" />
