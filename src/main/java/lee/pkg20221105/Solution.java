@@ -10,29 +10,25 @@ public class Solution {
         int n = expression.length();
         for (int i = 0; i < n; i++) {
             char c = expression.charAt(i);
-            if (c == ',') continue; // ignore
-            else if (c != ')') stack.push(c); // add sth without )
+            if (c == ',') continue;
+            else if (c != ')') stack.push(c);
             else {
-                // when c == '('
-
-                // calculate the true and false
                 int t = 0, f = 0;
                 while (stack.peek() != '(') {
-                    char val = stack.pop();
-                    if (val == 't') t++;
+                    if (stack.pop() == 't') t++;
                     else f++;
                 }
-                stack.pop(); // pop the (
-                char op = stack.pop(); // pop the operation
-                switch (op) {
+                stack.pop();
+                char operation = stack.pop();
+                switch (operation) {
                     case '!':
                         stack.push(f == 1 ? 't' : 'f');
                         break;
-                    case '&':
-                        stack.push(f == 0 ? 't' : 'f');
-                        break;
                     case '|':
                         stack.push(t > 0 ? 't' : 'f');
+                        break;
+                    case '&':
+                        stack.push(f > 0 ? 'f' : 't');
                         break;
                     default:
                 }
