@@ -22,7 +22,8 @@ public class Solution {
                 char operation = stack.pop();
                 switch (operation) {
                     case '!':
-                        stack.push(f == 1 ? 't' : 'f');
+                        // 括号内只有一个
+                        stack.push(f > 0 ? 't' : 'f');
                         break;
                     case '|':
                         stack.push(t > 0 ? 't' : 'f');
