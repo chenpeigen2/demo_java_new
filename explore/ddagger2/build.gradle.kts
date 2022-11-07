@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.kapt3.base.Kapt.kapt
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "1.6.20"
-    id("kotlin-kapt")
+    kotlin("kapt") version "1.7.20"
 }
 
 group = "org.peter"
