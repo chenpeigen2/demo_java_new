@@ -30,6 +30,10 @@ public class Solution {
         return res;
     }
 
+    /**
+     * 不添加小数点和添小数点后的整数部分都需要满足当前表示数字为 000 或者为不含前导零的正数。
+     * 添加小数点后，小数部分需要满足其末尾不为 000。
+     */
     public List<String> getPos(String s) {
         List<String> pos = new ArrayList<>();
         if (s.charAt(0) != '0' || "0".equals(s)) {
