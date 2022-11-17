@@ -43,11 +43,13 @@ public class Solution {
     /**
      * find the nearest target
      * 二分查找永远可以幻想成两个数 a b 进行比较
+     * 重要的是处理关于mid = target的情况，这种情况十分重要
      */
     public int binarySearch(List<Integer> list, int target) {
         int left = 0, right = list.size() - 1;
         while (left < right) {
             int mid = left + (right - left) / 2;
+//            if (list.get(mid) == target) return list.get(mid + 1);
             if (list.get(mid) > target) {
                 right = mid;
             } else {
