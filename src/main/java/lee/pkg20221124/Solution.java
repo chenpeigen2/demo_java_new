@@ -17,7 +17,12 @@ public class Solution {
 
     public static void main(String[] args) {
         var app = new Solution();
-        var ans = app.numSubarrayBoundedMax(new int[]{7, 3, 6, 7, 1}, 1, 4);
+        // -1, 0, 1, 2
+        // 0 1 2
+        // 1 2
+        // 2
+        // 3 - (-1) = 4
+        var ans = app.numSubarrayBoundedMax(new int[]{-1, 0, 1, 2, 3, 4}, 2, 4);
         System.out.println(ans);
     }
 }
