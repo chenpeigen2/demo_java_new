@@ -22,7 +22,8 @@ public class Solution {
         // 1 2
         // 2
         // 3 - (-1) = 4
-        var ans = app.numSubarrayBoundedMax(new int[]{-1, 0, 1, 2, 3, 4}, 2, 4);
+
+        var ans = app.numSubarrayBoundedMax(new int[]{-1, 0, 1, 2}, 2, 4);
         System.out.println(ans);
     }
 }
