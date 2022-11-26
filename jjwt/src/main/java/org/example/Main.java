@@ -23,6 +23,7 @@ import java.util.Map;
 /**
  * HeaderParams
  * <p>
+ <<<<<<< HEAD
  * Contains constants representing the JWT header parameter names.
  * JWT
  * <p>
@@ -33,11 +34,31 @@ import java.util.Map;
  * JWTCreator.Builder
  * <p>
  * The Builder class holds the Claims that defines the JWT to be created.
+ =======
+ * `only constants`
+ * Contains constants representing the JWT header parameter names.
+ * <p>
+ * JWT
+ * <p>
+ * `entry`
+ * Exposes all the JWT functionalities.
+ * <p>
+ * JWTCreator
+ * <p>
+ * `no usage for API`
+ * The JWTCreator class holds the sign method to generate a complete JWT (with Signature) from a given Header and Payload content.
+ * <p>
+ * JWTCreator.Builder
+ * <p>
+ * The Builder class holds the Claims that defines the JWT to be created.
+ * <p>
+ >>>>>>> 3046c59 (jjwt3)
  * JWTVerifier
  * <p>
  * The JWTVerifier class holds the verify method to assert that a given Token has not only a proper JWT format, but also its signature matches.
  * JWTVerifier.BaseVerification
  * <p>
+ <<<<<<< HEAD
  * Verification implementation that accepts all the expected Claim values for verification, and builds a JWTVerifier used to verify a JWT's signature and expected claims.
  * RegisteredClaims
  * <p>
@@ -45,6 +66,19 @@ import java.util.Map;
  * <p>
  * Algorithm
  * <p>
+ =======
+ * <p>
+ * Verification implementation that accepts all the expected Claim values for verification, and builds a JWTVerifier used to verify a JWT's signature and expected claims.
+ * RegisteredClaims
+ * <p>
+ * only constants for default usage
+ * Contains constants representing the name of the Registered Claim Names as defined in Section 4.1 of RFC 7529
+ * <p>
+ * <p>
+ * Algorithm
+ * <p>
+ * `entry`
+ >>>>>>> 3046c59 (jjwt3)
  * The Algorithm class represents an algorithm to be used in the Signing or Verification process of a Token.
  */
 public class Main {
