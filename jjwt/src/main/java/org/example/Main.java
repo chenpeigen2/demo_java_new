@@ -26,6 +26,10 @@ public class Main {
         instance.add(Calendar.SECOND, 900);
 
         Map<String, Object> map = new HashMap<>();
+
+        System.out.println(Calendar.getInstance().getTime());
+        System.out.println(instance.getTime());
+
         // 生成令牌
         String token = JWT.create()
                 .withHeader(map) // 设置Header 可以不写
