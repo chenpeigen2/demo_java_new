@@ -19,6 +19,7 @@ public class Solution {
         if (a == b && ans > sum) ans = sum;
         if (sum > target) return;
         for (int i = x; i < top.length; i++) {
+//            dfs(i + 1, sum, target, top); opt
             dfs(i + 1, sum + top[i], target, top);
             dfs(i + 1, sum + 2 * top[i], target, top);
         }
