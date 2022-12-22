@@ -1,5 +1,6 @@
 import java.util.ServiceLoader;
 
+//https://pdai.tech/md/java/advanced/java-advanced-spi.html
 public class Client {
     public static void main(String[] args) {
         ServiceLoader<UserService> serviceLoader = ServiceLoader.load(UserService.class);
