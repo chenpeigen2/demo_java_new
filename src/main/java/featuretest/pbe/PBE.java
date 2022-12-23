@@ -1,4 +1,4 @@
-package featuretest;
+package featuretest.pbe;
 
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
