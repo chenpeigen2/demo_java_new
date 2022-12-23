@@ -50,7 +50,8 @@ public class RSA {
         System.out.println(priKey.equals(prikey2));
     }
 
-    public static void e1(){}
+    public static void e1() {
+    }
 }
 
 class Person {
@@ -70,21 +71,23 @@ class Person {
         this.pk = kp.getPublic();
 
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
-        RSAPublicKeySpec pubKeySpec = new RSAPublicKeySpec(new BigInteger("12345678", 16),
-                new BigInteger("11", 16));
-        RSAPrivateKeySpec privKeySpec = new RSAPrivateKeySpec(new BigInteger("12345678", 16),
-                new BigInteger("12345678", 16));
 
         var as = keyFactory.getKeySpec(pk, RSAPublicKeySpec.class);
-        System.out.println(as.equals(pk));
+        var as1 = keyFactory.getKeySpec(sk, RSAPrivateKeySpec.class);
 
-        System.out.println();
 
-//        RSAPublicKey pubKey = (RSAPublicKey) keyFactory.generatePublic(pubKeySpec);
-//        RSAPrivateKey privKey = (RSAPrivateKey) keyFactory.generatePrivate(privKeySpec);
-//
-//        this.pk = pubKey;
-//        this.sk = privKey;
+        BigInteger modulus = as.getModulus();
+        BigInteger pubExp = as.getPublicExponent();
+        BigInteger priExp = as1.getPrivateExponent();
+
+        var pubKeySpec = new RSAPublicKeySpec(modulus, pubExp);
+        var privKeySpec = new RSAPrivateKeySpec(modulus, priExp);
+
+        RSAPublicKey pubKey = (RSAPublicKey) keyFactory.generatePublic(pubKeySpec);
+        RSAPrivateKey privKey = (RSAPrivateKey) keyFactory.generatePrivate(privKeySpec);
+
+        this.pk = pubKey;
+        this.sk = privKey;
     }
 
     // 把私钥导出为字节
