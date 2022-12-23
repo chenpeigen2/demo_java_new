@@ -80,6 +80,8 @@ class Person {
         BigInteger pubExp = as.getPublicExponent();
         BigInteger priExp = as1.getPrivateExponent();
 
+//        priExp = new BigInteger(priExp.toString().replaceAll("0","1")); // should be spec
+
         var pubKeySpec = new RSAPublicKeySpec(modulus, pubExp);
         var privKeySpec = new RSAPrivateKeySpec(modulus, priExp);
 
