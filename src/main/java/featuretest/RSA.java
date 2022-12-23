@@ -2,6 +2,9 @@ package featuretest;
 
 import java.math.BigInteger;
 import java.security.*;
+import java.security.interfaces.RSAPrivateKey;
+import java.security.interfaces.RSAPublicKey;
+import java.security.spec.*;
 import javax.crypto.Cipher;
 import javax.crypto.spec.PBEKeySpec;
 
@@ -21,7 +24,33 @@ public class RSA {
         System.out.println(String.format("private key: %x", new BigInteger(1, sk)));
         byte[] decrypted = alice.decrypt(encrypted);
         System.out.println(new String(decrypted, "UTF-8"));
+
+        equals();
     }
+
+    public static void equals() throws NoSuchAlgorithmException, InvalidKeySpecException {
+        KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
+        keyGen.initialize(512);//RSA keys must be at least 512 bits long
+        KeyPair key = keyGen.generateKeyPair();
+        byte[] pubBytes = null;
+        byte[] priBytes = null;
+
+        PublicKey pubKey = key.getPublic();
+        pubBytes = pubKey.getEncoded();
+        X509EncodedKeySpec pubX509 = new X509EncodedKeySpec(pubBytes);
+
+        PrivateKey priKey = key.getPrivate();
+        priBytes = priKey.getEncoded();
+        PKCS8EncodedKeySpec priPKCS8 = new PKCS8EncodedKeySpec(priBytes);
+
+        KeyFactory factory = KeyFactory.getInstance("RSA");
+        PublicKey pubkey2 = factory.generatePublic(pubX509);
+        PrivateKey prikey2 = factory.generatePrivate(priPKCS8);
+        System.out.println(pubKey.equals(pubkey2));
+        System.out.println(priKey.equals(prikey2));
+    }
+
+    public static void e1(){}
 }
 
 class Person {
@@ -39,6 +68,23 @@ class Person {
         KeyPair kp = kpGen.generateKeyPair();
         this.sk = kp.getPrivate();
         this.pk = kp.getPublic();
+
+        KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+        RSAPublicKeySpec pubKeySpec = new RSAPublicKeySpec(new BigInteger("12345678", 16),
+                new BigInteger("11", 16));
+        RSAPrivateKeySpec privKeySpec = new RSAPrivateKeySpec(new BigInteger("12345678", 16),
+                new BigInteger("12345678", 16));
+
+        var as = keyFactory.getKeySpec(pk, RSAPublicKeySpec.class);
+        System.out.println(as.equals(pk));
+
+        System.out.println();
+
+//        RSAPublicKey pubKey = (RSAPublicKey) keyFactory.generatePublic(pubKeySpec);
+//        RSAPrivateKey privKey = (RSAPrivateKey) keyFactory.generatePrivate(privKeySpec);
+//
+//        this.pk = pubKey;
+//        this.sk = privKey;
     }
 
     // 把私钥导出为字节
