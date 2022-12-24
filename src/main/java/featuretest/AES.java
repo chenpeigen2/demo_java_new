@@ -24,6 +24,11 @@ public class AES {
         // 解密:
         byte[] decrypted = decrypt(key, encrypted);
         System.out.println("Decrypted: " + new String(decrypted, "UTF-8"));
+
+
+        var a = encrypt("xxxxx");
+        var b = decrypt(a);
+        System.out.println(b);
     }
 
     // 加密:
@@ -86,7 +91,8 @@ public class AES {
             secureRandom.setSeed(DEFAULT_ENCRYPT_RULE.getBytes());
             keyGenerator.init(128, secureRandom);
             SecretKey originalKey = keyGenerator.generateKey();
-            SecretKey secretKey = new SecretKeySpec(originalKey.getEncoded(), ALGORITHM_NAME);
+            SecretKeySpec secretKey = new SecretKeySpec(originalKey.getEncoded(), ALGORITHM_NAME);
+            System.out.println(new String(originalKey.getEncoded(),"UTF-8"));
             Cipher cipher = Cipher.getInstance(ALGORITHM_NAME);
             cipher.init(Cipher.DECRYPT_MODE, secretKey);
             byte[] decrypted = cipher.doFinal(Base64.getDecoder().decode(encrypted));
@@ -95,4 +101,6 @@ public class AES {
             return null;
         }
     }
+
+
 }
