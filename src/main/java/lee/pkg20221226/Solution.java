@@ -23,6 +23,18 @@ public class Solution {
         return (int) ans;
     }
 
+    public int countHomogenous1(String s) {
+        int n = s.length(), k = 1;
+        long res = 1;
+        char[] ch = s.toCharArray();
+        for (int i = 1; i < n; i++) {
+            if (ch[i] == ch[i-1]) k++;
+            else k = 1;
+            res += k;
+        }
+        return (int) (res % 1000000007);
+    }
+
     public static void main(String[] args) {
         var x = "zzzzz";
         var app = new Solution();
