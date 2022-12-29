@@ -3,6 +3,8 @@ package lee.pkg20221229;
 import java.util.*;
 
 public class Solution {
+
+    //    https://leetcode.cn/problems/two-out-of-three/
     public List<Integer> twoOutOfThree(int[] nums1, int[] nums2, int[] nums3) {
         Map<Integer, Integer> map = new HashMap<Integer, Integer>();
         for (int i : nums1) {
