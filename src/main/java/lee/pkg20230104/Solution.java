@@ -14,7 +14,7 @@ public class Solution {
         // 往小缩normal
         int left = 1, right = maxSum;
         while (left < right) {
-            int mid = (left + right) / 2;
+            int mid = (left + right+1) / 2;
             if (valid(mid, n, index, maxSum)) {
                 left = mid;
             } else {
