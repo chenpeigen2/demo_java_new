@@ -1,3 +1,4 @@
+import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 import org.json.CDL;
 import org.json.JSONObject;
@@ -76,5 +77,25 @@ public class GsonTest {
 
         br.flush();
         br.close();
+
+
+        A a = new A();
+        Gson g = new Gson();
+        String xx = g.toJson(a);
+
+        System.out.println(xx);
+
+        A b = g.fromJson(xx, A.class);
+        System.out.println();
+    }
+
+    static class A {
+        private int a;
+        private String b;
+
+        public A() {
+            a = 12;
+            b = "xff";
+        }
     }
 }
