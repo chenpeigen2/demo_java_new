@@ -31,6 +31,13 @@ public class Solution {
 
     public static void main(String[] args) {
         var solu = new Solution();
-        solu.areNumbersAscending("hello world 5 x 5");
+        // 发送start split ignore
+
+        /**
+         * 中间有 “”
+         * starting
+         *  box has
+         */
+        solu.areNumbersAscending("starting 1 box has 3 blue 4 red 6 green and 12 yellow marbles5");
     }
 }
