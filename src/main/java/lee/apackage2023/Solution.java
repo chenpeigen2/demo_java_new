@@ -15,4 +15,22 @@ public class Solution {
         }
         return ans;
     }
+
+    //    https://leetcode.cn/problems/check-if-numbers-are-ascending-in-a-sentence/
+    public boolean areNumbersAscending(String s) {
+        String[] arr = s.split("[^0-9]+");
+        int max = Integer.MIN_VALUE;
+        for (String item : arr) {
+            if (item.equals("")) continue;
+            int value = Integer.parseInt(item);
+            if (max < value) max = value;
+            else return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        var solu = new Solution();
+        solu.areNumbersAscending("hello world 5 x 5");
+    }
 }
