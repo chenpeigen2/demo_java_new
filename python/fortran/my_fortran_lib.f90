@@ -1,11 +1,10 @@
-function foo(a) result(b)
-  implicit none
+function sum2(a) result(b) bind(c, name='sum2')
+    use iso_c_binding
+    implicit none
 
-  real(kind=8), intent(in)    :: a(:,:)
-  complex(kind=8)             :: b(size(a,1),size(a,2))
+    real(c_double), intent(in)  :: a
+    real(c_double)              :: b
 
-  b = exp((0,1)*a)
+    b = a + 2.d0
 
-  print *, 'Hello, World!'
-
-end function foo
+end function sum2
