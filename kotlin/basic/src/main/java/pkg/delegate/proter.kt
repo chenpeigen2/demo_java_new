@@ -10,12 +10,30 @@ class Example {
 
 fun main() {
     val example = Example()
-    example.p = "dfdg"
+
+    /**
+     * 方法里面的属性委托
+     */
+    var p1: String by Delegate()
+
+//    p1 = "dfgh"
+
+    println(p1)
     println(example.p)
+    println(p1)
+//    example.p = "dfdg"
+//    println(example.p)
 }
 
 // 委托的类
 class Delegate {
+
+    var value = "567465"
+        get() = "xxx"
+        set(value) {
+            field = "sf"
+        }
+
     operator fun getValue(thisRef: Any?, property: KProperty<*>): String {
         return "$thisRef, 这里委托了 ${property.name} 属性"
     }
