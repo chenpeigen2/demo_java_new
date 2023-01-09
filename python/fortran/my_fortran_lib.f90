@@ -6,4 +6,6 @@ function foo(a) result(b)
 
   b = exp((0,1)*a)
 
+  print *, 'Hello, World!'
+
 end function foo
