@@ -37,10 +37,12 @@ public class RSA {
 
         PublicKey pubKey = key.getPublic();
         pubBytes = pubKey.getEncoded();
+        // Only RSAPublicKeySpec and X509EncodedKeySpec supported for RSA public keys
         X509EncodedKeySpec pubX509 = new X509EncodedKeySpec(pubBytes);
 
         PrivateKey priKey = key.getPrivate();
         priBytes = priKey.getEncoded();
+        // Only RSAPrivate(Crt)KeySpec and PKCS8EncodedKeySpec supported for RSA private keys
         PKCS8EncodedKeySpec priPKCS8 = new PKCS8EncodedKeySpec(priBytes);
 
         KeyFactory factory = KeyFactory.getInstance("RSA");
