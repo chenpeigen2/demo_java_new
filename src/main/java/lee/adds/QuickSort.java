@@ -72,4 +72,26 @@ public class QuickSort {
 
     }
 
+
+    public static int divide1(int[] a, int start, int end) {
+        int base = a[end];
+        while (start < end) {
+            while (start < end && a[start] <= base) start++;
+            if (start < end) {
+                int temp = a[start];
+                a[start] = a[end];
+                a[end] = temp;
+                end--;
+            }
+            while (start < end && a[end] >= base) end--;
+            if (start < end) {
+                int temp = a[start];
+                a[start] = a[end];
+                a[end] = temp;
+                start++;
+            }
+        }
+        return end;
+    }
+
 }
