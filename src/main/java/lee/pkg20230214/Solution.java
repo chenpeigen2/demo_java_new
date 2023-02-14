@@ -15,6 +15,12 @@ public class Solution {
             if (s > 0) {
                 res = Math.max(res, i + 1);
             } else {
+              //
+                // -1 -2 -3 -4 -5 -4 -3 -2 -1
+                //     j                    i
+
+                // [j+1, i]
+
                 // 如果是负数的话找到 -2 ---> -1 (sum)
                 if (map.containsKey(s - 1)) {
                     res = Math.max(res, i - map.get(s - 1));
