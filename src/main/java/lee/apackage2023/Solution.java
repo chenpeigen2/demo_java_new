@@ -1,7 +1,6 @@
 package lee.apackage2023;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class Solution {
     //    https://leetcode.cn/problems/count-integers-with-even-digit-sum
@@ -75,8 +74,46 @@ public class Solution {
             }
         }
 
+
         return ans;
     }
+
+    // https://leetcode.cn/problems/minimum-amount-of-time-to-fill-cups/
+    public int UnTestFillCups(int[] amount) {
+        Queue<Integer> qq = new PriorityQueue<>(new Comparator<Integer>() {
+            @Override
+            public int compare(Integer o1, Integer o2) {
+                return o2 - o1;
+            }
+        });
+        int res = 0;
+        for (int num : amount) {
+            qq.offer(num);
+        }
+
+        while (!qq.isEmpty()) {
+            Integer v1 = qq.poll();
+            Integer v2 = qq.poll();
+            qq.offer(v1 - 1);
+            if (v2 != null) {
+                qq.offer(v2 - 1);
+            }
+            res++;
+        }
+
+        return res;
+    }
+
+    // https://leetcode.cn/problems/minimum-amount-of-time-to-fill-cups/solution/by-tsreaper-158c/
+    public int fillCups(int[] amount) {
+        Arrays.sort(amount);
+        if (amount[0] + amount[1] <= amount[2]) return amount[2];
+        else {
+            int t = amount[0] + amount[1] - amount[2];
+            return (t + 1) / 2 + amount[2];
+        }
+    }
+
 
     public static void main(String[] args) {
         var solu = new Solution();
