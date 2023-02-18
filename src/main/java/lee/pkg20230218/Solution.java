@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Solution {
+    //    https://leetcode.cn/problems/find-positive-integer-solution-for-a-given-equation/
     public List<List<Integer>> findSolution(CustomFunction customfunction, int z) {
         List<List<Integer>> res = new ArrayList<List<Integer>>();
         for (int x = 1; x <= 1000; x++) {
