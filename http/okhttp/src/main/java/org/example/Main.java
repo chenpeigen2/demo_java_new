@@ -16,14 +16,18 @@ public class Main {
 
         var client = builder.build();
 
-        String url = "http://wwww.baidu.com";
-        final Request request = new Request.Builder()
+        String url = "https://wwww.baidu.com";
+        Request request = new Request.Builder()
                 .url(url)
                 .get()//默认就是GET请求，可以不写
                 .build();
         client.newCall(request).execute();
 
-
+        url = "https://www.iqiyi.com/";
+        request = new Request.Builder()
+                .url(url)
+                .get()//默认就是GET请求，可以不写
+                .build();
         Thread.currentThread().sleep(1000L);
         client.newCall(request).execute();
     }
