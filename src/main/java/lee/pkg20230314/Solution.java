@@ -1,6 +1,8 @@
 package lee.pkg20230314;
 
 public class Solution {
+
+    //    https://leetcode.cn/problems/find-valid-matrix-given-row-and-column-sums/
     public int[][] restoreMatrix(int[] rowSum, int[] colSum) {
         int m = rowSum.length;
         int n = colSum.length;
@@ -23,7 +25,7 @@ public class Solution {
             if (rs < cs) {
                 colSum[j] -= rs;
                 mat[i++][j] = rs;
-            }else {
+            } else {
                 rowSum[i] -= cs;
                 mat[i][j++] = cs;
             }
