@@ -11,19 +11,19 @@ public class AES {
 
 
     public static void main(String[] args) throws Exception {
-        // 原文:
-        String message = "Hello, world!";
-        System.out.println("Message: " + message);
-        // 128位密钥 = 16 bytes Key:
-
-        byte[] key = MD5Utils.md5("99309cd5c24a653ed80948d0672ad157c37ceffeda821c8cc15d7c440378f52b1ca5bf6ac04ef153b49cd89edf981622e63b4d906a7affc1a4c43ff27fae414f").getBytes("UTF-8");
-        // 加密:
-        byte[] data = message.getBytes("UTF-8");
-        byte[] encrypted = encrypt(key, data);
-        System.out.println("Encrypted: " + Base64.getEncoder().encodeToString(encrypted));
-        // 解密:
-        byte[] decrypted = decrypt(key, encrypted);
-        System.out.println("Decrypted: " + new String(decrypted, "UTF-8"));
+//        // 原文:
+//        String message = "Hello, world!";
+//        System.out.println("Message: " + message);
+//        // 128位密钥 = 16 bytes Key:
+//
+//        byte[] key = MD5Utils.md5("99309cd5c24a653ed80948d0672ad157c37ceffeda821c8cc15d7c440378f52b1ca5bf6ac04ef153b49cd89edf981622e63b4d906a7affc1a4c43ff27fae414f").getBytes("UTF-8");
+//        // 加密:
+//        byte[] data = message.getBytes("UTF-8");
+//        byte[] encrypted = encrypt(key, data);
+//        System.out.println("Encrypted: " + Base64.getEncoder().encodeToString(encrypted));
+//        // 解密:
+//        byte[] decrypted = decrypt(key, encrypted);
+//        System.out.println("Decrypted: " + new String(decrypted, "UTF-8"));
 
 
         var a = encrypt("xxxxx");
@@ -65,8 +65,13 @@ public class AES {
             SecureRandom secureRandom = SecureRandom.getInstance(RANDOM_KEY_ALGORITHM, RANDOM_KEY_ALGORITHM_PROVIDER);
             secureRandom.setSeed(DEFAULT_ENCRYPT_RULE.getBytes());
             keyGenerator.init(128, secureRandom);
+//            s9uOeMg8oSpLxe05ac0VimeBjcnQQpEwms7WswGDkQM=
+//            s9uOeMg8oSpLxe05ac0Vig
             SecretKey originalKey = keyGenerator.generateKey();
+            System.out.println(Base64.getEncoder().encodeToString(originalKey.getEncoded()));
             SecretKey secretKey = new SecretKeySpec(originalKey.getEncoded(), ALGORITHM_NAME);
+            System.out.println(originalKey.getEncoded().length);
+            System.out.println(Base64.getEncoder().encodeToString(secretKey.getEncoded()));
             Cipher cipher = Cipher.getInstance(ALGORITHM_NAME);
             cipher.init(Cipher.ENCRYPT_MODE, secretKey);
             byte[] encrypted = cipher.doFinal(content.getBytes("utf-8"));
