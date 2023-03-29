@@ -11,7 +11,6 @@
         <module name="rsa" />
         <module name="serviceprovider" />
         <module name="preftest" />
-        <module name="autovalue" />
         <module name="anno" />
         <module name="rxjava3" />
         <module name="apt" />
@@ -23,14 +22,15 @@
         <module name="boot_demo" />
         <module name="model" />
         <module name="basic" />
-        <module name="chrono" />
         <module name="flow" />
         <module name="couchdb" />
-        <module name="featuretest" />
-        <module name="algorithm" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="algorithm" target="17" />
+      <module name="autovalue" target="17" />
+      <module name="chrono" target="17" />
+      <module name="featuretest" target="17" />
       <module name="jcommander" target="17" />
     </bytecodeTargetLevel>
   </component>
