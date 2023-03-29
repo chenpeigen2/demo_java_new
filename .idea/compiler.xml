@@ -13,10 +13,8 @@
         <module name="nacos-simple-demo" />
         <module name="coroutine" />
         <module name="aes" />
-        <module name="model" />
         <module name="basic" />
         <module name="flow" />
-        <module name="couchdb" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -27,9 +25,11 @@
       <module name="boot_demo" target="17" />
       <module name="chrono" target="17" />
       <module name="core" target="17" />
+      <module name="couchdb" target="17" />
       <module name="featuretest" target="17" />
       <module name="gson-mod" target="16" />
       <module name="jcommander" target="17" />
+      <module name="model" target="17" />
       <module name="preftest" target="17" />
       <module name="rxjava3" target="17" />
     </bytecodeTargetLevel>

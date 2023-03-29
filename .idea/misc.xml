@@ -10,6 +10,7 @@
     <option name="ignoredFiles">
       <set>
         <option value="$PROJECT_DIR$/asm/core/pom.xml" />
+        <option value="$PROJECT_DIR$/database/couchdb/pom.xml" />
         <option value="$PROJECT_DIR$/http/okhttp/pom.xml" />
         <option value="$PROJECT_DIR$/reflects/featuretest/pom.xml" />
       </set>
