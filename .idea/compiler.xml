@@ -11,7 +11,6 @@
         <module name="rsa" />
         <module name="serviceprovider" />
         <module name="preftest" />
-        <module name="anno" />
         <module name="rxjava3" />
         <module name="apt" />
         <module name="nacos-simple-demo" />
@@ -28,6 +27,7 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="algorithm" target="17" />
+      <module name="anno" target="17" />
       <module name="autovalue" target="17" />
       <module name="chrono" target="17" />
       <module name="featuretest" target="17" />
